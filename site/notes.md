@@ -4262,6 +4262,12 @@ then placed the windows from where they fall in the frame (±1 ft).
   - **The kitchen tips it.** A kitchen's range, appliance circuits and lighting may need a bigger
     front service anyway. If so, path 2's extra is mostly the feeder (~$2–5k), roughly a wash
     with the reroute, and the house ends up with one service and no two-panel trap.
+  - **But the house is all-electric** (owner, Nov 29). At ~4,500 sq ft one service needs
+    ~225–245 A (see "A future master addition"), so path 2 means a ~320 A service: ~$6–10k plus
+    the feeder, **~$8–15k all told**, against the reroute's ~$3.5–6k.
+    - The two existing services may already give that capacity between them.
+    - **That leans to path 1, keeping both,** unless the electrician finds a panel that must be
+      replaced anyway (a Federal Pacific or Zinsco, an undersized or full main).
   - **Before choosing:** one electrician's visit to both services:
     - each main breaker's size and each panel's make and age (a Federal Pacific or Zinsco panel
       would settle it: replace);
@@ -4306,6 +4312,8 @@ drawn.
   - **gas** for heat, water heater, range and dryer: ~34 kVA, ~145 A.
   - So a single 200 A service covers it on gas. **All-electric needs a ~320 A ("400 A class")
     service** (two 200 A panels on one meter base), or the two services the house already has.
+  - **The house is all-electric** (owner, Nov 29), so the ~225–245 A case is the one that
+    applies.
   - That changes "Path 2" (moving the add-on onto the front service): all-electric, it's a
     320 A upgrade, ~$6–10k plus the feeder, not ~$3–6k. Keeping two services already gives that
     capacity in total. Have the electrician's load calculation include the kitchen, this

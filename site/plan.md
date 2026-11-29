@@ -49,8 +49,9 @@ before its first dig.
      NW pole for building A alone. It's nearly a wash if the kitchen needs a bigger front service
      anyway. One electrician's visit to both panels (sizes, makes, circuits, a load calculation
      with the kitchen, the future master addition, an EV charger and building A) settles it.
-     All-electric at ~4,500 sq ft, one service needs ~320 A, not 200 (notes, "Two electric
-     services", "A future master addition").
+     The house is all-electric (owner, Nov 29), so at ~4,500 sq ft one service needs ~320 A,
+     ~$8–15k with the feeder. That leans to keeping both services, unless a panel must be
+     replaced anyway (notes, "Two electric services", "A future master addition").
    - **Look in the pole's disconnect too:** its breaker size and whether it has spare spaces.
      Building A's power comes from there (project 1).
    - **Straight, it would pass over the well,** so it probably bends around it, and maybe

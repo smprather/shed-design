@@ -4171,6 +4171,50 @@ table gives dB quieter than today, outdoors; the windows' gains indoors add on t
 - **For scale:** a 20–30 ft wall is a highway sound wall, with engineered footings and a permit,
   for less than the windows give indoors (~9–11 dB).
 
+### The house from the SE yard walk (owner's photos, Nov 29 2026)
+
+Sixteen photos from the front yard's south half and along the house's south side (private repo,
+`photos/2026-11-29_southeast-corner-yard-walk/`). Their GPS fixes and compass headings are good to
+~5–10 ft and ~10°. For the photos used below, I refined each camera against the house's corners,
+then placed the windows from where they fall in the frame (±1 ft).
+
+- **The main roof is corrected.**
+  - The south rooms' south end is a **full gable**: siding above the stone, a dark louvered vent at
+    the peak. That means the main roof's ridge runs north-south, not front-to-back with hips.
+  - **One front slope** (~4:12) runs from the single front eave over the south rooms, the entry and
+    the porch. **One back slope** comes down to the level back eave.
+  - They meet in a ridge at ~s 77, ~15.3 ft over the floor. The photo puts the gable's peak there,
+    ~6.5 ft over the eaves, so the back slope is ~3.5:12, not the guessed 5:12.
+  - **The front gable** over the south rooms is a cross gable on the front slope, ~26 ft wide,
+    its face set a little behind the wall, with a dark vent at the peak.
+  - This replaces the Nov 13 hip at the south end and the hipped front and back of Oct–Nov.
+- **The south gable end:**
+  - stone to ~7 ft, siding above;
+  - a bedroom window (~3.2 × 5 ft) near the SE corner, its head at the stone's top;
+  - three small high windows (~1.7 × 3 ft) at ~s 72–74, 78–80 and 89–91;
+  - a **second AC condenser**, under the first small window;
+  - **the electric meter and the main panel** by the SE corner. A conduit runs up to the eave,
+    where an overhead line from the street arrives (IMG_3674, 3678, 3681).
+- **The front:** the wall under the cross gable is stone right up to the soffit (open rafter
+  tails). A downspout at the SE corner drains the front gutter, which runs the whole eave.
+- **Under the porch** (IMG_3686): the kitchen's and the garage's east windows are tall, nearly to
+  the floor (~0.6–6.9 ft). The garage's is at ~t 81–88, ~7 ft further north than the owner's markup
+  (t 73.8–79.8), ±1.5 ft. The tape (kitchen repo, "Window sizes and sill heights") settles both.
+- **For the windows' count and cost** (Indow): the south bedrooms' outside wall has 4 windows,
+  ~16 + 3 × 5 = ~31 sq ft, not the 40–60 sq ft allowed. The estimate for every window but the east
+  side drops to ~203 sq ft, **~$7.9k** at $39/sq ft (~$8.4–8.6k with sales tax), plus shipping.
+- **Open question: where does the house's power come in?**
+  - The Oct 18 understanding is that the meter pole at the NW fence corner feeds the house
+    underground. These photos show a meter (a current smart meter) and the main panel on the
+    house's south wall, fed overhead from the street side.
+  - The 1991 plat drew a service from the street's south corner to the house; this matches it.
+  - If the house is on the south meter, the NW pole's meter and its underground line serve
+    something else: the old barn and sheds that stood in the north yard, or the well. That
+    changes building A's groundwork. The "power line moved round the building" (~$3.5–6k in the
+    budget) might be a dead line to cap, or a live one to the well.
+  - **Check:** which meter's number is on the electric bill; and with the house's main breaker
+    off, whether the NW pole's disconnect still powers anything.
+
 ### Windows and doors
 
 - Traffic noise is heavy in low frequencies. Compare windows by **OITC** (made for traffic

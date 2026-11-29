@@ -25,25 +25,37 @@ What the photos settle:
   a pet door, a tall window, dark-framed French doors and a tall window by the inside corner.
 - **The back of the main block:** the stone south rooms (with the chimney) and, north of
   them, a sided wall with a window and a dark-framed sliding door onto the deck. Its eave runs
-  level the whole way, with a gutter (IMG_3465): the roofs are hipped at the back, not gabled. A
-  window in the stone, near its north end.
+  level the whole way, with a gutter (IMG_3465): an eave side of the main roof. A window in the
+  stone, near its north end.
 - **The deck** is an L: along the back wall, and on along the two-story's south face nearly to its
   corner, with its steps where the two arms meet. Dark red-brown stain. A cedar-post pergola on four
   posts, with a corrugated metal roof sloping down away from the two-story, covers the inside
   corner (size and heights from the photos, +/-2 ft).
-- **One main roof across the front** (owner's street photo, Nov 13 2026): a single eave runs the
-  whole front, from the SE bedroom wing (its gablet) across the entry and the porch to the garage
-  end, and one slope rises west from it, the porch under it. Its south end is hipped: the hip
-  climbs from the front corner by the bedroom wing to the two-story. Over the entry and kitchen a
-  back slope comes down to the level back eave. The garage's north wall is the tall sloped face
-  over the door.
+- **One main roof** (owner's street photo, Nov 13 2026; the SE yard walk, Nov 29): a single eave
+  runs the whole front, from the SE corner across the entry and the porch to the garage end, and
+  one slope (~4:12) rises west from it, the porch under it. Over the south rooms, entry and kitchen
+  a back slope (~3.5:12) comes down to the level back eave. They meet in a ridge running
+  north-south (~s 77, ~15.3 ft), and the south end is a full gable: siding above the stone, a dark
+  louvered vent at the peak (IMG_3674, 3675, 3678). Over the porch and garage the front slope runs
+  on up to the two-story. The garage's north wall is the tall sloped face over the door.
+- **A cross gable on the front slope** over the south rooms, nearly their full width (~26 ft), its
+  face set back a little behind the wall, siding with a dark vent at the peak; its ridge runs back
+  into the front slope (IMG_3674, 3679, 3686). The front wall under it is stone up to the soffit,
+  with two shuttered windows.
+- **The south gable end** (IMG_3675, 3678; placed with the photos' camera geometry, +/-1 ft): stone
+  to ~7 ft, siding above. A bedroom window (~3.2 x 5 ft) by the SE corner, its head at the stone's
+  top; three small high windows (~1.7 x 3 ft) further west; a second AC condenser under the first
+  of them; the electric meter and panel near the SE corner, with a conduit up to the eave, where an
+  overhead line comes in from the street.
+- **Under the porch** (IMG_3686): the kitchen's and the garage's east windows are tall, nearly to
+  the floor, and the garage's sits further north than the owner's markup had it (+/-1.5 ft; to be
+  taped).
 - **The garage's north face** (owner's photo from the apron, Nov 12 2026; corrected Nov 13 from
   photo 16 and IMG_3473 at full size): stone up to the door's header, the same vertical
   board-and-batten as the rest above it (not lap siding), and a small louvered vent high on the
   sloped face, centered over the door.
-- **The south rooms** face the street with a hipped front and a small gable set back on it
-  (street photo, Oct 18). The stone back wing with the
-  chimney sits south of the deck.
+- **The south rooms'** chimney is on their back wall, south of the deck; its capped top shows just
+  over the ridge from the front yard (IMG_3674).
 
 - **The windows:** every one facing US-290, and every one upstairs, is double-pane with a thin air
   gap; the rest are single panes (owner, Nov 14 2026; corrects Nov 13's all single-pane).
@@ -64,25 +76,28 @@ STONE_N = 7.3       # the north face's stone: level with the garage door's heade
 OVERHANG = 1.2      # the second floor's overhang on the south face, over the deck (IMG_3465, 3470; +/-0.5)
 SOFFIT = 8.4        # the overhang's underside, ft above FF (IMG_3465: the doors' heads at 6.8)
 PITCH = 5 / 12      # main gables (guess)
+BACK_PITCH = 3.5 / 12   # the main roof's back slope: puts the south gable's peak where IMG_3678 shows it, ~6.5 ft over the eaves
 EAVE1 = 8.5         # first-story eave
 EAVE2 = 18.0        # two-story eave (photo scale)
 OH = 1.5            # eave and rake overhang
 WALL = 0.5          # wall thickness
 TUCK = 0.06         # wall tops sit just under the roof planes, so the two don't flicker
 
-SOUTH = (56.7, 100.8, 22.7, 50.4)    # south rooms: s0, s1, t0, t1; front gable, ridge along s
+SOUTH = (56.7, 100.8, 22.7, 50.4)    # south rooms: s0, s1, t0, t1; under the main roof, a gable end on the south (Nov 29)
 MIDDLE = (64.2, 100.8, 50.4, 68.8)   # entry, kitchen and the rooms behind: gable, ridge along s (guess)
 GARAGE = (64.2, 85.2, 68.8, 90.1)
 TWO = (85.2, 126.2, 68.8, 90.1)      # two-story part, including the NW wing
 PORCH = (54.5, 64.2, 57.6, 90.1)
 PORCH_EAVE = 7.6                     # porch roof at its front edge (photo scale)
-GABLET = 5.5                         # the south rooms' front gable sits this far back on a hipped front (street photo, Oct 18)
+FRONT_GABLE = (58.5, 26.0, 4 / 12)   # the cross gable over the south rooms' front: its face's s, width, pitch (Nov 29 photos)
+STONE_S = 7.0                        # the south gable end's stone: up to the bedroom window's head, siding above (Nov 29)
 SHED_K = (EAVE2 - PORCH_EAVE) / (TWO[0] - PORCH[0])   # porch + garage plane, rise per ft going west (~4:12)
 DECK = (100.8, 110.8, 44.8, 68.8)    # along the back wall (the county's 240 sq ft); position from IMG_3465, +/-2 ft
 DECK2 = (110.8, 125.4, 61.4, 68.8)   # its arm along the two-story's south face (IMG_3465, 3470)
 PERGOLA = (100.8, 111.6, 54.4, 10.2, 8.6)   # s0, s1, t0 (its low, outer edge), roof at the two-story, at t0 (IMG_3465, 3470)
 PERGOLA_POSTS = ((102.6, 110.2), (56.4, 66.0))   # s, t of its four posts
 AC = (126.9, 129.7, 81.4, 84.2)      # the AC condenser by the west gable (photos 10 and 12; +/-2 ft)
+AC2 = (72.2, 75.0, 19.6, 22.2)       # a second condenser by the south gable end, under a small window (IMG_3675, 3678)
 NORTH_UP = (109.5, 103.0, 96.5, 88.2)   # s of the north face's four upstairs windows, west to east (photos 12, 16; owner, Nov 13)
 CHIMNEY = (99.3, 102.3, 38.0, 43.0, 17.5)   # stone; on the back of the south rooms (photo 02); size a guess
 
@@ -142,13 +157,17 @@ def house_spec(ground_rel: Callable[[float, float], float]) -> dict:
         roofs.append({"pts": [L(s, t) + [round(z, 3)] for s, t, z in pts], "mat": mat})
 
     E, N, W_, S_ = [1, 0], [0, 1], [-1, 0], [0, -1]   # outward normals in local (x east, y north)
-    rise_s = (SOUTH[3] - SOUTH[2]) / 2 * PITCH
     rise_2 = (TWO[3] - TWO[2]) / 2 * PITCH
     tm_s = (SOUTH[2] + SOUTH[3]) / 2
+    # The main roof's two planes: the front one (the porch's, shed_z) and the back one, down to the level back eave.
+    p0, lo = PORCH[0] - 0.5, EAVE1 - OH * BACK_PITCH
+    back_z = lambda s_: lo + (MIDDLE[1] + OH - s_) * BACK_PITCH  # noqa: E731
+    s_r = (lo + (MIDDLE[1] + OH) * BACK_PITCH - PORCH_EAVE + PORCH[0] * SHED_K) / (SHED_K + BACK_PITCH)   # where they meet: the ridge
+    z_r = shed_z(s_r)
 
     # Walls, going round the outside (the plat's outline), then the faces that show above lower roofs.
-    wall((56.7, 22.7), (56.7, 50.4), E, flat((56.7, 22.7), (56.7, 50.4), EAVE1))   # front of the south rooms, under the hipped front
-    wall((56.7, 50.4), (69.2, 50.4), N, flat((56.7, 50.4), (69.2, 50.4), EAVE1))      # beside the entry
+    wall((56.7, 22.7), (56.7, 50.4), E, flat((56.7, 22.7), (56.7, 50.4), shed_z(56.7)), stone=EAVE1)   # front of the south rooms: stone to the soffit (Nov 29)
+    wall((56.7, 50.4), (69.2, 50.4), N, flat((56.7, 50.4), (69.2, 50.4), shed_z(56.7)))      # beside the entry
     wall((69.2, 50.4), (69.2, 57.6), E, flat((69.2, 50.4), (69.2, 57.6), EAVE1))      # front door's recess
     wall((69.2, 57.6), (64.2, 57.6), S_, flat((69.2, 57.6), (64.2, 57.6), EAVE1))
     wall((64.2, 57.6), (64.2, 68.8), E, flat((64.2, 57.6), (64.2, 68.8), EAVE1))      # kitchen, under the porch
@@ -158,8 +177,8 @@ def house_spec(ground_rel: Callable[[float, float], float]) -> dict:
     wall((126.2, 90.1), (126.2, 68.8), W_, gable_top((126.2, 90.1), (126.2, 68.8), EAVE2, EAVE2 + rise_2), stone=0.0)   # back gable, sided
     wall((126.2, 68.8), (100.8, 68.8), S_, flat((126.2, 68.8), (100.8, 68.8), SOFFIT), stone=0.0)  # two-story's first floor, over the deck, sided
     wall((100.8, 68.8), (100.8, 50.4), W_, flat((100.8, 68.8), (100.8, 50.4), EAVE1), stone=0.0)   # back wall, sided, under the hip
-    wall((100.8, 50.4), (100.8, 22.7), W_, flat((100.8, 50.4), (100.8, 22.7), EAVE1))   # back of the stone south rooms, under the hip
-    wall((100.8, 22.7), (56.7, 22.7), S_, flat((100.8, 22.7), (56.7, 22.7), EAVE1))   # south wall
+    wall((100.8, 50.4), (100.8, 22.7), W_, flat((100.8, 50.4), (100.8, 22.7), EAVE1))   # back of the stone south rooms, under the back eave
+    wall((100.8, 22.7), (56.7, 22.7), S_, [(0, back_z(100.8)), (100.8 - s_r, z_r), (44.1, shed_z(56.7))], stone=STONE_S)   # south gable end (Nov 29)
     # The second floor over the deck, out OVERHANG ft past the first (its top under the roof, which keeps its ridge).
     t_up, z_up = TWO[2] - OVERHANG, EAVE2 - OVERHANG * PITCH
     walls.append(_upper((126.2, t_up), (100.8, t_up), S_, SOFFIT, flat((126.2, t_up), (100.8, t_up), z_up), L))
@@ -168,9 +187,12 @@ def house_spec(ground_rel: Callable[[float, float], float]) -> dict:
     box(100.8, 126.2, t_up, TWO[2], SOFFIT - 0.15, SOFFIT, "frame")                                       # soffit
     # Faces above the lower roofs.
     walls.append(_upper((100.8, 68.8), (85.2, 68.8), S_, EAVE1, flat((100.8, 68.8), (85.2, 68.8), EAVE2), L))
-    walls.append(_upper((85.2, 68.8), (85.2, 90.1), E, 15.0, gable_top((85.2, 68.8), (85.2, 90.1), EAVE2, EAVE2 + rise_2), L))   # down to where the main roof's hip meets it
-    ga, gb = (SOUTH[0] + GABLET, SOUTH[2] + GABLET), (SOUTH[0] + GABLET, SOUTH[3] - GABLET)
-    walls.append(_upper(ga, gb, E, EAVE1 + GABLET * PITCH, gable_top(ga, gb, EAVE1 + GABLET * PITCH, EAVE1 + rise_s), L))   # front gable
+    walls.append(_upper((85.2, 68.8), (85.2, 90.1), E, 15.0, gable_top((85.2, 68.8), (85.2, 90.1), EAVE2, EAVE2 + rise_2), L))   # down below the front slope, which reaches 18 ft here
+    fs_, fw, fp = FRONT_GABLE
+    fa, fb = (fs_, tm_s - fw / 2), (fs_, tm_s + fw / 2)
+    fzb = shed_z(fs_)
+    fzp = fzb + fw / 2 * fp
+    walls.append(_upper(fa, fb, E, fzb - 0.3, gable_top(fa, fb, fzb, fzp), L))   # the front cross gable's face, siding
 
     # Roofs.
     def gable_roof(r, eave, rise, oh_s=(OH, OH), oh_t=(OH, OH)):
@@ -182,39 +204,29 @@ def house_spec(ground_rel: Callable[[float, float], float]) -> dict:
         quad((a, t1 + oh_t[1], eave - oh_t[1] * k), (b, t1 + oh_t[1], eave - oh_t[1] * k), (b, tm, zr), (a, tm, zr))
         box(a, b, tm - 0.4, tm + 0.4, zr - 0.05, zr + 0.2, "ridge")   # ridge cap
 
-    # South rooms: hipped front and back (the back's eave runs level, IMG_3465), with the small front gable set back on
-    # the front hip.
-    f0, f1, g0, g1 = SOUTH
-    lo, zb, zr = EAVE1 - OH * PITCH, EAVE1 + GABLET * PITCH, EAVE1 + rise_s
-    sw, se, nw, ne = (f1 + OH, g0 - OH, lo), (f0 - OH, g0 - OH, lo), (f1 + OH, g1 + OH, lo), (f0 - OH, g1 + OH, lo)   # eave corners
-    rb, rf = (f1 + OH - (tm_s - g0 + OH), tm_s, zr), (f0 + GABLET, tm_s, zr)        # ridge, back to front
-    fs, fn = (f0 + GABLET, g0 + GABLET, zb), (f0 + GABLET, g1 - GABLET, zb)          # the front gable's feet
-    quad(sw, rb, rf, fs); quad(sw, fs, se, se)        # south slope
-    quad(nw, rb, rf, fn); quad(nw, fn, ne, ne)        # north slope
-    quad(se, ne, fn, fs)                              # hipped front
-    quad(nw, sw, rb, rb)                              # hipped back
-    box(f0 + GABLET, rb[0], tm_s - 0.4, tm_s + 0.4, zr - 0.05, zr + 0.2, "ridge")   # ridge cap
     gable_roof(TWO, EAVE2, rise_2, oh_s=(0.6, OH), oh_t=(OH + OVERHANG, OH))
-    # The main roof over the entry, kitchen, porch and garage (owner's street photo, Nov 13 2026): one front slope
-    # rising west from a single eave along the whole front, from the SE bedroom wing to the garage end, the porch
-    # under it. Over the entry and kitchen a back slope comes down to the level back eave (IMG_3465), and the south end
-    # is hipped, so the hip climbs from the front corner by the bedroom wing up to the two-story (the street photo's
-    # diagonal). Each slope is drawn where it's the lowest of the three, which is how a hipped roof's planes meet.
-    p0 = PORCH[0] - 0.5
-    m0, m1, n0, n1 = MIDDLE
-    front = lambda s_, t_: shed_z(s_)  # noqa: E731
-    back = lambda s_, t_: lo + (m1 + OH - s_) * PITCH  # noqa: E731
-    hip = lambda s_, t_: shed_z(p0) + (t_ - n0) * PITCH  # noqa: E731
-    entry = [(p0, n0), (m1 + OH, n0), (m1 + OH, n1), (p0, n1)]                    # entry and kitchen, with the eaves
-    garage = [(p0, n1), (TWO[0], n1), (TWO[0], PORCH[3] + OH), (p0, PORCH[3] + OH)]   # porch and garage, to the two-story
-    for zone, planes in ((entry, (front, back, hip)), (garage, (front, hip))):
-        for pl in planes:
-            poly = zone
-            for other in planes:
-                if other is not pl:
-                    poly = _cut(poly, lambda s_, t_, a=pl, b=other: a(s_, t_) - b(s_, t_))
-            if len(poly) >= 3:
-                quad(*[(s_, t_, pl(s_, t_)) for s_, t_ in poly])
+    # The main roof over the south rooms, the entry and kitchen, the porch and the garage (owner's street photo, Nov 13;
+    # the SE walk, Nov 29): one front slope rising west from a single eave along the whole front, the porch under it, and
+    # over the south rooms, entry and kitchen a back slope down to the level back eave (IMG_3465). They meet in a ridge
+    # running north-south, with a gable end on the south (siding above the stone, a louvered vent at the peak). Over the
+    # porch and garage the front slope runs on up to the two-story's eave. Each slope is drawn where it's the lower.
+    n1 = MIDDLE[3]
+    main = [(p0, SOUTH[2] - OH), (MIDDLE[1] + OH, SOUTH[2] - OH), (MIDDLE[1] + OH, n1), (p0, n1)]
+    quad(*[(s_, t_, shed_z(s_)) for s_, t_ in _cut(main, lambda s_, t_: shed_z(s_) - back_z(s_))])
+    quad(*[(s_, t_, back_z(s_)) for s_, t_ in _cut(main, lambda s_, t_: back_z(s_) - shed_z(s_))])
+    quad(*[(s_, t_, shed_z(s_)) for s_, t_ in [(p0, n1), (TWO[0], n1), (TWO[0], PORCH[3] + OH), (p0, PORCH[3] + OH)]])
+    box(s_r - 0.4, s_r + 0.4, SOUTH[2] - OH, n1, z_r - 0.05, z_r + 0.2, "ridge")
+    # Where the front slope runs on past the ridge, over the garage, a sliver of wall closes it to the back slope.
+    walls.append(_upper((TWO[0], n1), (s_r, n1), S_, back_z(TWO[0]) - 0.3, [(0, shed_z(TWO[0])), (TWO[0] - s_r, z_r)], L))
+    # The cross gable on the front slope over the south rooms: its face set back from the wall, its ridge running back
+    # until it dies into the front slope (IMG_3674, 3679, 3686).
+    s_end = PORCH[0] + (fzp - PORCH_EAVE) / SHED_K
+    cross = lambda s_, t_: fzp - abs(t_ - tm_s) * fp  # noqa: E731
+    for ta, tb in ((tm_s - fw / 2 - 1.0, tm_s), (tm_s, tm_s + fw / 2 + 1.0)):
+        half = _cut([(fs_ - 1.0, ta), (s_end, ta), (s_end, tb), (fs_ - 1.0, tb)], lambda s_, t_: shed_z(s_) - cross(s_, t_))
+        if len(half) >= 3:
+            quad(*[(s_, t_, cross(s_, t_)) for s_, t_ in half])
+    box(fs_ - 1.0, s_end, tm_s - 0.3, tm_s + 0.3, fzp - 0.05, fzp + 0.15, "ridge")
 
     # Porch: floor, stone columns and the beam.
     box(PORCH[0], PORCH[1], PORCH[2], PORCH[3], min(ground_rel(PORCH[0], 75), 0) - 0.3, -0.3, "concrete", walk=True)
@@ -250,6 +262,16 @@ def house_spec(ground_rel: Callable[[float, float], float]) -> dict:
     box(a0 - 0.3, a1 + 0.3, b0 - 0.3, b1 + 0.3, g - 0.2, g + 0.25, "concrete", walk=True)
     box(a0, a1, b0, b1, g + 0.25, g + 3.1, "ac")
     box(a0 + 0.2, a1 - 0.2, b0 + 0.2, b1 - 0.2, g + 3.1, g + 3.2, "trim")
+    # The second condenser, by the south gable end, and the electric meter and panel on that wall by the SE corner, with
+    # a conduit up to the eave, where an overhead line comes in from the street (IMG_3675, 3678, 3681).
+    a0, a1, b0, b1 = AC2
+    g = ground_rel((a0 + a1) / 2, (b0 + b1) / 2)
+    box(a0 - 0.3, a1 + 0.3, b0 - 0.3, b1 + 0.3, g - 0.2, g + 0.25, "concrete", walk=True)
+    box(a0, a1, b0, b1, g + 0.25, g + 3.0, "ac")
+    box(a0 + 0.2, a1 - 0.2, b0 + 0.2, b1 - 0.2, g + 3.0, g + 3.1, "trim")
+    box(58.1, 58.8, 22.25, 22.7, 3.4, 4.8, "ac")                                   # meter
+    box(59.2, 60.5, 22.3, 22.7, 2.7, 5.0, "ac")                                    # panel
+    box(58.35, 58.55, 22.5, 22.7, 4.8, shed_z(56.7) - 0.2, "trim")                 # conduit to the eave
 
     # Band board on the north face's stone, and the gutters and downspouts (dark charcoal; photos 12, 16, IMG_3465).
     box(64.2, 126.2, 90.1 - 0.05, 90.1 + 0.15, STONE_N - 0.05, STONE_N + 0.55, "frame")
@@ -257,8 +279,8 @@ def house_spec(ground_rel: Callable[[float, float], float]) -> dict:
     box(TWO[0] - 0.6, TWO[1] + OH, TWO[3] + OH - 0.05, TWO[3] + OH + 0.4, z_n - 0.45, z_n + 0.05, "trim")   # two-story, north
     box(TWO[0] - 0.6, TWO[1] + OH, TWO[2] - OH - OVERHANG - 0.4, TWO[2] - OH - OVERHANG + 0.05, z_s - 0.45, z_s + 0.05, "trim")  # south
     box(SOUTH[1] + OH - 0.05, SOUTH[1] + OH + 0.4, SOUTH[2] - OH, MIDDLE[3], lo - 0.45, lo + 0.05, "trim")      # the back's level eave
-    box(PORCH[0] - 0.95, PORCH[0] - 0.5, MIDDLE[2], PORCH[3] + OH, shed_z(PORCH[0] - 0.5) - 0.45, shed_z(PORCH[0] - 0.5) + 0.05, "trim")  # the front eave
-    for s_, t_, ztop in ((85.6, 90.35, z_n), (125.8, 90.35, z_n), (126.45, t_up + 0.3, z_s), (101.05, 46.6, lo),
+    box(PORCH[0] - 0.95, PORCH[0] - 0.5, SOUTH[2] - OH, PORCH[3] + OH, shed_z(PORCH[0] - 0.5) - 0.45, shed_z(PORCH[0] - 0.5) + 0.05, "trim")  # the front eave
+    for s_, t_, ztop in ((85.6, 90.35, z_n), (125.8, 90.35, z_n), (126.45, t_up + 0.3, z_s), (101.05, 46.6, lo), (56.45, 23.1, shed_z(PORCH[0] - 0.5)),
                          (PORCH[0] - 0.7, PORCH[3] + 0.3, shed_z(PORCH[0] - 0.5))):
         box(s_ - 0.13, s_ + 0.13, t_ - 0.18, t_ + 0.18, min(ground_rel(s_, t_), 0) - 0.1, ztop - 0.2, "trim")
 
@@ -288,11 +310,16 @@ def house_spec(ground_rel: Callable[[float, float], float]) -> dict:
 
     opening(face_s=56.7, out=E, span=(28.4, 31.9), z=(2.8, 7.4), shutters=True)    # front, two shuttered windows (photo 18)
     opening(face_s=56.7, out=E, span=(41.2, 44.7), z=(2.8, 7.4), shutters=True)
-    opening(face_s=SOUTH[0] + GABLET, out=E, span=(tm_s - 0.8, tm_s + 0.8), z=(EAVE1 + rise_s - 2.4, EAVE1 + rise_s - 1.2),
-            mat="vent", frame=False)                                               # front gable vent (street photo)
+    opening(face_s=fs_, out=E, span=(tm_s - 0.8, tm_s + 0.8), z=(fzp - 2.0, fzp - 0.9), mat="trim", frame=False)   # the cross gable's dark vent
+    # The south gable end (IMG_3675, 3678; placed by the photos' camera geometry, +/-1 ft): the bedroom window by the SE
+    # corner, its head at the stone's top; three small high windows; a louvered vent at the peak.
+    opening(face_t=22.7, out=S_, span=(62.4, 65.6), z=(2.0, 7.0))
+    for s0_, s1_ in ((72.1, 73.8), (78.0, 79.8), (88.9, 90.6)):
+        opening(face_t=22.7, out=S_, span=(s0_, s1_), z=(3.6, 6.6))
+    opening(face_t=22.7, out=S_, span=(s_r - 1.5, s_r + 1.5), z=(z_r - 3.2, z_r - 1.2), mat="trim", frame=False)
     opening(face_s=69.2, out=E, span=(52.6, 55.6), z=(0, 6.8), mat="door", frame=True)   # front door, in the recess
-    opening(face_s=64.2, out=E, span=(60.7, 66.7), z=(3.0, 7.0))                   # kitchen window (floor plan)
-    opening(face_s=64.2, out=E, span=(73.8, 79.8), z=(3.0, 7.0))                   # garage window (owner's markup)
+    opening(face_s=64.2, out=E, span=(62.0, 68.3), z=(0.6, 6.7))                   # kitchen window: tall, nearly to the floor (IMG_3686, +/-1.5 ft)
+    opening(face_s=64.2, out=E, span=(81.3, 87.5), z=(1.2, 6.9))                   # garage window, the same (IMG_3686; was the owner's markup at t 73.8-79.8)
     opening(face_t=90.1, out=N, span=(66.7, 82.7), z=(-0.4, 7.0), mat="garage-door", frame=True)   # 16 x 7 (photo 16)
     opening(face_t=90.1, out=N, span=(74.0, 75.5), z=(12.6, 14.1), mat="vent", frame=False)   # louvered vent over the door's middle (photo 16)
     for s in NORTH_UP[:3]:                                                         # two-story north (photo 12): short windows in the stone,

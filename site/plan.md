@@ -36,6 +36,11 @@ before its first dig.
      trenches next time it pumps.
 2. **Locate the buried electric line.** It runs underground from the meter pole at the NW
    fence corner to the house's NW corner (owner, Oct 18 2026). The route between isn't known.
+   - **First, check which meter feeds the house** (Nov 29 photos). The house's south wall has
+     a meter and the main panel, fed overhead from the street. Compare the meter number on the
+     electric bill. If the house is on that one, find out what the NW pole's meter and its
+     buried line serve (the well? the old barn?) before planning its reroute (notes, "The
+     house from the SE yard walk").
    - **Look in the pole's disconnect too:** its breaker size and whether it has spare spaces.
      Building A's power comes from there (project 1).
    - **Straight, it would pass over the well,** so it probably bends around it, and maybe
@@ -440,8 +445,8 @@ house's west end, ~1 dB or less elsewhere.
     the windows is the limit by then (~12–12.5 dB for windows that passed nothing), so pick one.
   - Seal the frames, doors and vents in the same job: leaks move every result by several dB.
   - **Indow Acoustic Grade on everything but the east side:** ~17 counted windows (~172 sq ft)
-    plus the south bedrooms' (not in the model yet), ~$8.3–9k at Indow's $39/sq ft (10+ inserts),
-    ~$8.8–9.8k with sales tax, plus shipping; DIY.
+    plus the south bedrooms' 4 (~31 sq ft, Nov 29 photos): ~203 sq ft, ~$7.9k at Indow's $39/sq ft
+    (10+ inserts), ~$8.4–8.6k with sales tax, plus shipping; DIY.
     About ~9–10 dB indoors on the north side.
   - **A replacement window for looks:** spec heavy laminated glass (OITC ~34 or more, ~$1,200–1,800
     a window installed, vs ~$400–470 for an insert). Its acoustic upgrade (~$150–600) is about an

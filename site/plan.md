@@ -32,6 +32,10 @@ before its first dig.
      add-on was reviewed. The kitchen and a future ~400 sq ft master addition (owner, Nov 29) take
      the house to ~4,500 sq ft, the edge of the next size bracket. Find where a larger field could
      go, and keep that area clear of building A (notes, "A future master addition").
+   - **The system is far past its life** (owner, Nov 29). Its replacement could move to the
+     front yard: ~200 ft from the well, pumped from the street, sized for ~4,500 sq ft. Then
+     building A needn't hold the north strip for a bigger field. It has to fit round the front
+     oaks and the deferred drive (notes, "A replacement septic system in the front yard?").
    - The slab comes within 13.4 ft of the septic access pipe, and the short block wall by
      it stands on the 10 ft keep-out's edge. Nothing gets dug, poured or driven over the tank.
    - The county's building permit wants a site plan showing the septic system anyway.
@@ -511,6 +515,10 @@ measurements. What ties it to the rest of this plan:
 
 **Later, and not priced for now** (owner, Oct 24 2026): the building comes first, and the drive much
 later in the planning. It stays in the renders, to show the future work.
+
+**Leave room for a front-yard septic system** (Nov 29 2026): the old system is past its life, and
+its replacement may move to the front. No paving or driving over its field or spray area; design
+the two together (notes, "A replacement septic system in the front yard?").
 
 See `drives.png` (the whole system), `front-yard.png` (the front) and the 3D viewer. Notes, "The
 drive, redesigned from scratch", has the detail, the clearances and the sources.

@@ -4341,6 +4341,48 @@ drawn.
   - the deck;
   - nothing over the septic system.
 
+### A replacement septic system in the front yard? (owner, Nov 29 2026)
+
+The system is far past its expected life (owner), so a replacement is likely. Could it move
+toward Candelaria? Probably, and the front has real advantages. A licensed designer's site
+evaluation for Travis County's permit decides it.
+
+- **The rules** (30 TAC 285.91, Table X, as reproduced; check the current figure):
+  - from a private water well: 50 ft to the tanks, 100 ft to a drainfield or a spray area;
+  - from property lines: ~5 ft for tanks and fields, more for spray (the designer's table);
+  - from foundations and pressurized water lines: a few ft to ~10 ft.
+  - **The front yard is ~185–225 ft from the well,** twice what's needed. The north strip
+    today is much closer.
+- **The ground** (2017 lidar, ±0.5 ft):
+  - The lot falls toward the back and the south. The front yard sits within ~2 ft of the floor
+    (1,055.5): ~1,053.5–1,054.5 in its south half, ~1,055.5–1,059 toward the north.
+  - A sewer from the house's north side round to a tank in the front's north half falls ~1 ft
+    over ~120 ft and ends ~4 ft deep there: gravity works.
+  - The south rooms could also drain to the front's lower south half.
+  - An aerobic system (the usual choice on the thin soils over limestone here) has a pump tank
+    for its spray or drip field anyway.
+- **What it frees:**
+  - the north strip: no unknown drainfield under or near building A, no 10 ft ring round the
+    access pipe, no reserve area to hold;
+  - the pump truck's lane through the yard: it would pump from the street;
+  - and it can be sized for ~4,500 sq ft from the start.
+- **What it has to fit round:**
+  - **The front oaks.** Tanks and trenches stay out of their root zones, as with the twin oak.
+    Drip or spray on the surface is gentler on roots than trenches.
+  - **The drive** (project 4, deferred, redesigned from scratch). Loop D, the forecourt and the
+    porte-cochère cover much of the front. Nothing is paved or driven over a field or spray area;
+    tanks can take traffic only with traffic-rated lids. Design the two together.
+  - **Spray** needs a few thousand square feet of lawn and sprays nothing onto drives, walks or
+    over lot lines.
+  - **The Edwards Aquifer:** if the lot is on its recharge zone, 30 TAC 285.40 adds design
+    requirements. The neighbors' plans put the area in the Barton Springs Zone.
+- **Rough cost:** an aerobic system with spray, ~$15–25k, plus re-routing the house's sewer line
+  to the front, and a required maintenance contract (~$300–600 a year). ±50%.
+- **For now:**
+  - building A still stays clear of the existing system until it's replaced;
+  - but it needn't hold the north strip for a bigger field if the replacement goes to the front;
+  - the drive's design should leave a front area for it.
+
 ### Windows and doors
 
 - Traffic noise is heavy in low frequencies. Compare windows by **OITC** (made for traffic

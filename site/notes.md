@@ -4287,6 +4287,11 @@ drawn.
   - Today's ~3,711 and the kitchen's ~4,105 both sit in the 360 gal/day bracket. **~4,505 crosses
     into 420.** Keeping the total just under 4,500 (an addition of ~380 sq ft or less, by these
     numbers) keeps the bracket. The county's and the kitchen repo's areas would need checking.
+  - The garage's intake is likewise for a larger kitchen and some indoor storage, not occupancy
+    (owner, Nov 29). **Storage may not count:** if part of the garage stays unconditioned
+    storage, it may not be living area for this table. ~30 sq ft or more of that keeps the total
+    under 4,500 even with a full 400 sq ft addition. Ask the county's OSSF office how they count
+    it before the kitchen's layout is fixed.
   - Travis County's septic (OSSF) office reviews additions and conversions that add living
     area. If the system was permitted for the original house (before the two-story add-on), even
     the kitchen could trigger an upgrade. The permit file (plan, Step 0) shows what it was

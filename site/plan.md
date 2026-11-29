@@ -28,6 +28,10 @@ before its first dig.
 1. **Find the septic tank and drainfield.** Get the septic permit file from Travis County's
    on-site sewage facility (OSSF) office for this address. It usually has a drawing of the
    tank and drainfield.
+   - **Also note what it was sized for** (gal/day, bedrooms, area), and whether the two-story
+     add-on was reviewed. The kitchen and a future ~400 sq ft master addition (owner, Nov 29) take
+     the house to ~4,500 sq ft, the edge of the next size bracket. Find where a larger field could
+     go, and keep that area clear of building A (notes, "A future master addition").
    - The slab comes within 13.4 ft of the septic access pipe, and the short block wall by
      it stands on the 10 ft keep-out's edge. Nothing gets dug, poured or driven over the tank.
    - The county's building permit wants a site plan showing the septic system anyway.
@@ -44,7 +48,9 @@ before its first dig.
      The second (~$5–11k) retires the buried line and drops the reroute (~$3.5–6k), leaving the
      NW pole for building A alone. It's nearly a wash if the kitchen needs a bigger front service
      anyway. One electrician's visit to both panels (sizes, makes, circuits, a load calculation
-     with the kitchen and building A) settles it (notes, "Two electric services").
+     with the kitchen, the future master addition, an EV charger and building A) settles it.
+     All-electric at ~4,500 sq ft, one service needs ~320 A, not 200 (notes, "Two electric
+     services", "A future master addition").
    - **Look in the pole's disconnect too:** its breaker size and whether it has spare spaces.
      Building A's power comes from there (project 1).
    - **Straight, it would pass over the well,** so it probably bends around it, and maybe

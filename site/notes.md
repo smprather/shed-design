@@ -4269,6 +4269,54 @@ then placed the windows from where they fall in the frame (±1 ft).
     - a load calculation with the kitchen and building A.
   - Decide before building A's groundwork, since path 2 drops its first part.
 
+### A future master addition, ~400 sq ft (owner, Nov 29 2026)
+
+The owner plans, on a long horizon, to add ~400 sq ft to the downstairs master bedroom and its
+bath: making them larger, not adding a bedroom or occupancy. That brings the house to ~4,500
+sq ft: the county's 3,711 (2,829 + 882), plus the garage turned kitchen (~394), plus ~400. It
+should count in any expensive decision made now. Where it would go isn't settled; its spot isn't
+drawn.
+
+- **Septic: the biggest link.**
+  - Texas sizes a house's septic system by bedrooms *or* living area, whichever gives more (30
+    TAC 285.91, Table III, as read here; the county's OSSF office confirms). So area counts even
+    with no new bedroom or occupancy. With water-saving fixtures:
+    - under 3,500 sq ft: 300 gal/day;
+    - under 4,500: 360;
+    - under 5,500: 420.
+  - Today's ~3,711 and the kitchen's ~4,105 both sit in the 360 gal/day bracket. **~4,505 crosses
+    into 420.** Keeping the total just under 4,500 (an addition of ~380 sq ft or less, by these
+    numbers) keeps the bracket. The county's and the kitchen repo's areas would need checking.
+  - Travis County's septic (OSSF) office reviews additions and conversions that add living
+    area. If the system was permitted for the original house (before the two-story add-on), even
+    the kitchen could trigger an upgrade. The permit file (plan, Step 0) shows what it was
+    sized for.
+  - **A bigger drainfield needs room, and the system is in the north strip, where building A
+    goes.** Before building A is placed for good, find the tank and the field, and where a
+    larger field (or a second one) could go. Keep that area clear.
+- **Electrical: size for the final house.** A rough load calculation (NEC 220.82) for ~4,500
+  sq ft with the kitchen, the well pump and one 48 A EV charger, before building A:
+  - **all-electric** (heat pumps with strip heat, electric range, water heater and dryer;
+    ~9 tons): ~59 kVA, **~245 A**. Without the EV, ~225 A.
+  - **gas** for heat, water heater, range and dryer: ~34 kVA, ~145 A.
+  - So a single 200 A service covers it on gas. **All-electric needs a ~320 A ("400 A class")
+    service** (two 200 A panels on one meter base), or the two services the house already has.
+  - That changes "Path 2" (moving the add-on onto the front service): all-electric, it's a
+    320 A upgrade, ~$6–10k plus the feeder, not ~$3–6k. Keeping two services already gives that
+    capacity in total. Have the electrician's load calculation include the kitchen, this
+    addition, an EV charger and building A, and say which fuel each load uses.
+- **HVAC:** ~4,500 sq ft in Austin wants ~8–9 tons of cooling with today's envelope, across the
+  two existing systems and likely a mini-split for the addition. When either system is
+  replaced, size it for the final house. The window inserts trim the load a little.
+- **Impervious cover:** +400 sq ft takes "now" from 16.6% to ~17.8%, and with building A and its
+  aprons to ~21%, if the limit applies (plan, impervious cover).
+- **Where it can go:**
+  - side setbacks of 10 ft and the 45 ft front line (deed restrictions);
+  - the big oaks close along the south wall (Nov 29 photos);
+  - the chimney on the back wall;
+  - the deck;
+  - nothing over the septic system.
+
 ### Windows and doors
 
 - Traffic noise is heavy in low frequencies. Compare windows by **OITC** (made for traffic

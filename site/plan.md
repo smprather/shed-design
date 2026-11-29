@@ -5,7 +5,7 @@ sources, corrections and dates. This file says what we're doing, in what order, 
 still undecided. Update it when a decision changes; record the facts behind the change in
 `notes.md`.
 
-Last updated: Nov 15 2026 (the north-line wall dropped: ~$30k for ~2 dB; the window upgrades are the noise plan. Nov 13–14: the rebuilt US-290 in the 3D page, and the fence and window study, `fence_noise.py`). Nov 12 2026 (the 1971 deed restrictions found: no fence past the 45 ft line, and a detached building A isn't allowed on its face; an attorney's read comes before the kit. Nov 2: building A's groundwork: the house's power line moved to a new 207 ft run in conduit round the building, and the slab's crushed-rock base, for the owner to do themselves; `site/building-a-groundwork.md`. $85k all in. Oct 31: building A drawn turned 22.5° counter-clockwise and 4.75 ft off the fence, so a boat can drive out in one move; $82k all in; not settled. Oct 30: towing a boat in and out. Oct 28: the doors in the south gable end, a 12 × 12 for a boat and a 10 × 8, burgundy with black trim; on 14 ft legs and a slab dug into its high side, with power and closed-cell foam insulation: ~$83k all in, $51k of it the building on its slab; it comes first, and the drive much later).
+Last updated: Nov 29 2026 (two electric services: the add-on on the NW pole's meter through the buried line, the original house on a meter on its south wall; the house's roof and south face from the SE yard walk). Nov 15 2026 (the north-line wall dropped: ~$30k for ~2 dB; the window upgrades are the noise plan. Nov 13–14: the rebuilt US-290 in the 3D page, and the fence and window study, `fence_noise.py`). Nov 12 2026 (the 1971 deed restrictions found: no fence past the 45 ft line, and a detached building A isn't allowed on its face; an attorney's read comes before the kit. Nov 2: building A's groundwork: the house's power line moved to a new 207 ft run in conduit round the building, and the slab's crushed-rock base, for the owner to do themselves; `site/building-a-groundwork.md`. $85k all in. Oct 31: building A drawn turned 22.5° counter-clockwise and 4.75 ft off the fence, so a boat can drive out in one move; $82k all in; not settled. Oct 30: towing a boat in and out. Oct 28: the doors in the south gable end, a 12 × 12 for a boat and a 10 × 8, burgundy with black trim; on 14 ft legs and a slab dug into its high side, with power and closed-cell foam insulation: ~$83k all in, $51k of it the building on its slab; it comes first, and the drive much later).
 
 ## The four projects
 
@@ -36,11 +36,15 @@ before its first dig.
      trenches next time it pumps.
 2. **Locate the buried electric line.** It runs underground from the meter pole at the NW
    fence corner to the house's NW corner (owner, Oct 18 2026). The route between isn't known.
-   - **First, check which meter feeds the house** (Nov 29 photos). The house's south wall has
-     a meter and the main panel, fed overhead from the street. Compare the meter number on the
-     electric bill. If the house is on that one, find out what the NW pole's meter and its
-     buried line serve (the well? the old barn?) before planning its reroute (notes, "The
-     house from the SE yard walk").
+   - **Two services** (owner, Nov 29 2026): the original house is on the meter on its south
+     wall, fed overhead from the street; **the add-on is on the NW pole's meter,** through this
+     buried line. So the line is live and the reroute stands. Its cutover takes the add-on's
+     power off for a few hours, not the whole house's (notes, "Two electric services").
+   - **Decide first: keep both services, or move the add-on onto an upgraded front service?**
+     The second (~$5–11k) retires the buried line and drops the reroute (~$3.5–6k), leaving the
+     NW pole for building A alone. It's nearly a wash if the kitchen needs a bigger front service
+     anyway. One electrician's visit to both panels (sizes, makes, circuits, a load calculation
+     with the kitchen and building A) settles it (notes, "Two electric services").
    - **Look in the pole's disconnect too:** its breaker size and whether it has spare spaces.
      Building A's power comes from there (project 1).
    - **Straight, it would pass over the well,** so it probably bends around it, and maybe
@@ -262,8 +266,8 @@ Tube frame, dealer-installed (owner, Oct 18 2026: red-iron is out).
 
 **Power** (owner, Oct 24 2026):
 - **It comes from the meter pole,** not from the house's line.
-  - The meter and the house's disconnect are on the pole at the NW fence corner, ~40 ft from
-    the building.
+  - The meter and the add-on's disconnect are on the pole at the NW fence corner, ~40 ft from
+    the building. (The original house has its own meter, on its south wall: Nov 29.)
   - The building gets its own 100 A breaker there. If the disconnect has no spare spaces, it
     becomes a meter-main with spaces, and Pedernales Electric pulls and resets the meter for
     the swap.

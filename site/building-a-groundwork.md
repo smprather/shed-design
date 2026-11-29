@@ -98,8 +98,10 @@ Prices are rough Central Texas figures, not local quotes.
 
 ### Why it has to move
 
-- The meter and the house's disconnect are on the pole at the lot's NW fence corner. The line
-  runs underground from there to the house's NW corner.
+- The meter and the disconnect for the add-on are on the pole at the lot's NW fence corner. The
+  line runs underground from there to the house's NW corner. (The house has two services, owner,
+  Nov 29 2026: this one feeds the add-on; the original house is on a second meter, on its south
+  wall, fed overhead from the street.)
 - Drawn straight between those ends, it's 136 ft long, passes 0.6 ft from the well, and runs
   24 ft under the building. That's 35 ft through the dig, the slab and the aprons.
 - The real route bends somewhere, at least round the well, and only the locate will show
@@ -159,8 +161,8 @@ Prices are rough Central Texas figures, not local quotes.
   - **You:** the locate, the trench, the conduit, the pull box, the bedding, the warning tape
     and the backfill. That's most of the labor.
   - **A licensed electrician:** the conduit and wire sizes, the pull, the terminations at
-    both ends, and the cutover. That means a few hours with the house's power off at the
-    pole's disconnect.
+    both ends, and the cutover. That means a few hours with the add-on's power off at the
+    pole's disconnect; the rest of the house stays on its own meter.
     - Aluminum lugs need torque specs and anti-oxidant paste.
     - The run to the house is a feeder, which must be 4-wire. If the old one is 3-wire, the
       house panel's neutral and ground get separated.

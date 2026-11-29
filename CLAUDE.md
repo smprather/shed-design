@@ -27,8 +27,8 @@ limits:
   sections, and correct earlier text when it's superseded.
 - `site/measurements.md` and `site/measurements.csv` hold the field shot list and the tape
   baseline.
-- `site/building-a-groundwork.md` is building A's groundwork, step by step: the house's power line
-  moved round it, and the slab's rock base (parts lists, for the owner to do themselves).
+- `site/building-a-groundwork.md` is building A's groundwork, step by step: the add-on's power line
+  (the house has two services: the add-on on the NW pole's meter, the original house on a meter on its south wall) moved round it, and the slab's rock base (parts lists, for the owner to do themselves).
 - The maps in `site/*.png` are rendered by the scripts in `tools/`. Don't edit the maps by
   hand.
 - **The garage-to-kitchen conversion lives in the private repo
@@ -81,7 +81,7 @@ Each script carries its dependencies inline (PEP 723). Run them from the repo ro
 | `fence_noise.py` | the north-line fence options on the rebuilt US-290 section: today's leaky 8 ft fence vs. sealed, 8 and 10 ft on the line, board-on-board vs. picket–MLV–picket; outdoor dB at the north wall and yard (ISO 9613-2 over the top in octave bands, each fence's transmission loss with its gaps; pinned to TxDOT's 64 dB(A)), indoor dB with window upgrades, and how much of each road shows from the ground floor, upstairs and the yard (printed tables; `--gaps`, `--main-db`, `--window-leak`, and `--sweep FROM:TO:STEP` for a wall's height; today's north and upstairs windows are thin-gap double-pane). It supersedes `noise_model.py`'s flat-road geometry |
 | `us290_layout.py` | US-290's rebuilt cross-section in site ft (`HWY_*`: the eastbound frontage road off the aerial, the main lanes in a cut, the westbound frontage road up the bank), shared by `plan3d.py` and `fence_noise.py` |
 | `cmu_cost.py` | DIY block-wall material takeoff (printed table) |
-| `a_groundwork.py` | `site/a-groundwork.png` and the numbers in `site/building-a-groundwork.md`: building A's corners tied to the surveyed line, the house's power line in a new run round it (`ROUTE`, a pull box, the building's feeder sharing its first leg; clearances, bends), the slab's crushed-rock base (strip, dig, base tons, aprons; `--base`, `--strip`, `--soil`), the swale's French drain to daylight, and the sprinklers from `site/irrigation-2017.json` against all of it (heads in the dig, crossings) |
+| `a_groundwork.py` | `site/a-groundwork.png` and the numbers in `site/building-a-groundwork.md`: building A's corners tied to the surveyed line, the add-on's power line (from the NW pole's meter) in a new run round it (`ROUTE`, a pull box, the building's feeder sharing its first leg; clearances, bends), the slab's crushed-rock base (strip, dig, base tons, aprons; `--base`, `--strip`, `--soil`), the swale's French drain to daylight, and the sprinklers from `site/irrigation-2017.json` against all of it (heads in the dig, crossings) |
 | `irrigation_plan.py` | `site/irrigation-2017.json`: the sprinklers from the house's 2017 irrigation plan (the photo is private: `shed-design-private/property/irrigation-plan-2017.webp`), digitized by a projective fit on the lot's and house's corners: the back yard's rotor zones, the mainline, the valves, the controller and the rain sensor, in site ft (±5–10 ft; the plan is schematic) |
 | `shed_cost.py` | turnkey budget for the building at site A, the 30 × 30 × 14 kit on a slab dug into its high side, and the same slab balanced or built up for comparison (printed tables; the dig, rock, fill, graded slope, wall, stem walls and aprons from the lidar, construction access with no drive yet, power from the meter pole and the service line's reroute, closed-cell foam insulation; `--level`, `--soil`) |
 | `impervious_cover.py` | impervious cover now, and with the building and the new drive (gravel counted and not), vs. the limit (printed tables) |

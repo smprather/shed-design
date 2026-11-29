@@ -57,7 +57,7 @@
       "geometry": { "kind": "point", "point_m": [22.6, -1.0], "z": "terrain" },
       "source": "owner's photo, Oct 13 2026: meter and disconnect on a wood pole at the yard's NW fence corner; conduit runs up to the overhead drop and down into the ground. Owner confirmed the underground feed, Oct 18 2026",
       "status": "position from the photo, +/-2 m",
-      "notes": "The house's electric service: overhead to this pole, then underground to the house's NW corner (owner, Oct 18 2026), along a route not yet located. It's private past the meter, so 811 won't mark it. See buried_service_line_assumed. Have a private locator trace it before digging the north end of the back-line planting, building B's or site A's footings, or a US-290 wall footing."
+      "notes": "The add-on's electric service: overhead to this pole, then underground to the house's NW corner (owner, Oct 18 2026), along a route not yet located. The original house has its own meter, on its south wall, fed overhead from the street (owner, Nov 29 2026). It's private past the meter, so 811 won't mark it. See buried_service_line_assumed. Have a private locator trace it before digging the north end of the back-line planting, building B's or site A's footings, or a US-290 wall footing."
     },
     {
       "entity_id": "buried_service_line_assumed",

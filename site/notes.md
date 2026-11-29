@@ -4203,7 +4203,8 @@ then placed the windows from where they fall in the frame (±1 ft).
 - **For the windows' count and cost** (Indow): the south bedrooms' outside wall has 4 windows,
   ~16 + 3 × 5 = ~31 sq ft, not the 40–60 sq ft allowed. The estimate for every window but the east
   side drops to ~203 sq ft, **~$7.9k** at $39/sq ft (~$8.4–8.6k with sales tax), plus shipping.
-- **Open question: where does the house's power come in?**
+- **Open question: where does the house's power come in?** (Answered the same day: see "Two
+  electric services" below.)
   - The Oct 18 understanding is that the meter pole at the NW fence corner feeds the house
     underground. These photos show a meter (a current smart meter) and the main panel on the
     house's south wall, fed overhead from the street side.
@@ -4214,6 +4215,59 @@ then placed the windows from where they fall in the frame (±1 ft).
     budget) might be a dead line to cap, or a live one to the well.
   - **Check:** which meter's number is on the electric bill; and with the house's main breaker
     off, whether the NW pole's disconnect still powers anything.
+
+### Two electric services (owner, Nov 29 2026)
+
+- **The house has two meters.**
+  - The original house is on the meter on its south wall, fed overhead from the street.
+  - **The add-on is powered from a separate meter connection:** the one on the NW fence-corner
+    pole, through the buried line to the house's NW corner.
+  - When the owners bought the house, the add-on went without power for a few days while they
+    worked this out; even the electric company didn't know.
+  - "The add-on" is read here as the two-story wing, where the buried line arrives (the house's
+    NW corner). Which circuits the garage and the kitchen are on is still to be found.
+- **For building A:**
+  - **The buried line is live,** so its reroute round the building stands, as budgeted
+    (`site/building-a-groundwork.md`).
+  - The cutover takes only the add-on's power off for a few hours.
+  - Building A's 100 A breaker goes on the same pole, so it shares that service with the add-on.
+    - Read the service's size off the pole's main breaker before buying the breaker.
+    - Have the electrician run a load calculation for the add-on plus the building's heater,
+      lights and tools.
+    - If it's tight, the building's feeder could come from the street-side service instead.
+- **For the kitchen** (the private repo): know which service each circuit is on before the
+  conversion's electrical work. If the garage is on the add-on's service, the new kitchen's range
+  and appliance circuits could land on either panel.
+- **For safety:**
+  - Label both panels and both disconnects: "this house has two services; the other is at...".
+  - Anyone working on the wiring must shut off both. A circuit dead at one panel may still be
+    live from the other.
+- **Two meters mean two monthly base charges.**
+- **Put the whole house on the front meter?** (owner's question, same day)
+  - **Why it's likely split:** probably expedience when the add-on went in, not an engineering
+    need. The original 1970s service was likely too small for the add-on's load. A second
+    service off a pole that was already there (it may once have fed the barn and the well) was
+    cheaper than upgrading the house's service and panel. Nothing seen says it must stay this way.
+  - **Path 1, keep both** (today's plan):
+    - reroute the add-on's line round building A (~$3.5–6k, budgeted);
+    - building A shares the NW service with the add-on (load calculation).
+  - **Path 2, move the add-on onto the front service:**
+    - upgrade the front service, likely to 200 A, new meter base and main panel (~$3–6k);
+    - run a 4-wire feeder (~100 ft or more, through the attic or a trench) to the add-on's panel,
+      which becomes a subpanel (~$2–5k).
+    - Then the NW pole's service serves only building A (and the well, if it's on it).
+    - The old buried line is cut and capped, with no reroute trench through the north strip and
+      no cutover under the add-on.
+    - ~$5–11k against the reroute's ~$3.5–6k, ±50%.
+  - **The kitchen tips it.** A kitchen's range, appliance circuits and lighting may need a bigger
+    front service anyway. If so, path 2's extra is mostly the feeder (~$2–5k), roughly a wash
+    with the reroute, and the house ends up with one service and no two-panel trap.
+  - **Before choosing:** one electrician's visit to both services:
+    - each main breaker's size and each panel's make and age (a Federal Pacific or Zinsco panel
+      would settle it: replace);
+    - which circuits are where (the garage, the well pump);
+    - a load calculation with the kitchen and building A.
+  - Decide before building A's groundwork, since path 2 drops its first part.
 
 ### Windows and doors
 

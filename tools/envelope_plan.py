@@ -14,6 +14,7 @@ Run: uv run tools/envelope_plan.py
 
 import json
 import math
+import os
 
 from site_plan import (
     CYAN, GREEN, MAGENTA, PARCEL, RED, REPO, SITE_B, WELL, WHITE, YELLOW,
@@ -80,6 +81,21 @@ def turned(corners, turn: float, shift: float):
 
 
 SITE_A = turned(SITE_A_SQUARE, A_TURN, A_SHIFT)
+
+# Site A2 (owner, Nov 29 2026: "a big swing"): with the septic system moved to the front yard (septic_layout.py), the
+# north strip is free of the old system's keep-outs. A2 is square to the line again, 10 ft inside it like site A, its
+# doors in the east gable end facing Candelaria, slid east until its truck apron (A2_APRON ft deep) comes to 12 ft
+# from the twin oak's trunks (their no-dig rings) and the building to 5 ft from the two-story's eave (site_a2.py finds
+# it). SITE_A2_ACTUAL is NW, NE, SE, SW as built; SITE_A2 lists the same corners in building A's own frame, whose doors
+# are in its "SE-SW" wall, so every tool that takes SITE_A can take it: [SW, NW, NE, SE].
+A2_X0 = 154.0      # site x of the NW corner's foot on the setback line
+A2_APRON = 24.0    # ft: the apron's depth out from the doors, for a pickup to park on and hitch or unhitch the trailer
+SITE_A2_ACTUAL = line_rect(A2_X0, 30, 30, inset=5.0)
+SITE_A2 = [SITE_A2_ACTUAL[3], SITE_A2_ACTUAL[0], SITE_A2_ACTUAL[1], SITE_A2_ACTUAL[2]]
+# SHED_SITE=a2 in the environment makes A2 the building every tool draws and prices; site A stays the default.
+SHED_SITE = os.environ.get("SHED_SITE", "a").lower()
+if SHED_SITE == "a2":
+    SITE_A = SITE_A2
 
 
 def circle(plan: Plan, c, r, **kw):

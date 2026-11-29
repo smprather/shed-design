@@ -28,8 +28,8 @@ import numpy as np
 import polars as pl
 import rich_click as click
 
-from site_plan import BUILDING_LINE, FENCE_TRACE, HOUSE, PARCEL, REPO, SITE_B, WELL, en_to_site, north_line_y, site, st
-from site_b_plan import HOSE, house_north_y
+from site_plan import BUILDING_LINE, FENCE_TRACE, HOUSE, PARCEL, REPO, WELL, en_to_site, north_line_y, site, st
+from site_b_plan import HOSE
 from drive_layout import (
     CURB, CUT_SLOPE, ROAD, ROAD_LINES, ROAD_T, SLAB_OVER_LOW, SLAB_SECTION, SWALE, SWALE_DROP, aprons_a,
     layout as drive_layout,
@@ -37,7 +37,7 @@ from drive_layout import (
 from front_layout import EXISTING_DRIVE, FRONT_WALK, offset
 from house_layout import FF_FT, NORTH_UP, house_spec, porte_spec
 from us290_layout import HWY_BARRIER, HWY_MAIN, HWY_POLES, HWY_ROAD, HWY_STATIONS, HWY_WALL, HWY_Z, hwy_frame, hwy_offsets, hwy_profile
-from envelope_plan import SITE_A
+from envelope_plan import SHED_SITE, SITE_A
 
 SPEC = REPO / "property_total_plan.jsonc"
 TERRAIN = REPO / "site" / "terrain-lidar.json"
@@ -151,13 +151,28 @@ class Terrain:
         z = self.natural(x, y)
         for poly, (x0, y0, x1, y1), level in self.cuts:
             if x0 <= x <= x1 and y0 <= y <= y1 and inside((x, y), poly):
-                z = min(z, level(x, y))
+                z = level.apply(z, x, y)
         return z
 
-    def cut(self, poly: list[Pt], level) -> None:
-        """Dig the ground down to level(x, y) (m) inside poly (plan m). Everything that asks for the ground sees it, and
-        the terrain mesh is drawn finer around it."""
-        self.cuts.append((poly, (min(p[0] for p in poly), min(p[1] for p in poly), max(p[0] for p in poly), max(p[1] for p in poly)), level))
+    class _Grade:
+        """A graded area's levels: dug down to cut(x, y), and built up to fill(x, y) where one is given. Called, it gives
+        the cut level (what the mesh compares with the lidar to find the dug ground)."""
+
+        def __init__(self, cut, fill=None) -> None:
+            self.cut, self.fill = cut, fill
+
+        def __call__(self, x: float, y: float) -> float:
+            return self.cut(x, y)
+
+        def apply(self, z: float, x: float, y: float) -> float:
+            z = min(z, self.cut(x, y))
+            return max(z, self.fill(x, y)) if self.fill else z
+
+    def cut(self, poly: list[Pt], level, fill=None) -> None:
+        """Dig the ground down to level(x, y) (m) inside poly (plan m), and build it up to fill(x, y) where given.
+        Everything that asks for the ground sees it, and the terrain mesh is drawn finer around it."""
+        self.cuts.append((poly, (min(p[0] for p in poly), min(p[1] for p in poly), max(p[0] for p in poly), max(p[1] for p in poly)),
+                          self._Grade(level, fill)))
 
     @classmethod
     def _bilinear(cls, xs: list[float], ys: list[float], z: list[list[float]], x: float, y: float) -> float:
@@ -399,7 +414,7 @@ class Obj:
                                                 f = da / (da - db)
                                                 ring.append((pa[0] + f * (pb[0] - pa[0]), pa[1] + f * (pb[1] - pa[1])))
                                         if len(ring) >= 3:
-                                            sink([(x, y, min(g.natural(x, y), level(x, y))) for x, y in ring])
+                                            sink([(x, y, level.apply(g.natural(x, y), x, y)) for x, y in ring])
                             rest = rest.difference(poly)
                         for piece in getattr(rest, "geoms", [rest]):
                             if piece.geom_type == "Polygon" and piece.area > 1e-6:
@@ -718,7 +733,7 @@ def backyard(ground: Terrain, to_m: Frame) -> dict:
 
 def write_viewer(path: Path, obj_text: str, plan: dict, checks: list[dict], backyard: dict,
                  trees: dict, canopy: dict | None, z0_ft: float, building_b: dict | None,
-                 house: dict | None, building_a: dict, focus: dict | None = None) -> None:
+                 house: dict | None, building_a: dict, focus: dict | None = None, variant: dict | None = None) -> None:
     """Fill the viewer template with the model, the plan's entity notes, the checks, the back-yard view,
     the trees, buildings B's and A's placement and the house (the viewer draws them in detail). `focus` makes it the
     close-up page: its title, views, labels and stored-view key."""
@@ -736,7 +751,10 @@ def write_viewer(path: Path, obj_text: str, plan: dict, checks: list[dict], back
             .replace("/*BUILDING_B*/", json.dumps(building_b))
             .replace("/*BUILDING_A*/", json.dumps(building_a))
             .replace("/*HOUSE*/", json.dumps(house))
-            .replace("/*FOCUS*/", json.dumps(focus)))
+            .replace("/*FOCUS*/", json.dumps(focus))
+            .replace("/*VARIANT*/", json.dumps(variant).replace("</", "<\\/")))
+    if variant:
+        head = head.replace("<title>Candelaria 3D Plan</title>", f"<title>{variant['title']}</title>")
     if focus:
         head = head.replace("<title>Candelaria 3D Plan</title>", f"<title>{focus['title']}</title>")
         body = body.replace("<h1>Candelaria 3D Plan</h1>", f"<h1>{focus['title']}</h1>").replace(
@@ -762,7 +780,7 @@ def footprints(geom: dict) -> list[tuple[list[Pt], bool]]:
 @click.option("--focus", is_flag=True, help="Building A close up: it and the ground ~30 ft round it, on its own page.")
 def main(spec: Path, out: Path | None, focus: bool) -> None:
     """Build the 3D plan on the lidar terrain and run the septic checks."""
-    out = out or (SHED_OUT if focus else OUT)
+    out = out or (SHED_OUT if focus else OUT if SHED_SITE != "a2" else OUT.with_name("plan3d-a2.obj"))   # SHED_SITE=a2: site A2's page
     plan = read_jsonc(spec)
     ground = Terrain(TERRAIN)
     pipe, oak, well = field_features()
@@ -806,9 +824,19 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     zone = SPolygon([(-R, -2.0), (0.0, -2.0), (0.0, 0.0), (a_len, 0.0), (a_len, -2.0), (a_len + R, -2.0),
                      (a_len + R, a_wid + R), (-R, a_wid + R)])   # open in front of the doors, where the aprons are
     pipe_a = (a_xft(*to_m(pipe)), a_yft(*to_m(pipe)))
-    zone = zone.difference(SPoint(pipe_a).buffer(KEEP_OUT, 48))
+    if SHED_SITE != "a2":   # site A2 goes in after the septic system moves to the front: the old one is abandoned
+        zone = zone.difference(SPoint(pipe_a).buffer(KEEP_OUT, 48))
     cut_poly = [a_pt(x, y) for x, y in list(zone.exterior.coords)[:-1]]
-    ground.cut(cut_poly, cut_level)
+
+    def fill_level(x: float, y: float) -> float:
+        """Site A2's low side: built up to the slab's base under it, then down at CUT_SLOPE:1 from just under its edge."""
+        u, v = a_xft(x, y), a_yft(x, y)
+        d = math.hypot(max(-u, 0.0, u - a_len), max(-v, 0.0, v - a_wid))
+        if d == 0:
+            return a_top - SLAB_SECTION * FT
+        return a_top - SWALE_DROP * FT - d / CUT_SLOPE * FT
+
+    ground.cut(cut_poly, cut_level, fill_level if SHED_SITE == "a2" else None)
     # What's cleared to build it: the cut and its slopes, the slab and the aprons. The trees standing there come out.
     cleared = zone.union(unary_union([SPolygon(q) for q in aprons_a(a_len)])).buffer(0.5)
     cleared = [a_pt(x, y) for x, y in list(cleared.exterior.coords)[:-1]]
@@ -831,23 +859,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     obj.drape([to_m(p) for p in PARCEL], closed=True)
     obj.obj("house_footprint_survey")
     obj.drape([to_m(p) for p in HOUSE], closed=True)
-    b = [to_m(p) for p in SITE_B]
-    nw, ne, se, sw = b
-    b_ground = [ground(*p) for p in b]
-    slab = max(b_ground)  # slab at the high corner; the low side gets fill or a stem wall
-    b_id = f"building_B_23x43_eave_{B_EAVE:g}ft_assumed"
-    b_len, b_wid = math.dist(sw, se) / FT, math.dist(sw, nw) / FT
-    obj.obj(b_id)
-    obj.gable(sw, se, ne, nw, slab, slab + B_EAVE * FT, b_wid / 2 * B_PITCH * FT)
-    # The viewer draws B in detail from this: its frame (x east from the SW corner, y north, feet), doors and the mower.
-    building_b = {"id": b_id, "origin": [round(c, 3) for c in sw],
-                  "ux": [round((se[i] - sw[i]) / (b_len * FT), 6) for i in (0, 1)],
-                  "uy": [round((nw[i] - sw[i]) / (b_wid * FT), 6) for i in (0, 1)],
-                  "slab_m": round(slab, 3), "drop_ft": round((slab - min(b_ground)) / FT, 2),
-                  "length_ft": round(b_len, 2), "width_ft": round(b_wid, 2), "eave_ft": B_EAVE, "pitch": B_PITCH,
-                  "doors": [{"center_ft": round(c, 2), "width_ft": B_DOORS[0], "height_ft": B_DOORS[1]}
-                            for c in (b_len / 4, 3 * b_len / 4)],
-                  "mower": None}   # site B is out (owner, Oct 18 2026): the mower moved to building A
+    building_b = None   # building B is gone from the page (owner, Nov 29 2026); site B was dropped Oct 18
     # Site A (envelope_plan.py): the building's site since site B was dropped (owner, Oct 18 2026). 30 x 35 ft, a
     # standard kit size, between the well and the septic pipe, 5 ft inside the line.
     a_m = [to_m(p) for p in SITE_A]
@@ -1032,6 +1044,10 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     # the trench; risers up the meter pole to 8 ft and up the house's wall at its NW corner; the pull box; and the
     # building's feeder and data beside it in the shared first leg, then on to the panel inside the west wall.
     from a_groundwork import FEEDER_BRANCH, PANEL_AT, PULL_BOX, ROUTE, a_frame
+    if SHED_SITE == "a2":   # site A2: the add-on's line goes round its north side instead (site_a2.py)
+        from site_a2 import A2_PULL_BOX, A2_ROUTE
+        ROUTE, PULL_BOX = [to_m.to_site(sv(*q)) for q in A2_ROUTE], A2_PULL_BOX
+        FEEDER_BRANCH, PANEL_AT = ROUTE[1], (27.0, 27.0)   # the panel inside the NW corner
     run = [to_m(p) for p in ROUTE]
     obj.obj("power_new_run_house")
     obj.strip(run, 0.2, lift=0.05)
@@ -1074,14 +1090,16 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                 check(f"{e['entity_id']} vs {name}", f"{gap + r:.1f} ft", f"{r:g} ft", "CONFLICT")
 
     # --- Our planned additions vs the septic system (site frame, ft) ---
-    fall = (slab - min(ground(*p) for p in b)) / FT
     # Building A: its slab against the natural ground, the door sills, the aprons' falls, the cut's wall vs. the pipe.
-    over = {name: (a_top - ground.natural(*q)) / FT for name, q in zip(("NW", "NE", "SE", "SW"), a_m)}
+    a2 = SHED_SITE == "a2"   # A2's frame lists its corners SW, NW, NE, SE as built, its doors in the east wall
+    over = {name: (a_top - ground.natural(*q)) / FT for name, q in zip(("SW", "NW", "NE", "SE") if a2 else ("NW", "NE", "SE", "SW"), a_m)}
     check("building A's slab over the natural ground, corners", ", ".join(f"{k} {v:+.1f}" for k, v in over.items()) + " ft", "-", "NOTE",
-          f"a slab dug into the high side: its top {SLAB_OVER_LOW:g} ft over the SW corner, the NE corner cut {-over['NE']:.1f} ft "
-          f"(plus the slab and its base)")
+          f"a slab dug into the high side: its top {SLAB_OVER_LOW:g} ft over the {'SE' if a2 else 'SW'} corner, the NE corner cut "
+          f"{-over['NE']:.1f} ft (plus the slab and its base)" + (f"; the SW built up {over['SW']:.1f} ft" if a2 else ""))
     sills = [(a_top - ground.natural(*a_pt(c, 0.0))) / FT for c in (*(d[0] for d in A_DOORS), WALK_AT)]
     check("building A's door sills over the ground", f"{min(sills):.1f}-{max(sills):.1f} ft", "-", "NOTE",
+          "the doors are at grade; the apron rises toward the street (the strip falls west), so a trench drain across it at "
+          "the doors, piped west to daylight" if a2 else
           "the doors are at grade: the aprons fall " + " and ".join(f"{100 * k:.0f}%" for _, k in aprons) + " to the lawn")
     gap = min(poly_dist(pipe, [to_m.to_site(q) for q in list(poly.exterior.coords)[:-1]]) for poly, _ in aprons)
     check("building A's aprons vs septic pipe", f"{gap:.1f} ft", f"{KEEP_OUT:g} ft", "OK" if gap >= KEEP_OUT else "CONFLICT")
@@ -1092,14 +1110,6 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     if wall_pts:
         check("building A's retaining wall vs septic pipe", f"{wall_pipe:.1f} ft", f"{KEEP_OUT:g} ft",
               "OK" if wall_pipe >= KEEP_OUT - 0.5 else "CHECK", "it stands on the keep-out's edge: find the tank before digging its footing")
-    check("building B ground fall across the slab", f"{fall:.1f} ft", "-", "NOTE",
-          "2017 lidar; high at the NE corner by the oak, so level it with fill on the west side, not a cut toward the oak")
-    d = poly_dist(pipe, SITE_B)
-    check("building B vs septic pipe", f"{d:.1f} ft", f"{KEEP_OUT:g} ft",
-          "AT LIMIT" if d < KEEP_OUT + 1 else "OK", "no margin; the pipe is from long laser shots (+/-2 ft)")
-    check("building B vs well", f"{poly_dist(well, SITE_B):.1f} ft", f"{KEEP_OUT:g} ft", "OK")
-    lane = house_north_y(185) - SITE_B[2][1]
-    check("truck lane, B to house", f"{lane:.1f} ft", f"{LANE_MIN:g} ft", "OK" if lane >= LANE_MIN else "CONFLICT")
     hose = sum(math.dist(a, c) for a, c in zip(HOSE + [pipe], HOSE[1:] + [pipe]))
     check("hose run to the pipe", f"{hose:.0f} ft", f"{HOSE_MAX:g} ft", "OK" if hose <= HOSE_MAX else "CONFLICT")
 
@@ -1133,7 +1143,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                            line[0][1] + (line[1][1] - line[0][1]) * (k + 0.5) / n), poly) for k in range(n)) / n * math.dist(*line)
     check("straight service line vs well", f"{seg_dist(well, *line):.1f} ft", "-", "NOTE",
           "the straight pole-to-house line passes over the well, so the real run probably bends around it")
-    for label, poly in (("site A", SITE_A), ("building B", SITE_B)):
+    for label, poly in (("site A", SITE_A),):
         u = run_under(poly)
         check(f"straight service line vs {label}", f"{u:.1f} ft under", "0", "CONFLICT" if u > 0 else "OK",
               "if it runs straight: reroute it in conduit, or sleeve it under the slab; locate it first")
@@ -1236,9 +1246,14 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                 + ([["Sprinkler head, zone 7: moves before the dig", tag(to_m(tuple(z7[-1])), 3.0)]]
                    if (z7 := next((z["heads"] for z in (irrigation or {}).get("zones", []) if z["zone"] == 7), None)) else [])}
         house = building_b = None
-    write_viewer(html, out.read_text(), plan, checks, view, tree_view, existing, ground.z0, building_b, house, building_a, shed)
+    variant = None
+    if SHED_SITE == "a2":
+        from site_a2 import viewer_meta
+        variant = {"title": "Candelaria 3D Plan, Site A2", "meta": viewer_meta(a_id, f"site_A_footprint_{a_dims}")}
+    write_viewer(html, out.read_text(), plan, checks, view, tree_view, existing, ground.z0, building_b, house, building_a, shed,
+                 variant)
     click.echo(f"wrote {out.relative_to(REPO)} ({obj.nv} vertices) and {html.relative_to(REPO)}; "
-               f"building B slab at z = {slab:.2f} m")
+               f"building A's slab top at {a_top / FT + ground.z0:.2f} ft")
     with pl.Config(tbl_rows=-1, tbl_hide_dataframe_shape=True, tbl_hide_column_data_types=True,
                    tbl_width_chars=220, fmt_str_lengths=90):
         click.echo(pl.DataFrame([{"entity": e["entity_id"], "status": e.get("status", "")}

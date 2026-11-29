@@ -4419,6 +4419,73 @@ proposal to test, not a design.
   - the spray alternative, which needs more area (~5,000+ sq ft) and is a poor fit here;
   - and whether the lot is on the Edwards Aquifer recharge zone.
 
+### Site A2: the building moved east, doors to Candelaria, if the septic moves (owner, Nov 29 2026)
+
+The owner's "big swing": with the septic system replaced in the front yard (septic_layout.py), redo
+the building's placement, as close to the trees as it can get, square to the property line again,
+its doors facing Candelaria, and its aprons big enough for a pickup to park on to hitch or unhitch
+the boat's trailer. Site A stays the plan of record; A2 is a study beside it (`tools/site_a2.py`,
+`SHED_SITE=a2`, its own 3D page: https://claude.ai/artifact/6z5o974aqmwozyZeYNySnt).
+
+- **Where it lands** (survey s, t):
+  - NW (156.3, 129.8), NE (126.6, 125.1), SE (131.4, 95.5), SW (161.0, 100.2).
+  - Square to the north line, its north wall 10 ft inside it as at site A.
+  - ~55 ft closer to the street than site A, behind the house's NW corner.
+- **What stops it east:** the apron's east edge comes to 12.9 ft from the twin oak's nearer trunk
+  (no-dig ring 12 ft), and the building to 5.3 ft from the two-story's eave (7.5 ft from the
+  house's NW corner). Half a foot further fails both.
+- **The apron:** 30 × 24 ft across the whole door wall.
+  - It sits beside the two-story's north wall, 1.6 ft off it.
+  - Its east edge is ~5 ft inside the twin oak's drip line: build it on a thin base there, no
+    deep digging, July–January.
+- **The levels:**
+  - The ground falls ~3.5 ft from the NE corner (1,055.0) to the SW (1,051.5).
+  - The slab's top is at ~1,054.0, 0.8 ft over the SE corner, by site A's own rule. The boat
+    door's sill is 0.3 ft up; the 10 × 8's is 0.7 ft below grade.
+  - The NE is dug in ~1.1 ft (plus the slab and base) and graded back 2:1; the SW is built up
+    ~2.5 ft.
+  - **The doors face uphill:** the strip falls west, so the apron's outer edge stands 0.7–1.9 ft
+    over the slab. A trench drain across the apron at the doors, piped west to daylight, plus a
+    shallow swale round its east edge, keeps water out (~$1–2k).
+- **The boat lane** (`drive_layout.BOAT_LANE`, 12 ft gravel, ~125 ft from the asphalt to the
+  apron):
+  - It follows the existing drive from the old curb cut, north of the bulge oak, past the garage,
+    then between the house's eave and the twin oak's no-dig ring.
+  - Its sharpest bend is ~12°. A trailer backs in along it and the rig drives out forward; the
+    pickup parks on the apron to hitch or unhitch.
+  - With a 22 ft boat's 8.5 ft beam and a 1.5 ft margin, the rig clears the eaves by 1.7 ft, the
+    twin oak's nearer trunk by 10.2, the bulge oak by 9.4.
+  - Inside the oaks' root zones it's built up on grade (geogrid and gravel, no digging), as the
+    existing drive already crosses them.
+  - In A2's drive layout it replaces the service drive, north court, shop lane and shop court.
+- **The add-on's buried line** still runs ~23 ft under it if straight. Rerouted round its north
+  side, it's ~170 ft (site A's reroute ~207), sleeved under the apron to the house's NW corner;
+  A2's feeder shares its first leg.
+- **Cost** (shed_cost.py at A2):
+  - the building on its slab ~$56k ($51–62k), turnkey ~$94k ($88–100k), against site A's $49k
+    and $85k. The difference is mostly the bigger apron, the fill and the stem walls.
+  - Not in it: the septic system's move (~$15–25k), the trench drain, the boat lane's gravel.
+- **Impervious cover:** with the building and its aprons, 21.4% (site A 20.1%). With the new drive,
+  gravel counted, 27.1% (site A 29.7%): the short boat lane replaces the long shop lane and courts.
+- **What it costs in trees:** a 28 ft lidar tree at (160, 92), 7.5 ft off the SW corner, sits in
+  the fill. Lose it, or hold the SW with a stem wall instead of a fill slope.
+- **What it buys:**
+  - a straight, short way in from Candelaria with no turns in the yard;
+  - the building tucked behind the house, not out in the north strip;
+  - the old septic system's keep-outs gone, the back of the strip and the well area left open.
+- **An attorney's question:** the deed restrictions allow one dwelling with an *attached* garage
+  or carport. A2's SE corner is 7.5 ft from the house's NW corner. A short covered link might make
+  it attached.
+- **Dependencies, in order:** the septic system replaced and the old one abandoned (A2's NW corner
+  is 11 ft from the old access pipe, and its field may run under A2); the add-on's line located and
+  rerouted; the attorney's read.
+
+### Building B removed from the 3D pages (owner, Nov 29 2026)
+
+Site B was dropped Oct 18; the owner asked to get rid of it. It's gone from the 3D pages (its
+massing, its detailed model and its checks). Its study tools stay as the record
+(`site_b_plan.py`, `site_b_east.py`).
+
 ### Windows and doors
 
 - Traffic noise is heavy in low frequencies. Compare windows by **OITC** (made for traffic

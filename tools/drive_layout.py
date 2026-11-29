@@ -23,6 +23,7 @@ No heavy imports, so drive_plan.py and plan3d.py can both use it.
 """
 
 import math
+import os
 
 from front_layout import catmull_rom, offset
 
@@ -53,6 +54,17 @@ CUT_SLOPE = 2.0        # run per rise of the graded cut
 # front of the walk door and the east roll-up, where the deck landing was to be, at floor level all the same.
 APRON_WEST = (0.5, 14.5, 8.0)    # ft: x from, x to along the south wall; out from it (the 12 ft boat door is 1.5-13.5)
 APRON_EAST = (14.5, None, 10.0)  # to the SE corner
+# Site A2 (SHED_SITE=a2, owner, Nov 29 2026): one apron across the whole door wall, deep enough for a pickup to park on
+# while it hitches or unhitches the boat's trailer; and in place of the service drive, north court, shop lane and shop
+# court, one boat lane from the old curb cut along the existing drive and past the twin oak to the apron. A trailer
+# backs in along it and a rig drives out forward (site_a2.py checks it).
+SHED_SITE = os.environ.get("SHED_SITE", "a").lower()
+A2_APRON = 24.0
+BOAT_LANE = [(-19.5, 96.0), (0.0, 99.0), (20.0, 102.0), (40.0, 106.0), (56.0, 106.5), (72.0, 103.5), (88.0, 100.5),
+             (104.0, 99.0)]
+if SHED_SITE == "a2":
+    APRON_WEST = (0.0, 14.5, A2_APRON)
+    APRON_EAST = (14.5, None, A2_APRON)
 APPROACH_FOOT = 25.0             # ft out from the south wall: the gravel court in front of the aprons, with the drive
 
 
@@ -147,6 +159,10 @@ def layout(a_corners) -> dict:
         "shop lane": Polygon(lane(SHOP_LANE, SERVICE)),
         "shop court": court,
     }
+    if SHED_SITE == "a2":
+        for k in ("service drive", "north court", "shop lane", "shop court"):
+            parts.pop(k)
+        parts["boat lane"] = Polygon(lane(BOAT_LANE, LANE)).union(Polygon(street_flares(BOAT_LANE[:2], LANE)))
     parts = {k: g.buffer(0).difference(house).difference(approach).difference(building) for k, g in parts.items()}
     drive = unary_union(list(parts.values())).buffer(0.01).buffer(-0.01)
     concrete = drive.intersection(box(STREET_S - 10, -100, APRON_TO, 400))

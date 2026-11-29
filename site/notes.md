@@ -4314,6 +4314,17 @@ drawn.
     service** (two 200 A panels on one meter base), or the two services the house already has.
   - **The house is all-electric** (owner, Nov 29), so the ~225–245 A case is the one that
     applies.
+  - **The EV:** the owner has charged a Chevy Bolt on 120 V for 8 years with no trouble, and a
+    Level 2 charger is possible.
+    - 120 V charging is already inside the general load: ~225 A.
+    - A modest Level 2 (24–32 A) adds ~10 A after demand, ~235 A, less than the 48 A assumed.
+    - An EV energy-management device (NEC 625.42) can cap a charger so it never adds to the peak.
+    - Either way one service still needs more than 200 A, so the leaning stays: keep both.
+    - Level 2 charges ~5–8 points more efficiently than 120 V: at ~10,000 miles a year, ~250–300
+      kWh, ~$35–45 a year. That's convenience, not payback.
+    - **Where it would go:** the garage becomes the kitchen, and parking moves out front
+      (project 4). When the drive is built, run a conduit to the parking spot (the porte-cochère)
+      for a later charger. Building A, on the NW service, is the other place.
   - That changes "Path 2" (moving the add-on onto the front service): all-electric, it's a
     320 A upgrade, ~$6–10k plus the feeder, not ~$3–6k. Keeping two services already gives that
     capacity in total. Have the electrician's load calculation include the kitchen, this

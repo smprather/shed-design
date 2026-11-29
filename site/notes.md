@@ -4383,6 +4383,42 @@ evaluation for Travis County's permit decides it.
   - but it needn't hold the north strip for a bigger field if the replacement goes to the front;
   - the drive's design should leave a front area for it.
 
+### The replacement septic system, drawn (owner, Nov 29 2026)
+
+`tools/septic_layout.py` lays out a proposal and checks it; the 3D page draws it under Proposed. It's a
+proposal to test, not a design.
+
+- **Why not where it is:** a new drainfield must sit 100 ft from a private well (Table X), and most of
+  the north strip, site A included, is closer than that to ours. The old field couldn't be rebuilt in
+  place, so building A needn't hold the north strip for it at all.
+- **The front yard alone isn't enough.** Of its ~6,800 sq ft, ~4,800 is under oak crowns (2017
+  lidar). Open lawn clear of the crowns, 5 ft in from the lot lines, is ~1,700 sq ft with no drive and
+  ~750 with loop D as drawn. Even subsurface drip under the outer crowns (clear of trunks by 12 ft,
+  20 for the two big lawn oaks) gets ~2,400 sq ft with no drive, ~1,250 without just the south leg,
+  ~850 with loop D.
+- **So the proposal splits it:**
+  - **Tanks** in the front lawn: an aerobic unit (trash tank, aerobic chamber, pump tank, ~1,500
+    gal, ~16 × 7 ft) at s 12–28, t 42–49. That's between loop D's south leg and the lone oak's root
+    zone, ~220 ft from the well, and pumped out from the drive beside it.
+  - **Drip zone A,** the front's south strip south of the south leg: ~840 sq ft.
+  - **Drip zones B1 and B2,** the back lawn's south half: ~2,300 and ~530 sq ft. They're clear of
+    the boat's tow paths (swept, with margin), the well's 100 ft, the deck, the house (10 ft) and
+    the back-line tree rows.
+  - **Lines:** a sewer from the house to the tanks, and a ~110 ft pressure line from the pump tank
+    through zone A and along the south side yard to B1. The sewer is drawn from the south rooms'
+    front; where the house's drains actually run is still to be found.
+- **Is ~3,700 sq ft enough?** Drip area = design flow ÷ the soil's loading rate.
+  - 360 gal/day needs ~0.1 gal/sq ft a day; 420 needs ~0.115.
+  - On the poorest soil (~0.064) it would take ~5,600–6,600 sq ft. Then the drive's south leg, or
+    more of the back lawn, would have to give way.
+  - The site evaluation's soil test settles it.
+- **It keeps the drive as drawn,** but the drive (deferred) must leave the tanks and zone A alone;
+  nothing paved or driven over a zone.
+- **Check with the designer:**
+  - whether Travis County accepts drip under tree crowns;
+  - the spray alternative, which needs more area (~5,000+ sq ft) and is a poor fit here;
+  - and whether the lot is on the Edwards Aquifer recharge zone.
+
 ### Windows and doors
 
 - Traffic noise is heavy in low frequencies. Compare windows by **OITC** (made for traffic

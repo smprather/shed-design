@@ -984,6 +984,21 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     obj.obj("septic_access_pipe")
     obj.prism(circle((sx, sy), 0.057, 16), ground(sx, sy) - 0.3, ground(sx, sy) + 0.3)
     obj.prism(circle((sx, sy), 0.066, 16), ground(sx, sy) + 0.3, ground(sx, sy) + 0.36)
+    # A replacement septic system toward Candelaria (septic_layout.py; a proposal, Nov 29 2026): the aerobic unit's
+    # footprint and its three lids at grade, the drip zones as a tint on the ground, the sewer and pressure lines.
+    from shapely.geometry import Polygon as SPoly
+    from septic_layout import DRIP_ZONES, PRESSURE, RISERS, SEWER, TANKS
+    obj.obj("septic_drip_proposed")
+    for poly, holes in DRIP_ZONES.values():
+        obj.area(SPoly([sv(*q) for q in poly], [[sv(*q) for q in h] for h in holes]), cell=0.5, lift=0.05)
+    obj.obj("septic_tanks_proposed")
+    obj.area(SPoly([sv(TANKS[0], TANKS[2]), sv(TANKS[1], TANKS[2]), sv(TANKS[1], TANKS[3]), sv(TANKS[0], TANKS[3])]), cell=0.4, lift=0.08)
+    for q in RISERS:
+        rx, ry = sv(*q)
+        obj.prism(circle((rx, ry), 0.3, 16), ground(rx, ry) - 0.1, ground(rx, ry) + 0.12)
+    obj.obj("septic_lines_proposed")
+    obj.strip([sv(*q) for q in SEWER], 0.15, lift=0.07)
+    obj.strip([sv(*q) for q in PRESSURE], 0.1, lift=0.07)
     # The sprinklers from the house's 2017 irrigation plan (irrigation_plan.py; schematic, +/-5-10 ft): the pipes as bands
     # on the ground's surface, ~5 in wide so they show (they're 1 in PVC, 6-12 in down), the heads drawn ~6 in across, the
     # valve boxes, the controller.

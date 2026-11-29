@@ -22,7 +22,7 @@
   --jd: #367c2b;
   --barn: #6b2a2e;
   --boat: #8aa6c4;
-  --fence: #7a5a3a; --fence-old: #857d72; --hwy-grass: #a3a06e; --hwy-concrete: #c9c4b8; --wood-pole: #6b5440;
+  --fence: #7a5a3a; --fence-old: #857d72; --septic-new: #17807a; --drip: #5aa35a; --hwy-grass: #a3a06e; --hwy-concrete: #c9c4b8; --wood-pole: #6b5440;
   --easement: #7b4fa6;
   --septic: #c2268f;
   --well: #138a9e;
@@ -69,7 +69,7 @@
   :root:not([data-theme="light"]) {
     --bg: #111714; --panel: #171f1b; --ink: #e2eae5; --muted: #95a59c; --rule: #2a3530;
     --accent: #f0675b; --stage: #0d1310; --terrain-lo: #2f4655; --terrain-hi: #6b6450;
-    --house: #8fb0ea; --shed: #f0a93a; --steel: #50555b; --jd: #4f9a3f; --barn: #b0565c; --boat: #a9c3de; --site-a: #f2c14e; --fence: #c09468; --fence-old: #a69d90; --hwy-grass: #8f8c5e; --hwy-concrete: #b5b0a5; --wood-pole: #8a7058; --easement: #b48ae0; --septic: #f05cbf;
+    --house: #8fb0ea; --shed: #f0a93a; --steel: #50555b; --jd: #4f9a3f; --barn: #b0565c; --boat: #a9c3de; --site-a: #f2c14e; --fence: #c09468; --fence-old: #a69d90; --septic-new: #4fd1c5; --drip: #8fd48a; --hwy-grass: #8f8c5e; --hwy-concrete: #b5b0a5; --wood-pole: #8a7058; --easement: #b48ae0; --septic: #f05cbf;
     --well: #3cc6d8; --oak: #5ccf7c; --oak-core: #e6c93a; --tree: #4f9e6e; --tree-2: #9bcb5a; --canopy: #7fa865; --paving: #b9ab98; --gravel: #b8a785; --asphalt: #303134; --road-line: #d9d7d0; --block: #b2a996; --cut: #a8743c; --contour: #8f8571; --contour-5: #d8ccb2; --irrigation: #4fb0ff; --irrigation-main: #a6d6ff; --pipe: #f6f5ef; --power: #ff8a3d; --power-feeder: #ffd166; --setback: #c9a2f0; --pavers: #ad937c; --curb: #d8d5ce; --porte: #c3baab; --concrete: #8e8a80; --retail-lot: #f07a5c; --retail-bldg: #e2604f;
     --water: #6aa6f5; --apt: #79c174; --apt-bldg: #8fa2d6; --apt-new: #f08a4a; --context: #56625b; --lot: #e2eae5; --ok: #5ccf7c; --warn: #f0b13a; --bad: #f0675b;
     --unknown: #95a59c; color-scheme: dark;
@@ -78,7 +78,7 @@
 :root[data-theme="dark"] {
   --bg: #111714; --panel: #171f1b; --ink: #e2eae5; --muted: #95a59c; --rule: #2a3530;
   --accent: #f0675b; --stage: #0d1310; --terrain-lo: #2f4655; --terrain-hi: #6b6450;
-  --house: #8fb0ea; --shed: #f0a93a; --steel: #50555b; --jd: #4f9a3f; --barn: #b0565c; --boat: #a9c3de; --site-a: #f2c14e; --fence: #c09468; --fence-old: #a69d90; --hwy-grass: #8f8c5e; --hwy-concrete: #b5b0a5; --wood-pole: #8a7058; --easement: #b48ae0; --septic: #f05cbf;
+  --house: #8fb0ea; --shed: #f0a93a; --steel: #50555b; --jd: #4f9a3f; --barn: #b0565c; --boat: #a9c3de; --site-a: #f2c14e; --fence: #c09468; --fence-old: #a69d90; --septic-new: #4fd1c5; --drip: #8fd48a; --hwy-grass: #8f8c5e; --hwy-concrete: #b5b0a5; --wood-pole: #8a7058; --easement: #b48ae0; --septic: #f05cbf;
   --well: #3cc6d8; --oak: #5ccf7c; --oak-core: #e6c93a; --tree: #4f9e6e; --tree-2: #9bcb5a; --canopy: #7fa865; --paving: #b9ab98; --gravel: #b8a785; --asphalt: #303134; --road-line: #d9d7d0; --block: #b2a996; --cut: #a8743c; --contour: #8f8571; --contour-5: #d8ccb2; --irrigation: #4fb0ff; --irrigation-main: #a6d6ff; --pipe: #f6f5ef; --power: #ff8a3d; --power-feeder: #ffd166; --setback: #c9a2f0; --pavers: #ad937c; --curb: #d8d5ce; --porte: #c3baab; --concrete: #8e8a80; --retail-lot: #f07a5c; --retail-bldg: #e2604f;
   --water: #6aa6f5; --apt: #79c174; --apt-bldg: #8fa2d6; --apt-new: #f08a4a; --context: #56625b; --lot: #e2eae5; --ok: #5ccf7c; --warn: #f0b13a; --bad: #f0675b;
   --unknown: #95a59c; color-scheme: dark;
@@ -372,6 +372,15 @@ details li b { font-weight: 600; }
       status: "laser, ±2 ft", source: "Field shots from A and F1.", notes: "Kept 10 ft clear in case the pipe marks the tank. The tank lids and drainfield trenches haven't been found yet." },
     well_keepout_10ft: { label: "Well, 10 ft keep-out", group: "Keep-outs", token: "well",
       status: "plat, ±3 ft", source: "1991 plat; the owner confirmed the well is there.", notes: "Keep pump-service access." },
+    septic_tanks_proposed: { label: "New septic tanks (proposed)", group: "Proposed", token: "septic-new", solid: true,
+      status: "proposed, Nov 29 2026", source: "tools/septic_layout.py: the open ground clear of trunks, the drive, the deck, the boat\u2019s tow paths, the back-line tree rows and the well\u2019s 100 ft (30 TAC 285.91 Table X), 5 ft in from the lot lines. A proposal, not a design: a licensed designer\u2019s site evaluation and Travis County\u2019s permit decide.",
+      notes: "An aerobic treatment unit (a trash tank, the aerobic chamber and a pump tank, ~1,500 gal, ~16 \u00d7 7 ft), lids at grade, in the front lawn between loop D\u2019s south leg and the lone oak\u2019s root zone, ~220 ft from the well (50 required). Pumped out from the drive beside it. It replaces the old system in the north strip, which is far past its life (owner); a new field couldn\u2019t go back there, within 100 ft of the well." },
+    septic_drip_proposed: { label: "Drip dispersal zones (proposed)", group: "Proposed", token: "drip", solid: true,
+      status: "proposed; ~3,700 sq ft in three zones", source: "tools/septic_layout.py: the open ground clear of trunks, the drive, the deck, the boat\u2019s tow paths, the back-line tree rows and the well\u2019s 100 ft (30 TAC 285.91 Table X), 5 ft in from the lot lines. A proposal, not a design: a licensed designer\u2019s site evaluation and Travis County\u2019s permit decide.",
+      notes: "Subsurface drip, shallow, laid by hand near roots, so it can run under the outer crowns but clear of trunks (12 ft; 20 ft for the two big lawn oaks). Zone A in the front\u2019s south strip (~840 sq ft), zones B1 and B2 in the back lawn\u2019s south half (~2,300 and ~530). Enough for 360 gal/day if the soil takes ~0.1 gal/sq ft a day, 420 at ~0.115; on poor soil (~0.064) it would need ~5,600\u20136,600. Nothing paved or driven over it." },
+    septic_lines_proposed: { label: "New sewer and pressure lines (proposed)", group: "Proposed", token: "septic-new", solid: true,
+      status: "schematic", source: "tools/septic_layout.py: the open ground clear of trunks, the drive, the deck, the boat\u2019s tow paths, the back-line tree rows and the well\u2019s 100 ft (30 TAC 285.91 Table X), 5 ft in from the lot lines. A proposal, not a design: a licensed designer\u2019s site evaluation and Travis County\u2019s permit decide.",
+      notes: "The sewer from the house to the tanks (drawn from the south rooms\u2019 front; where the house\u2019s drains run is still to be found) and the 1 in pressure line from the pump tank through zone A and along the south side yard to zone B1 (~110 ft)." },
     septic_access_pipe: { label: "Septic access pipe", group: "Utilities", token: "pipe", solid: true,
       status: "laser, ±2 ft; its height assumed", source: "Field shots from A and F1 (the white_pipe point); the owner confirmed it, Oct 11 2026.",
       notes: "The white capped pipe in the north strip, 4 in PVC, drawn standing ~1 ft. It may be the tank's riser or an inspection port: the tank lids, the house's sewer line and the drainfield haven't been found, so they aren't drawn." },
@@ -1349,6 +1358,7 @@ details li b { font-weight: 600; }
     ["scenic_brook_plaza_building_3", "Retail Bldg 3", "buildings"], ["granada_ridge_buildings_7_8", "Apts 7/8 · 639 ft", "buildings"],
     ["granada_ridge_buildings_1_6", "Apts 1-6", "buildings"], ["scenic_brook_plaza_buildings_1_2", "Retail 1-2", "buildings"],
     ["retail_east_end_stormwater", "Retail ponds", "other"], ["platted_back_line", "Back line", "other"],
+    ["septic_tanks_proposed", "New septic tanks (proposed)", "other"],
   ];
   const labelLayer = document.getElementById("labels");
   const labelOn = { buildings: true, other: true };

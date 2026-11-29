@@ -36,6 +36,12 @@ before its first dig.
      front yard: ~200 ft from the well, pumped from the street, sized for ~4,500 sq ft. Then
      building A needn't hold the north strip for a bigger field. It has to fit round the front
      oaks and the deferred drive (notes, "A replacement septic system in the front yard?").
+   - **Drawn as a proposal** (`tools/septic_layout.py`, the 3D page under Proposed): tanks in the front
+     lawn, pumped from the drive; ~3,700 sq ft of subsurface drip in three zones, the front's south
+     strip and the back lawn's south half, clear of trunks, the tow paths and the well's 100 ft.
+     Enough if the soil takes ~0.1–0.115 gal/sq ft a day. A new field can't go back in the north
+     strip (within 100 ft of the well), so building A needn't hold room for it (notes, "The
+     replacement septic system, drawn").
    - The slab comes within 13.4 ft of the septic access pipe, and the short block wall by
      it stands on the 10 ft keep-out's edge. Nothing gets dug, poured or driven over the tank.
    - The county's building permit wants a site plan showing the septic system anyway.

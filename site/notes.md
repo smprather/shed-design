@@ -4552,6 +4552,28 @@ assumed. Rough planning prices for Austin, 2026, not quotes.
     over the lawn on the south side: ~$3–5k;
   - locating the septic tank and field and the add-on's buried line first (the kit's ground
     anchors go ~30 in down): ~$0.5–1k; sales tax if not included, ~$1–1.5k.
+- **On gravel, and the anchors (owner asked whether concrete is required, Dec 2):**
+  - Carport-style dealers install on gravel, dirt, asphalt or concrete; the anchors change.
+    On ground or gravel they use earth augers (mobile-home anchors, 30–48 in) at the corners and
+    alternate legs; rebar pins alone can't be certified for wind (Carport Central). Eagle
+    includes concrete or rebar anchors and sells an earth-auger package for ground installs; its
+    concrete pads need turned-down footers. One dealer wants the base level to within 3–4 in.
+    Red-iron buildings are the ones that need engineered concrete.
+  - **Here the augers likely won't go in:** the soil is 10–20 in over soft limestone (Brackett),
+    and the pad cuts ~1.4 ft into the high side. Instead:
+    - **a concrete pier at each leg:** ~12 in round, ~30 in deep, drilled into the rock, bagged
+      concrete (no truck); ~14–18 of them, ~$1.5–3k; the installer anchors into them with
+      concrete anchors;
+    - or a turned-down concrete curb round the pad's edge, ~120 ft; it needs a pump or a buggy
+      from the old drive, so ~$3–6k;
+    - or epoxied rock anchors, if the installer offers them.
+  - **A gravel floor inside:**
+    - the roll-up door closes on gravel; a short concrete threshold at it (bagged) seals the gap;
+    - mesh along the base rail keeps rodents out; fabric under the rock;
+    - fine for a mower, shelves and totes; not for rolling carts.
+  - That puts the gravel option at ~$20–32k, ~$22–36 per sq ft, still well under the slab.
+  - Ask the dealer for a ground install, certified, with its anchors on shallow rock named, in
+    writing.
 - **Why it wins:** a big plain box is cheapest per sq ft (the doors, end walls and the pad's edge
   cost about the same at any size), and the gravel pad skips the slab, the dig, the engineer and
   the concrete pump: everything that made building A cost ~$94 a sq ft. A 30 × 30 is the largest

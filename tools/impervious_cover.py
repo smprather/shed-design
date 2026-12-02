@@ -10,8 +10,8 @@ with overlaps counted once. Sources and accuracy:
 - the deck: the county record's 240 sq ft, placed by photo (a wood deck over soil may not count;
   the pergola's metal roof over part of it does);
 - the existing drive and walk: traced from the plat, +/-3 ft on every edge;
-- the building at site A: the 30 x 30 kit on a slab (owner, Oct 24 2026), plus its concrete aprons at grade
-  (drive_layout.aprons_a);
+- the building at site A: the 30 x 30 kit on a slab (owner, Oct 24 2026), plus the slab under its 10 ft open porch
+  (drive_layout.aprons_a; Dec 2 2026) and the concrete ramps from the porch's edge (shed_cost.site_quantities);
 - the drive system (tools/drive_layout.py, Oct 18 2026): the old drive and walk come out; the porte-cochere's
   roof, the pavers, the concrete street aprons and the curbs count; its gravel is shown both ways, since rules
   differ on gravel (Travis County's answer decides it).
@@ -27,7 +27,9 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 from envelope_plan import SITE_A
-from drive_layout import COVER, CURB, layout
+from drive_layout import COVER, CURB, SLAB_OVER_LOW, layout
+from plan3d import TERRAIN, Frame, Terrain
+from shed_cost import site_quantities
 from front_layout import EXISTING_DRIVE, FRONT_WALK
 from front_plan import SurveyFrame
 from house_layout import DECK, DECK2
@@ -57,6 +59,8 @@ def main(limit: float) -> None:
     now = unary_union(list(existing.values()))
     house_only = unary_union([existing[k] for k in list(existing)[:3]])
     dl = layout([sf.from_site(p) for p in SITE_A])
+    q = site_quantities(Terrain(TERRAIN), Frame(), SLAB_OVER_LOW)
+    ramps = unary_union([Polygon([dl["A"](x, y) for x, y in r]) for r in q["ramps"]]) if q["ramps"] else Polygon()
     hard = unary_union([on_lot(dl["paved"]), on_lot(dl["concrete"]), on_lot(box(COVER[0], COVER[2], COVER[1], COVER[3]))])
     curbs = on_lot(dl["curbs"]).length * CURB
     gravel = on_lot(dl["gravel"]).difference(house_only).difference(hard)
@@ -76,12 +80,12 @@ def main(limit: float) -> None:
 
     out = []
     for length in (LENGTH,):
-        b = unary_union([on_lot(dl["building"]), on_lot(dl["approach"])]).area
+        b = unary_union([on_lot(dl["building"]), on_lot(dl["approach"]), on_lot(ramps)]).area
         drive_hard = unary_union([house_only, hard]).area + curbs
         for label, base, extra in (("now + building", now.area, 0.0), ("new drive (gravel not counted) + building", drive_hard, 0.0),
                                    ("new drive (gravel counted) + building", drive_hard, gravel.area)):
             total = base + b + extra
-            out.append({"case": f"{label} {DEPTH:g} x {length:g} and its aprons", "sq ft": round(total),
+            out.append({"case": f"{label} {DEPTH:g} x {length:g}, its porch and ramps", "sq ft": round(total),
                         "% of lot": round(pct(total), 1), f"vs {limit:g}% (sq ft)": round(allowed - total)})
     with pl.Config(tbl_hide_dataframe_shape=True, tbl_hide_column_data_types=True, fmt_str_lengths=72, tbl_rows=-1,
                    thousands_separator=","):

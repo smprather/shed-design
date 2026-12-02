@@ -6,20 +6,25 @@
 
 Tube frame only: the owner ruled out red-iron (Oct 18 2026; see site/notes.md, "Tube frame or red-iron").
 
-The building is a common 30 x 30 kit (owner, Oct 24 2026): 30 ft wide, the most common shop span, across the strip,
-30 ft along it, on 11 ft legs. Its doors are all in the south wall, a gable end (owner, Oct 28 2026): two 10 x 9
-roll-ups and the walk door between them. The boat plan (14 ft legs, a 12 x 12 door, Oct 25 - Dec 2 2026) is dropped:
-too expensive and too risky (owner, Dec 2 2026), and the building is back square to the line at site A, placed for the
-least cost (`--place` searches it; envelope_plan.A_X0 and A_INSET hold the answer). The slab is 5 in (owner, Dec 2).
+The building is a common 30 x 30 kit (owner, Oct 24 2026) on 11 ft legs, with two 10 x 9 roll-ups and the walk door
+between them, all in one gable end (owner, Oct 28 2026). The boat plan (14 ft legs, a 12 x 12 door, Oct 25 - Dec 2
+2026) is dropped: too expensive and too risky (owner, Dec 2 2026). Since Dec 2 2026 (owner) it stands parallel to the
+house's north wall, its doors in the west gable end, and the roof and the slab run on PORCH (10) ft past them as an open
+porch on its own legs. `--place` prices every middle (envelope_plan.A_CENTER holds the answer) and slab level, keeping
+the slab and porch 10 ft from the surveyed line, the septic pipe, the well and the back line (deed restrictions, sec. 3),
+15 ft from the back-lawn oaks and the porch's edge APPROACH_CLEAR (25) ft from the back line, room to drive in through
+the porch's open front past the back-line hollies; it prints the cheapest at other approach depths too. The slab is 5 in
+(owner, Dec 2).
 
 It stands on a concrete slab dug into its high side (owner, Oct 24 2026: back to concrete, the costs down; it was
-on pier and beam that morning, at ~$85k). The ground under it rises ~2.9 ft to the NE corner, but its door (south)
-side is nearly level, so the slab's top sits SLAB_OVER_LOW over the SW corner's ground (`--level`) and the doors are
-at grade: short concrete aprons, no ramp. The high side is cut and graded back at 2:1 from a swale, with a block
-wall only where the slope would come within 10 ft of the septic pipe (drive_layout.py has the levels and shapes).
+on pier and beam that morning, at ~$85k). The ground under it rises ~2 ft from the SW corner to the NE, away from the
+doors, so the slab's top sits SLAB_OVER_LOW over the NW corner's ground (`--level`): the porch falls 1.5% to its edge,
+which meets the lawn, with short concrete ramps down at the roll-ups where it stands over it. The high side is cut and
+graded back at 2:1 from a swale, with a block wall only where the slope would come within 10 ft of the septic pipe or
+the well (drive_layout.py has the levels and shapes).
 
 The other way, building the low side up, is priced alongside: the slab level with the high corner, the fill under it
-held by stem walls, and ramps from the doors down to the lawn at 10%. And the balanced slab of Oct 18, between.
+held by stem walls, and longer ramps down to the lawn at 10%. And the balanced slab of Oct 18, between.
 
 The soil is Brackett (USDA soil survey, map unit BlD: Brackett-Rock outcrop complex): 10-20 in of soil over soft,
 weathered limestone, with rock at the surface in places. Cut below `--soil` ft is priced as rock.
@@ -40,9 +45,9 @@ sprinklers, gutters, rock behind the north wall, the lawn put back, the kit's ta
 figure, with the owner hiring and scheduling each trade and doing the small jobs, is printed too; `--place` ranks on it
 (the turnkey lines are the same everywhere).
 
-The building comes first and the drive much later (owner, Oct 24 2026), so nothing here is the drive's: the aprons
-come down to the lawn, and with no shop lane to drive on, the concrete is pumped in from the old drive and the lawn
-and the twin oak's root zone are matted for the crews.
+The building comes first and the drive much later (owner, Oct 24 2026), so nothing here is the drive's: the ramps
+come down to the lawn, and with no lane to drive on (none reaches the west doors past the oaks and the septic pipe),
+the concrete is pumped in from the old drive and the lawn and the twin oak's root zone are matted for the crews.
 
 Prices are low/high planning ranges for the Austin area, Oct 2026: published Texas cost guides and county bid
 tabulations (sources in site/notes.md, "What the building at site A costs", "Back to a slab" and "Power and
@@ -54,7 +59,7 @@ midpoints, and its band is where 80% of outcomes land if each line's price falls
 independently (uniform; sd = range / sqrt(12) per line). Prices that move together, like a hot concrete market,
 would widen it.
 
-Run: uv run tools/shed_cost.py [--level 0.8] [--soil 1.5]
+Run: uv run tools/shed_cost.py [--level -0.1] [--soil 1.5] [--place]
 """
 
 import math
@@ -65,8 +70,9 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from drive_layout import CUT_SLOPE, SLAB_OVER_LOW, SLAB_SECTION, SWALE, SWALE_DROP, aprons_a
-from envelope_plan import A_INSET, A_X0, FN, RN, SITE_A, line_rect
+from drive_layout import (APRON_EAST, APRON_WEST, CUT_SLOPE, PORCH, PORCH_FALL, RAMPS, SHED_SITE, SLAB_OVER_LOW, SLAB_SECTION, SWALE,
+                          SWALE_DROP, ramp_runs)
+from envelope_plan import A_CENTER, FN, PARCEL, RN, SITE_A, house_rect, porch as porch_poly
 from plan3d import CANOPY, FT, KEEP_OUT, TERRAIN, Canopy, Frame, Terrain, field_features
 
 LENGTH = DEPTH = 30.0   # ft: the 30 x 30 kit
@@ -80,6 +86,14 @@ SILL_MIN = 0.15         # ft: each roll-up's sill at least this far over the gro
 CROWN_MIN = 2.5         # m: canopy at least this tall counts as a tree to take out
 CLEAR_PAD = 3.0         # ft round the slab and the aprons that's cleared for the forms, the swale and the crews
 TIE = 250               # dollars: placements within this of the cheapest count as tied
+LINE_CLEAR = 10.0       # ft from the surveyed line to the slab and the porch (deed restrictions, sec. 3: 10 ft from a side line)
+OAKS = [(148.0, 166.0), (134.0, 176.0)]   # site ft: the back-lawn oaks, ~28 ft (lidar treetops, a few ft off the trunks)
+OAK_CLEAR = 15.0        # ft from them to the slab: their 12 ft no-dig ring and the 2 ft swale
+BACK_CLEAR = 10.0       # ft from the back (rear) lot line to the slab and the porch (deed restrictions, sec. 3)
+APPROACH_CLEAR = 25.0   # ft from the porch's edge to the back line: the hollies' row 10 ft in, their crowns to ~15 ft, and ~10 ft
+                        # of open lawn past the ramps to swing in through the porch's open front (the porch's 10 ft and this
+                        # make the ~20-24 ft a car needs to turn square into a 10 ft door)
+APPROACHES = (10.0, 15.0, 20.0, 25.0, 30.0)   # ft, the same: the cheapest at each is printed
 POLE_M = (22.6, -1.0)   # plan m: the meter pole at the NW fence corner (electric_meter_pole in property_total_plan.jsonc)
 
 # (low, high) dollars, and the unit.
@@ -93,13 +107,14 @@ PRICES = {
     "rock": ((40, 90), "cu yd", "Dig: soft limestone under the soil, ripped with the excavator, hauled off"),
     "fill": ((70, 125), "cu yd", "Fill: crushed limestone, compacted in lifts (under the slab's low side and the aprons)"),
     "slope": ((3, 6), "ft", "Grade the cut back 2:1, erosion blanket and seed"),
-    "wall": ((20, 40), "sq ft of face", "Segmental-block wall where the slope can't go (by the septic pipe), base course and cap"),
+    "wall": ((20, 40), "sq ft of face", "Segmental-block wall where the slope can't go (by the septic pipe or the well), base course and cap"),
     "stem": ((70, 140), "ft", "Stem walls where the fill is deep: the slab's edges, the ramps' sides"),
     "drain": ((1500, 3000), "lot", "Swale round the cut sides, a French drain to daylight on the low side, gutters piped away"),
-    "slab": ((6.6, 10.8), "sq ft", "Slab: 5 in, 4,000 psi, #3 rebar at 18 in each way on chairs, thickened edges at the kit's anchors, "
+    "slab": ((6.6, 10.8), "sq ft", "Slab, the porch's too: 5 in, 4,000 psi, #3 rebar at 18 in each way on chairs, thickened edges at the kit's anchors, "
                                   "vapor barrier, saw cuts at ~10 ft"),
-    "apron": ((8, 13), "sq ft", "Concrete aprons and ramps at the doors, on base, falling to the lawn"),
-    "tube": ((15, 26), "sq ft", "Building, installed: tube frame, 11 ft legs, two 10 x 9 roll-ups in the south gable end, the kit's walk door"),
+    "apron": ((8, 13), "sq ft", "Concrete ramps from the porch's edge down to the lawn at the roll-ups, on base"),
+    "tube": ((15, 26), "sq ft", "Building, installed: tube frame, 11 ft legs, two 10 x 9 roll-ups in the west gable end, the kit's walk door"),
+    "porch_roof": ((9, 15), "sq ft", "Open porch: the kit's roof carried 10 ft past the door wall on its own legs, trim, gutters, two lights"),
     "walk_door": ((1500, 3000), "lot", "Walk door upgrade, net of the kit door: 3070 hollow metal, welded frame, continuous hinge, "
                                       "Grade 1 lever and deadbolt, closer, stop, seals"),
     # insulation, the high-grade kind
@@ -132,7 +147,7 @@ PRICES = {
 }
 SITE = ("prep", "trees", "locate", "permits", "access")
 FOUNDATION = ("soil", "rock", "fill", "slope", "wall", "stem", "drain", "slab", "apron")
-BUILDING = ("tube", "walk_door")
+BUILDING = ("tube", "porch_roof", "walk_door")
 INSULATION = ("foam_walls", "foam_roof", "barrier")
 POWER = ("pole", "feeder", "panel", "wiring")
 REROUTE = ("reroute",)
@@ -162,11 +177,15 @@ def crown_area(to_m: Frame, zone: Polygon) -> float:
 
 
 def site_quantities(ground: Terrain, to_m: Frame, level: float, soil: float = SOIL,
-                    corners: list[tuple[float, float]] | None = None) -> dict:
-    """Quantities for the slab at site A with its top `level` ft over the SW corner's ground, from the lidar.
+                    corners: list[tuple[float, float]] | None = None, porch: float | None = None) -> dict:
+    """Quantities for the slab at site A with its top `level` ft over its "SW" corner's ground, from the lidar.
 
-    `corners` (site ft, NW, NE, SE, SW of the building's own frame: its doors in the SE-SW wall) puts it elsewhere."""
+    `corners` (site ft, NW, NE, SE, SW of the building's own frame: its doors in the SE-SW wall) puts it elsewhere.
+    `porch` (ft; site A's PORCH unless corners are given) runs the slab that far past the doors under an open porch, with
+    ramps past its edge where it stands over the lawn; 0 gives the two aprons at the doors instead."""
     gft = lambda p: ground.natural(*to_m(p)) / FT  # noqa: E731
+    if porch is None:
+        porch = PORCH if corners is None and SHED_SITE != "a2" else 0.0
     corners = corners or SITE_A
     nw, ne, se, sw = corners
     ux = ((se[0] - sw[0]) / LENGTH, (se[1] - sw[1]) / LENGTH)
@@ -176,28 +195,33 @@ def site_quantities(ground: Terrain, to_m: Frame, level: float, soil: float = SO
     g = lambda x, y: gft(at(x, y)) - base  # noqa: E731   # ground over the SW corner's
     pipe, _, well = field_features()
     line = LineString([RN, FN])
-    top, sub = level, level - SLAB_SECTION
+    top, P = level, porch
+    top_at = lambda y: top - PORCH_FALL * max(-y, 0.0)  # noqa: E731   # the slab's top: the porch falls away from the doors
     q = {k: 0.0 for k in FOUNDATION}
     q["corners"] = {k: g(*c) for k, c in (("NW", (0, DEPTH)), ("NE", (LENGTH, DEPTH)), ("SE", (LENGTH, 0)), ("SW", (0, 0)))}
+    q["porch"], q["porch_area"] = P, LENGTH * P
 
-    # Under the slab, 0.5 ft cells: dig to the base's bottom, or fill up to it.
+    # Under the slab (and the porch's), 0.5 ft cells: dig to the base's bottom, or fill up to it.
     for i in range(int(LENGTH * 2)):
-        for j in range(int(DEPTH * 2)):
-            d = g((i + .5) / 2, (j + .5) / 2) - sub
+        for j in range(int(-P * 2), int(DEPTH * 2)):
+            y = (j + .5) / 2
+            d = g((i + .5) / 2, y) - (top_at(y) - SLAB_SECTION)
             if d > 0:
                 q["soil"] += min(d, soil) * 0.25 / 27
                 q["rock"] += max(d - soil, 0) * 0.25 / 27
             else:
                 q["fill"] -= d * 0.25 / 27
-    q["slab"] = LENGTH * DEPTH
+    q["slab"] = LENGTH * (DEPTH + P)
 
-    # The cut sides (north, east, west): the swale SWALE_DROP under the slab, then a 2:1 slope up to the ground, or a
-    # wall where the slope would come within 10 ft of the septic pipe or the well, or 1 ft of the surveyed line.
+    # The cut sides (the back and the two sides, the porch's too): the swale SWALE_DROP under the slab, then a 2:1 slope
+    # up to the ground, or a wall where the slope would come within 10 ft of the septic pipe or the well, or 1 ft of the
+    # surveyed line.
     q["wall_len"] = q["wall_max"] = q["h_max"] = 0.0
-    edges = ([((x + .5, DEPTH), (0, 1)) for x in range(int(LENGTH))] + [((LENGTH, y + .5), (1, 0)) for y in range(int(DEPTH))]
-             + [((0, y + .5), (-1, 0)) for y in range(int(DEPTH))])
+    sides = [y + .5 for y in range(int(-P), int(DEPTH))]
+    edges = ([((x + .5, DEPTH), (0, 1)) for x in range(int(LENGTH))] + [((LENGTH, y), (1, 0)) for y in sides]
+             + [((0, y), (-1, 0)) for y in sides])
     for (x, y), (nx, ny) in edges:
-        h = g(x + nx * SWALE, y + ny * SWALE) - (top - SWALE_DROP)
+        h = g(x + nx * SWALE, y + ny * SWALE) - (top_at(y) - SWALE_DROP)
         if h <= 0.25:
             continue
         q["soil"] += SWALE * h / 27
@@ -213,41 +237,75 @@ def site_quantities(ground: Terrain, to_m: Frame, level: float, soil: float = SO
     q["drain"] = 1 if q["h_max"] > 0.25 else 0
 
     # The low sides: where the fill at the slab's edge is deeper than STEM_FROM, a stem wall.
-    for (x, y) in ([(k + .5, 0) for k in range(int(LENGTH))] + [(0, k + .5) for k in range(int(DEPTH))]
-                   + [(LENGTH, k + .5) for k in range(int(DEPTH))]):
-        if sub - g(x, y) > STEM_FROM:
+    for (x, y) in ([(k + .5, -P) for k in range(int(LENGTH))] + [(0, y) for y in sides] + [(LENGTH, y) for y in sides]):
+        if top_at(y) - SLAB_SECTION - g(x, y) > STEM_FROM:
             q["stem"] += 1
 
-    # The aprons (drive_layout.aprons_a), lengthened into ramps where the doors stand high: each falls from the sill to
-    # the lawn at APPROACH at most; the base under them is filled up from the ground, and a ramp's sides take stem walls
-    # where it stands more than STEM_FROM over the ground.
     q["sills"], q["runs"], q["falls"], q["falls_raw"] = [], [], [], []
-    for (x0, _), (x1, _), (_, y1), _ in aprons_a(LENGTH):
-        xc = (x0 + x1) / 2
-        run = -y1
-        while run < 60 and top - APPROACH * run > g(xc, -run) + 0.05:
-            run += 0.5
-        q["falls_raw"].append((top - g(xc, -run)) / run)
-        fall = max((top - g(xc, -run)) / run, 0.01)
-        q["sills"].append(top - g(xc, 0))
-        q["runs"].append(run)
-        q["falls"].append(fall)
-        q["apron"] += (x1 - x0) * run
-        for k in range(int(run * 2)):
-            r = (k + .5) / 2
-            dz = (top - fall * r - SLAB_SECTION) - g(xc, -r)
-            q["fill"] += max(dz, 0) * 0.5 * (x1 - x0) / 27
-            if dz + SLAB_SECTION > STEM_FROM:
-                q["stem"] += 2 * 0.5
-    # The trees: standing canopy over the slab, the cut's slopes and the aprons, and CLEAR_PAD round them, comes out.
+    if P > 0:
+        # Past the porch's edge: the ground there must lie under it, so the rain off the porch runs onto the lawn; at
+        # each roll-up, where the edge stands over the lawn, a ramp comes down to it (drive_layout.ramp_runs).
+        edge = top_at(-P)
+        out = lambda x, r: g(x, -P - r)  # noqa: E731
+        q["edge_min"] = min(edge - out(x + .5, 1.0) for x in range(int(LENGTH)))
+        runs = ramp_runs(edge, out)
+        ramps = []
+        for (x0, x1), run in zip(RAMPS, runs):
+            xc = (x0 + x1) / 2
+            q["sills"].append(edge - out(xc, 0.5))
+            q["runs"].append(run)
+            if run <= 0:
+                q["falls"].append(0.0)
+                continue
+            fall = (edge - out(xc, run)) / run
+            q["falls"].append(fall)
+            q["apron"] += (x1 - x0) * run
+            ramps.append([(x0, -P), (x1, -P), (x1, -P - run), (x0, -P - run)])
+            for k in range(int(run * 2)):
+                r = (k + .5) / 2
+                dz = (edge - fall * r - SLAB_SECTION) - out(xc, r)
+                q["fill"] += max(dz, 0) * 0.5 * (x1 - x0) / 27
+                if dz + SLAB_SECTION > STEM_FROM:
+                    q["stem"] += 2 * 0.5
+        q["falls_raw"] = [q["edge_min"]]
+        q["ramps"] = ramps
+    else:
+        # The aprons (drive_layout's APRON_WEST and APRON_EAST), lengthened into ramps where the doors stand high: each
+        # falls from the sill to the lawn at APPROACH at most; the base under them is filled up from the ground, and a
+        # ramp's sides take stem walls where it stands more than STEM_FROM over the ground.
+        (w0, w1, wd), (e0, _, ed) = APRON_WEST, APRON_EAST
+        legacy = [[(w0, 0.0), (w1, 0.0), (w1, -wd), (w0, -wd)], [(e0, 0.0), (LENGTH, 0.0), (LENGTH, -ed), (e0, -ed)]]
+        q["ramps"] = legacy
+        for (x0, _), (x1, _), (_, y1), _ in legacy:
+            xc = (x0 + x1) / 2
+            run = -y1
+            while run < 60 and top - APPROACH * run > g(xc, -run) + 0.05:
+                run += 0.5
+            q["falls_raw"].append((top - g(xc, -run)) / run)
+            fall = max((top - g(xc, -run)) / run, 0.01)
+            q["sills"].append(top - g(xc, 0))
+            q["runs"].append(run)
+            q["falls"].append(fall)
+            q["apron"] += (x1 - x0) * run
+            for k in range(int(run * 2)):
+                r = (k + .5) / 2
+                dz = (top - fall * r - SLAB_SECTION) - g(xc, -r)
+                q["fill"] += max(dz, 0) * 0.5 * (x1 - x0) / 27
+                if dz + SLAB_SECTION > STEM_FROM:
+                    q["stem"] += 2 * 0.5
+    # The trees: standing canopy over the slab, the cut's slopes and the ramps or aprons, and CLEAR_PAD round them, comes out.
+    slab = Polygon([at(0, -P), at(LENGTH, -P), at(LENGTH, DEPTH), at(0, DEPTH)])
     reach = max(CLEAR_PAD, SWALE + CUT_SLOPE * q["h_max"]) if q["h_max"] > 0.25 else CLEAR_PAD
-    zone = Polygon(corners).buffer(reach, join_style=2).union(
-        unary_union([Polygon([at(x, y) for x, y in a]) for a in aprons_a(LENGTH)]).buffer(CLEAR_PAD, join_style=2))
+    zone = slab.buffer(reach, join_style=2)
+    if q["ramps"]:
+        zone = zone.union(unary_union([Polygon([at(x, y) for x, y in a]) for a in q["ramps"]]).buffer(CLEAR_PAD, join_style=2))
     q["trees"] = crown_area(to_m, zone)
-    q["pipe"] = Polygon(corners).distance(Point(pipe))
-    q["well"] = Polygon(corners).distance(Point(well))
-    # The feeder: from the meter pole to the panel inside the building's west wall, a fifth longer than straight for the
-    # trench's bends (round the well), plus the rise at each end.
+    q["pipe"] = slab.distance(Point(pipe))
+    q["well"] = slab.distance(Point(well))
+    q["line"] = slab.distance(line)
+    q["oaks"] = min(slab.distance(Point(o)) for o in OAKS)
+    # The feeder: from the meter pole to the panel inside the building, a fifth longer than straight for the trench's
+    # bends (round the well), plus the rise at each end.
     q["pole"] = Polygon(corners).distance(Point(to_m.to_site(POLE_M)))
     q["feeder"] = round(1.2 * q["pole"] + 6)
     return q
@@ -257,7 +315,7 @@ def estimate(q: dict) -> tuple[list[dict], dict]:
     area = LENGTH * DEPTH
     walls = 2 * (LENGTH + DEPTH) * EAVE + DEPTH * DEPTH / 2 * PITCH - DOORS   # the gable ends' triangles; less the doors
     roof = area / math.cos(math.atan(PITCH))
-    qty = {**{k: q[k] for k in FOUNDATION}, "prep": 1, "trees": q.get("trees", 0.0), "locate": 1, "permits": 1, "access": 1, "tube": area, "walk_door": 1,
+    qty = {**{k: q[k] for k in FOUNDATION}, "prep": 1, "trees": q.get("trees", 0.0), "locate": 1, "permits": 1, "access": 1, "tube": area, "porch_roof": q.get("porch_area", 0.0), "walk_door": 1,
            "foam_walls": walls, "foam_roof": roof, "barrier": walls + roof, "reroute": 1, "pole": 1, "feeder": q["feeder"],
            "panel": 1, "wiring": 1, "doors_insulated": 1, "minisplit": 1, "fiberglass": walls + roof, **{k: 1 for k in TURNKEY}}
     # the contractor's fee is on the work it runs: everything but the attorney, at its midpoints
@@ -287,89 +345,106 @@ def estimate(q: dict) -> tuple[list[dict], dict]:
     return rows, totals
 
 
-def place(ground: Terrain, to_m: Frame, soil: float, x0s, insets, levels) -> list[dict]:
-    """Price building A square to the line at each NW-corner station `x0s` (site x on the setback line), `insets` (ft
-    inside the setback line, so 5 is 10 ft off the surveyed line) and slab level (ft over the SW corner's ground), and
-    return the placements that keep it 10 ft from the septic pipe and the well, with every door's sill over the ground
-    and its apron falling away, cheapest first."""
+def place(ground: Terrain, to_m: Frame, soil: float, centers, levels) -> list[dict]:
+    """Price building A square to the house, its doors west under the porch, with its middle at each of `centers` (site
+    ft) and its slab's top at each of `levels` (ft over its NW corner's ground), and return the placements that keep the
+    slab and porch 10 ft from the septic pipe, the well and the surveyed line and OAK_CLEAR from the back-lawn oaks,
+    with the ground past the porch's edge under it, cheapest first."""
     pipe, _, well = field_features()
+    line = LineString([RN, FN])
+    back = LineString([RN, PARCEL[3]])   # the back line, north end to south
     nat = ground.natural
     rows = []
     try:
-        for x0 in x0s:
-            for inset in insets:
-                corners = line_rect(x0, LENGTH, DEPTH, inset=inset)
-                fp = Polygon(corners)
-                if fp.distance(Point(pipe)) < KEEP_OUT or fp.distance(Point(well)) < KEEP_OUT:
-                    continue
-                cache: dict = {}
+        for cx, cy in centers:
+            corners = house_rect(cx, cy)
+            fp = Polygon(corners).union(Polygon(porch_poly(corners, PORCH)))
+            if (fp.distance(Point(pipe)) < KEEP_OUT or fp.distance(Point(well)) < KEEP_OUT or fp.distance(line) < LINE_CLEAR
+                    or fp.distance(back) < BACK_CLEAR or min(fp.distance(Point(o)) for o in OAKS) < OAK_CLEAR):
+                continue
+            cache: dict = {}
 
-                def cached(x, y, cache=cache):
-                    k = (round(x, 4), round(y, 4))
-                    if k not in cache:
-                        cache[k] = nat(x, y)
-                    return cache[k]
-                ground.natural = cached   # the same ground points at every level: sample them once
-                for lev in levels:
-                    q = site_quantities(ground, to_m, lev, soil, corners)
-                    if min(q["sills"]) < SILL_MIN or min(q["falls_raw"]) < 0.01:
-                        continue
-                    _, t = estimate(q)
-                    rows.append({"x0": round(x0, 2), "inset": inset, "level": round(lev, 2), "likely": t["likely"][0],
-                                 "foundation": t["foundation"][0], "feeder": q["feeder"], "trees": q["trees"],
-                                 "dig": q["soil"] + q["rock"], "fill": q["fill"], "wall": q["wall_len"], "stem": q["stem"],
-                                 "sills": min(q["sills"]), "pipe": q["pipe"], "well": q["well"]})
+            def cached(x, y, cache=cache):
+                k = (round(x, 4), round(y, 4))
+                if k not in cache:
+                    cache[k] = nat(x, y)
+                return cache[k]
+            ground.natural = cached   # the same ground points at every level: sample them once
+            for lev in levels:
+                q = site_quantities(ground, to_m, lev, soil, corners, PORCH)
+                if q["edge_min"] < 0.0:
+                    continue
+                _, t = estimate(q)
+                rows.append({"cx": round(cx, 2), "cy": round(cy, 2), "level": round(lev, 2), "likely": t["likely"][0],
+                             "turnkey": t["turnkey"][0], "foundation": t["foundation"][0], "feeder": q["feeder"],
+                             "trees": q["trees"], "dig": q["soil"] + q["rock"], "fill": q["fill"], "wall": q["wall_len"],
+                             "stem": q["stem"], "ramps": sum(q["runs"]), "pipe": q["pipe"], "well": q["well"],
+                             "line": q["line"], "oaks": q["oaks"], "back": fp.distance(back)})
     finally:
-        del ground.natural   # back to the class's method
+        ground.__dict__.pop("natural", None)   # back to the class's method
     return sorted(rows, key=lambda r: r["likely"])
 
 
 def search(ground: Terrain, to_m: Frame, soil: float) -> None:
-    """Coarse, then fine: the cheapest placements, and the plan's for comparison."""
+    """Coarse, then fine: the cheapest placements square to the house, and the plan's for comparison."""
     k = lambda v: f"${v / 1000:,.1f}k"  # noqa: E731
-    levels = [0.1 * i for i in range(2, 21)]
-    coarse = place(ground, to_m, soil, [80.0 + 2 * i for i in range(20)], [5.0 + i for i in range(0, 9)], levels)
-    b = coarse[0]
-    fine = place(ground, to_m, soil, [b["x0"] + 0.5 * i for i in range(-4, 5)],
-                 [max(5.0, b["inset"] + 0.5 * i) for i in range(-2, 3)], [b["level"] + 0.05 * i for i in range(-3, 4)])
-    best = fine[0]
-    plan = place(ground, to_m, soil, [A_X0], [A_INSET], levels)
+    levels = [0.1 * i for i in range(-10, 21)]
+    coarse = place(ground, to_m, soil, [(76.0 + 3 * i, 124.0 + 3 * j) for i in range(24) for j in range(20)], levels)
+    b = next(r for r in coarse if r["back"] >= APPROACH_CLEAR)
+    fine = place(ground, to_m, soil, [(b["cx"] + 0.5 * i, b["cy"] + 0.5 * j) for i in range(-6, 7) for j in range(-6, 7)],
+                 [b["level"] + 0.05 * i for i in range(-3, 4)])
+    every = fine + coarse
+    fine, coarse = [r for r in fine if r["back"] >= APPROACH_CLEAR], [r for r in coarse if r["back"] >= APPROACH_CLEAR]
+    best = min(fine + coarse, key=lambda r: r["likely"])
+    plan = place(ground, to_m, soil, [A_CENTER], levels)
     seen, out = set(), []
-    for r in fine + coarse:
-        key = (r["x0"], r["inset"])
+    for r in sorted(fine + coarse, key=lambda r: r["likely"]):
+        key = (round(r["cx"] / 3), round(r["cy"] / 3))
         if key in seen:
             continue
         seen.add(key)
         out.append(r)
-        if len(out) == 8:
+        if len(out) == 10:
             break
-    rows = [{"x0 (NW, site x)": r["x0"], "inset (ft)": r["inset"], "off the line (ft)": r["inset"] + 5, "slab over SW (ft)": r["level"],
+    rows = [{"middle (site x, y)": f"{r['cx']:g}, {r['cy']:g}", "slab over NW (ft)": r["level"],
              "dig / fill (cu yd)": f"{r['dig']:.0f} / {r['fill']:.0f}", "wall / stem (ft)": f"{r['wall']:.0f} / {r['stem']:.0f}",
-             "trees (sq ft of crown)": round(r["trees"]), "feeder (ft)": r["feeder"], "pipe / well (ft)": f"{r['pipe']:.1f} / {r['well']:.1f}",
-             "foundation": k(r["foundation"]), "turnkey, likely": k(r["likely"])} for r in out]
-    cfg = dict(tbl_hide_dataframe_shape=True, tbl_hide_column_data_types=True, fmt_str_lengths=40, tbl_width_chars=240, tbl_rows=-1,
+             "ramps (ft)": f"{r['ramps']:g}", "trees (sq ft)": round(r["trees"]), "feeder (ft)": r["feeder"],
+             "back / line / pipe / well / oaks (ft)": f"{r['back']:.1f} / {r['line']:.1f} / {r['pipe']:.1f} / {r['well']:.1f} / {r['oaks']:.1f}",
+             "foundation": k(r["foundation"]), "trade by trade": k(r["likely"]), "turnkey": k(r["turnkey"])} for r in out]
+    cfg = dict(tbl_hide_dataframe_shape=True, tbl_hide_column_data_types=True, fmt_str_lengths=40, tbl_width_chars=260, tbl_rows=-1,
                tbl_cols=-1)
-    click.echo(f"{len(coarse) + len(fine)} placements priced (square to the line; 10 ft from the pipe and the well; sills {SILL_MIN} ft over the "
-               "ground, aprons falling away). The cheapest distinct ones:")
+    click.echo(f"{len(coarse) + len(fine)} placements priced (square to the house, the doors west under a {PORCH:g} ft porch; the slab and "
+               f"porch {LINE_CLEAR:g} ft from the line, {KEEP_OUT:g} ft from the pipe and the well, {OAK_CLEAR:g} ft from the back-lawn oaks; "
+               f"the porch's edge {APPROACH_CLEAR:g} ft from the back line; the ground past the porch under its edge). The cheapest, ~3 ft apart:")
     with pl.Config(**cfg):
         click.echo(pl.DataFrame(rows))
     # Within TIE of the cheapest is a tie (the lidar's +/-0.5 ft moves more than that): of those, the one with the most
-    # room to the well and the septic pipe.
-    pick = max((r for r in fine + coarse if r["likely"] <= best["likely"] + TIE), key=lambda r: min(r["pipe"], r["well"]))
+    # room to the well, the septic pipe and the oaks.
+    pick = max((r for r in fine + coarse if r["likely"] <= best["likely"] + TIE),
+               key=lambda r: min(r["pipe"], r["well"], r["oaks"] - (OAK_CLEAR - KEEP_OUT)))
+    click.echo("\nThe cheapest with this much room from the porch's edge to the back line (the deed's 10 ft; the hollies' row is 10 ft "
+               f"in; the most any placement gets is {max(r['back'] for r in every):.1f} ft):")
+    for a in APPROACHES:
+        ok = [r for r in every if r["back"] >= a - 0.01]
+        if ok:
+            r = min(ok, key=lambda r: r["likely"])
+            click.echo(f"  {a:>4g} ft: A_CENTER = ({r['cx']:g}, {r['cy']:g}), slab {r['level']:.2f} ft over the NW corner, {k(r['likely'])} "
+                       f"(turnkey {k(r['turnkey'])}); back {r['back']:.1f}, line {r['line']:.1f}, well {r['well']:.1f}, oaks {r['oaks']:.1f} ft")
     if plan:
         p = plan[0]
-        click.echo(f"\nThe plan (envelope_plan A_X0 {A_X0:.2f}, A_INSET {A_INSET}) at its best level, {p['level']:.2f} ft: {k(p['likely'])}; "
+        click.echo(f"\nThe plan (envelope_plan A_CENTER {A_CENTER}) at its best level, {p['level']:.2f} ft: {k(p['likely'])}; "
                    f"the cheapest, {k(best['likely'])}, saves {k(p['likely'] - best['likely'])}.")
-    click.echo(f"Cheapest: A_X0 = {best['x0']}, A_INSET = {best['inset']}, SLAB_OVER_LOW = {best['level']:.2f}. Within ${TIE} of it, the most "
-               f"room to the well and the pipe: A_X0 = {pick['x0']}, A_INSET = {pick['inset']}, SLAB_OVER_LOW = {pick['level']:.2f} "
-               f"({k(pick['likely'])}; pipe {pick['pipe']:.1f} ft, well {pick['well']:.1f} ft).")
+    click.echo(f"Cheapest: A_CENTER = ({best['cx']}, {best['cy']}), SLAB_OVER_LOW = {best['level']:.2f} ({k(best['likely'])}). Within ${TIE} "
+               f"of it, the most room to the well, the pipe and the oaks: A_CENTER = ({pick['cx']}, {pick['cy']}), SLAB_OVER_LOW = "
+               f"{pick['level']:.2f} ({k(pick['likely'])}, turnkey {k(pick['turnkey'])}; back {pick['back']:.1f}, line {pick['line']:.1f}, pipe {pick['pipe']:.1f}, "
+               f"well {pick['well']:.1f}, oaks {pick['oaks']:.1f} ft).")
 
 
 @click.command()
-@click.option("--level", default=SLAB_OVER_LOW, show_default=True, help="The slab's top over the SW corner's ground (ft).")
+@click.option("--level", default=SLAB_OVER_LOW, show_default=True, help="The slab's top over the NW corner's ground (ft): the door wall's north end.")
 @click.option("--soil", default=SOIL, show_default=True, help="Ft of soil over the soft rock; deeper cut is priced as rock.")
 @click.option("--detail/--no-detail", default=True, show_default=True, help="Print the line items.")
-@click.option("--place", is_flag=True, help="Search the placement along the strip, off the line, and the slab's level for the least cost.")
+@click.option("--place", is_flag=True, help="Search the placement square to the house and the slab's level for the least cost.")
 def main(level: float, soil: float, detail: bool, place: bool) -> None:
     """Price the building at site A, turnkey, on a slab dug into its high side, and the other ways to set the slab."""
     ground, to_m = Terrain(TERRAIN), Frame()
@@ -384,17 +459,24 @@ def main(level: float, soil: float, detail: bool, place: bool) -> None:
     rows, totals = estimate(q)
     if detail:
         c = q["corners"]
-        click.echo(f"{DEPTH:g} x {LENGTH:g} x {EAVE:g} ft = {LENGTH * DEPTH:,.0f} sq ft. The ground over the SW corner's: "
-                   + ", ".join(f"{n} {v:+.1f}" for n, v in c.items()) + " ft (2017 lidar).")
-        click.echo(f"The slab's top {level:g} ft over the SW corner: the NE corner cut {c['NE'] - level:.1f} ft "
-                   f"({c['NE'] - level + SLAB_SECTION:.1f} to the base's bottom); door sills "
-                   + ", ".join(f"{s:.1f}" for s in q["sills"]) + " ft (west apron, east apron).")
+        names = {"NW": "NE", "NE": "SE", "SE": "SW", "SW": "NW"} if q["porch"] else {n: n for n in c}   # as built
+        hi = max(c, key=c.get)
+        click.echo(f"{DEPTH:g} x {LENGTH:g} x {EAVE:g} ft = {LENGTH * DEPTH:,.0f} sq ft"
+                   + (f", and a {LENGTH:g} x {q['porch']:g} ft open porch past its doors" if q["porch"] else "")
+                   + f". The ground over the {names['SW']} corner's: " + ", ".join(f"{names[n]} {v:+.1f}" for n, v in c.items()) + " ft (2017 lidar).")
+        click.echo(f"The slab's top {level:g} ft over the {names['SW']} corner: the {names[hi]} corner cut {c[hi] - level:.1f} ft "
+                   f"({c[hi] - level + SLAB_SECTION:.1f} to the base's bottom).")
+        if q["porch"]:
+            click.echo(f"The porch falls {100 * PORCH_FALL:g}% to its edge, which stands " + ", ".join(f"{v:.1f}" for v in q["sills"])
+                       + " ft over the lawn at the roll-ups (north, south); ramps " + ", ".join(f"{r:g}" for r in q["runs"])
+                       + f" ft out (0: none); the ground just past the edge is at least {q['edge_min']:.2f} ft under it.")
+        else:
+            click.echo("Door sills " + ", ".join(f"{v:.1f}" for v in q["sills"]) + " ft (west apron, east apron).")
         click.echo(f"Dig {q['soil']:.0f} cu yd of soil and {q['rock']:.0f} of rock (soil {soil:g} ft deep); fill {q['fill']:.0f} cu yd; "
-                   f"slope {q['slope']:.0f} ft; wall {q['wall_len']:.0f} ft, up to {q['wall_max']:.1f} ft; stem walls {q['stem']:.0f} ft; "
-                   f"aprons {', '.join(f'{r:g}' for r in q['runs'])} ft out, falling {', '.join(f'{100 * f:.0f}%' for f in q['falls'])}.")
-        click.echo(f"{q['pipe']:.1f} ft from the septic pipe, {q['well']:.1f} ft from the well, {q['pole']:.0f} ft from the meter pole "
-                   f"(a {q['feeder']:.0f} ft feeder).")
-        click.echo(f"\nOn a slab dug into the high side, {level:g} ft over the SW corner (the plan)")
+                   f"slope {q['slope']:.0f} ft; wall {q['wall_len']:.0f} ft, up to {q['wall_max']:.1f} ft; stem walls {q['stem']:.0f} ft.")
+        click.echo(f"{q['line']:.1f} ft from the surveyed line, {q['pipe']:.1f} from the septic pipe, {q['well']:.1f} from the well, "
+                   f"{q['oaks']:.1f} from the back-lawn oaks, {q['pole']:.0f} from the meter pole (a {q['feeder']:.0f} ft feeder).")
+        click.echo(f"\nOn a slab dug into the high side, {level:g} ft over the {names['SW']} corner (the plan)")
         with pl.Config(**cfg):
             click.echo(pl.DataFrame(rows))
     click.echo(f"\nTurnkey, with a general contractor and {CONTINGENCY:.0%} contingency: {fmt(totals['turnkey'])}, "
@@ -416,13 +498,18 @@ def main(level: float, soil: float, detail: bool, place: bool) -> None:
 
     # Dig in, or build up? The same building with its slab at other levels.
     corners = q["corners"]
-    cases = [("dig into the high side (the plan)", level), ("balanced cut and fill (the Oct 18 slab)", 1.5),
+
+    def balance(lev):
+        qq = site_quantities(ground, to_m, lev, soil)
+        return abs(qq["soil"] + qq["rock"] - qq["fill"])
+    flat = min((round(0.1 * i, 1) for i in range(-10, 31)), key=balance)
+    cases = [("dig into the high side (the plan)", level), ("balanced cut and fill", flat),
              ("build the low side up: level with the high corner", round(max(corners.values()) + 0.33, 2))]
     out = []
     for name, lev in cases:
         qq = site_quantities(ground, to_m, lev, soil)
         _, t = estimate(qq)
-        out.append({"slab": name, "top over SW (ft)": lev, "dig (cu yd)": f"{qq['soil'] + qq['rock']:.0f}", "fill (cu yd)": f"{qq['fill']:.0f}",
+        out.append({"slab": name, "top over its low corner (ft)": lev, "dig (cu yd)": f"{qq['soil'] + qq['rock']:.0f}", "fill (cu yd)": f"{qq['fill']:.0f}",
                     "wall / stem (ft)": f"{qq['wall_len']:.0f} / {qq['stem']:.0f}",
                     "door aprons or ramps (ft out)": ", ".join(f"{r:g}" for r in qq["runs"]),
                     "site work and slab": fmt(t["foundation"]), "turnkey, likely": fmt(t["turnkey"])})

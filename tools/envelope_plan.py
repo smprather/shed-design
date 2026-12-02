@@ -16,8 +16,9 @@ import json
 import math
 import os
 
+from drive_layout import PORCH as A_PORCH
 from site_plan import (
-    CYAN, GREEN, MAGENTA, PARCEL, RED, REPO, SITE_B, WELL, WHITE, YELLOW,
+    CYAN, GREEN, HOUSE, MAGENTA, PARCEL, RED, REPO, SITE_B, WELL, WHITE, YELLOW,
     Plan, draw_field, draw_survey, en_to_site,
 )
 
@@ -88,7 +89,60 @@ def turned(corners, turn: float, shift: float):
     return out
 
 
-SITE_A = turned(SITE_A_SQUARE, A_TURN, A_SHIFT)
+SITE_A_LINE = turned(SITE_A_SQUARE, A_TURN, A_SHIFT)   # the retreat's site (Dec 2 2026), square to the line: the record
+
+# Parallel to the house (owner, Dec 2 2026: "let's align parallel to the north wall of the house. i think that would be
+# more visually pleasing"), ~9 degrees off square to the line, with all its doors in the west gable end and the roof
+# carried A_PORCH ft on past them over the slab, an open porch ("extend the slab 10ft beyond the doors and include a
+# covered roof for the extension"). A_CENTER is the enclosed 30 x 30's middle, site ft, where it costs least
+# (shed_cost.py --place). Like site A2, SITE_A lists its corners in building A's own frame, whose doors are in its
+# "SE-SW" wall, so every tool that takes SITE_A can take it: [NE, SE, SW, NW] as built.
+HOUSE_DIR = ((HOUSE[5][0] - HOUSE[4][0]) / math.dist(HOUSE[4], HOUSE[5]),
+             (HOUSE[5][1] - HOUSE[4][1]) / math.dist(HOUSE[4], HOUSE[5]))   # along the house's north wall, west to east
+HOUSE_IN = (-HOUSE_DIR[1], HOUSE_DIR[0])   # square to it, south
+A_CENTER = (108.0, 147.5)   # shed_cost.py --place: the porch's edge 25 ft from the back line (Dec 2 2026)
+
+
+def house_rect(cx: float, cy: float, size: float = 30.0):
+    """Building A square to the house, its middle at (cx, cy) site ft, its doors in the west wall: its corners in its own
+    frame (the doors in its "SE-SW" wall), [NE, SE, SW, NW] as built."""
+    (ex, ey), (nx, ny), h = HOUSE_DIR, HOUSE_IN, size / 2
+    nw, ne = (cx - h * ex - h * nx, cy - h * ey - h * ny), (cx + h * ex - h * nx, cy + h * ey - h * ny)
+    se, sw = (cx + h * ex + h * nx, cy + h * ey + h * ny), (cx - h * ex + h * nx, cy - h * ey + h * ny)
+    return [ne, se, sw, nw]
+
+
+def porch(corners, depth: float = A_PORCH):
+    """The porch's slab and roof in front of the door wall (site ft), for corners in building A's own frame."""
+    _, _, se, sw = corners
+    nw = corners[0]
+    w = math.dist(sw, nw)
+    oy = ((sw[0] - nw[0]) / w, (sw[1] - nw[1]) / w)   # out of the door wall
+    return [sw, se, (se[0] + depth * oy[0], se[1] + depth * oy[1]), (sw[0] + depth * oy[0], sw[1] + depth * oy[1])]
+
+
+FRONT_KEEP = 15.0   # ft in from the back line: the back-line hollies (10 ft in) and their crowns; the rest is kept open
+
+
+def front_ground(corners, depth: float = A_PORCH, side: float = 4.0):
+    """The open lawn in front of the porch, where nothing is planted (site ft): the porch's width and `side` ft past it
+    each way, from its edge out to FRONT_KEEP ft from the back line. It drops the back-line planting's second row (22 ft
+    in) there, which would stand on the ramps (Dec 2 2026)."""
+    p = porch(corners, depth)
+    w = math.dist(p[0], p[1])
+    ex = ((p[1][0] - p[0][0]) / w, (p[1][1] - p[0][1]) / w)   # along the edge, north to south
+    oy = ((p[3][0] - p[0][0]) / depth, (p[3][1] - p[0][1]) / depth)   # out of the doors, west
+    rs, rn = PARCEL[3], PARCEL[2]
+    mx, my = (p[2][0] + p[3][0]) / 2, (p[2][1] + p[3][1]) / 2
+    ux, uy = (rn[0] - rs[0]) / math.dist(rs, rn), (rn[1] - rs[1]) / math.dist(rs, rn)
+    out = abs((mx - rs[0]) * uy - (my - rs[1]) * ux) - FRONT_KEEP   # the porch's edge to the back line, less FRONT_KEEP
+    a, b = (p[3][0] - side * ex[0], p[3][1] - side * ex[1]), (p[2][0] + side * ex[0], p[2][1] + side * ex[1])
+    return [a, b, (b[0] + out * oy[0], b[1] + out * oy[1]), (a[0] + out * oy[0], a[1] + out * oy[1])]
+
+
+SITE_A = house_rect(*A_CENTER)
+SITE_A_PORCH = porch(SITE_A)
+SITE_A_FRONT = front_ground(SITE_A)
 
 # Site A2 (owner, Nov 29 2026: "a big swing"): with the septic system moved to the front yard (septic_layout.py), the
 # north strip is free of the old system's keep-outs. A2 is square to the line again, 10 ft inside it like site A, its
@@ -104,6 +158,7 @@ SITE_A2 = [SITE_A2_ACTUAL[3], SITE_A2_ACTUAL[0], SITE_A2_ACTUAL[1], SITE_A2_ACTU
 SHED_SITE = os.environ.get("SHED_SITE", "a").lower()
 if SHED_SITE == "a2":
     SITE_A = SITE_A2
+    SITE_A_PORCH = SITE_A_FRONT = None
 
 
 def circle(plan: Plan, c, r, **kw):
@@ -138,6 +193,8 @@ def main() -> None:
         cx = sum(p[0] for p in poly) / 4
         cy = sum(p[1] for p in poly) / 4
         plan.label(cx - 7, cy - 2, name, fill=(255, 235, 140), size=22)
+    if SITE_A_PORCH:   # building A's open porch, the roof carried past its west doors
+        plan.poly(SITE_A_PORCH, YELLOW, fill=(255, 220, 60, 45), width=2, dash=True)
 
     plan.label(64, 97, "Red dashed = 5 ft inside the surveyed line.  Rings: well and septic pipe keep-outs (10 ft), "
                        "oak drip line (green).  White dashed = edges of other trees from the aerial, not measured.", size=16)

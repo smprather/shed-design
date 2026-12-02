@@ -31,13 +31,14 @@ import rich_click as click
 from site_plan import BUILDING_LINE, FENCE_TRACE, HOUSE, PARCEL, REPO, WELL, en_to_site, north_line_y, site, st
 from site_b_plan import HOSE
 from drive_layout import (
-    CURB, CUT_SLOPE, ROAD, ROAD_LINES, ROAD_T, SLAB_OVER_LOW, SLAB_SECTION, SWALE, SWALE_DROP, aprons_a,
+    CURB, CUT_SLOPE, PORCH, PORCH_FALL, RAMPS, ROAD, ROAD_LINES, ROAD_T, SLAB_OVER_LOW, SLAB_SECTION, SWALE, SWALE_DROP, aprons_a,
+    ramp_runs,
     layout as drive_layout,
 )
 from front_layout import EXISTING_DRIVE, FRONT_WALK, offset
 from house_layout import FF_FT, NORTH_UP, house_spec, porte_spec
 from us290_layout import HWY_BARRIER, HWY_MAIN, HWY_POLES, HWY_ROAD, HWY_STATIONS, HWY_WALL, HWY_Z, hwy_frame, hwy_offsets, hwy_profile
-from envelope_plan import FN, RN, SHED_SITE, SITE_A
+from envelope_plan import FN, RN, SHED_SITE, SITE_A, SITE_A_FRONT
 
 SPEC = REPO / "property_total_plan.jsonc"
 TERRAIN = REPO / "site" / "terrain-lidar.json"
@@ -602,15 +603,20 @@ def field_features() -> tuple[Pt, Pt, Pt]:
 
 
 def planting(canopy: Canopy | None = None) -> tuple[list[dict], dict[str, int]]:
-    """The back-line trees, clear of the well, the septic pipe and the oak (see back_line_trees), and with a
-    canopy, only in the gaps of the existing trees. Returns the trees and how many spots each rule left out."""
+    """The back-line trees, clear of the well, the septic pipe and the oak (see back_line_trees) and off the open lawn
+    in front of building A's porch (envelope_plan.SITE_A_FRONT), and with a canopy, only in the gaps of the existing
+    trees. Returns the trees and how many spots each rule left out."""
+    from shapely.geometry import Point as SPoint, Polygon as SPolygon
     pipe, oak, well = field_features()
     trees, kept_out = back_line_trees([(well, KEEP_OUT), (pipe, KEEP_OUT), (oak, OAK_NO_DIG)])
+    front = SPolygon(SITE_A_FRONT) if SITE_A_FRONT else None
+    kept = [t for t in trees if front is None or not front.contains(SPoint(t["site"]))]
+    doors, trees = len(trees) - len(kept), kept
     if canopy is None:
-        return trees, {"keep_out": kept_out, "existing": 0}
+        return trees, {"keep_out": kept_out, "doors": doors, "existing": 0}
     to_m = Frame()
     gaps = [t for t in trees if canopy.at(*to_m(t["site"])) < GAP_HEIGHT]
-    return gaps, {"keep_out": kept_out, "existing": len(trees) - len(gaps)}
+    return gaps, {"keep_out": kept_out, "doors": doors, "existing": len(trees) - len(gaps)}
 
 
 def us290_regrade(ground: Terrain, to_m: Frame) -> None:
@@ -808,11 +814,12 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     a_pt = lambda x, y: (asw[0] + (a_ux[0] * x + a_uy[0] * y) * FT, asw[1] + (a_ux[1] * x + a_uy[1] * y) * FT)  # noqa: E731
     a_yft = lambda x, y: ((x - asw[0]) * a_uy[0] + (y - asw[1]) * a_uy[1]) / FT  # noqa: E731   # ft north of the south wall
     a_xft = lambda x, y: ((x - asw[0]) * a_ux[0] + (y - asw[1]) * a_ux[1]) / FT  # noqa: E731   # ft east of the SW corner
-    a_top = ground(*asw) + SLAB_OVER_LOW * FT   # the slab's top (m)
+    a_top = ground(*asw) + SLAB_OVER_LOW * FT   # the slab's top (m), SLAB_OVER_LOW over its "SW" corner's ground
+    a_por = 0.0 if SHED_SITE == "a2" else PORCH   # ft: the open porch's slab past the doors (owner, Dec 2 2026)
 
     def cut_level(x: float, y: float) -> float:
         u, v = a_xft(x, y), a_yft(x, y)
-        d = math.hypot(max(-u, 0.0, u - a_len), max(-v, 0.0, v - a_wid))   # ft out from the walls
+        d = math.hypot(max(-u, 0.0, u - a_len), max(-a_por - v, 0.0, v - a_wid))   # ft out from the walls and the porch
         if d == 0:
             return a_top - SLAB_SECTION * FT
         return a_top - SWALE_DROP * FT + max(d - SWALE, 0.0) / CUT_SLOPE * FT
@@ -820,24 +827,27 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     from shapely.geometry import Point as SPoint, Polygon as SPolygon
     from shapely.ops import unary_union
     R = A_CUT_RUN
-    zone = SPolygon([(-R, -2.0), (0.0, -2.0), (0.0, 0.0), (a_len, 0.0), (a_len, -2.0), (a_len + R, -2.0),
-                     (a_len + R, a_wid + R), (-R, a_wid + R)])   # open in front of the doors, where the aprons are
+    zone = SPolygon([(-R, -a_por - 2.0), (0.0, -a_por - 2.0), (0.0, -a_por), (a_len, -a_por), (a_len, -a_por - 2.0),
+                     (a_len + R, -a_por - 2.0), (a_len + R, a_wid + R), (-R, a_wid + R)])   # open in front of the doors (or the porch)
     pipe_a = (a_xft(*to_m(pipe)), a_yft(*to_m(pipe)))
+    well_a = (a_xft(*to_m(well)), a_yft(*to_m(well)))
     if SHED_SITE != "a2":   # site A2 goes in after the septic system moves to the front: the old one is abandoned
-        zone = zone.difference(SPoint(pipe_a).buffer(KEEP_OUT, 48))
+        zone = zone.difference(SPoint(pipe_a).buffer(KEEP_OUT, 48)).difference(SPoint(well_a).buffer(KEEP_OUT, 48))
     cut_poly = [a_pt(x, y) for x, y in list(zone.exterior.coords)[:-1]]
 
     def fill_level(x: float, y: float) -> float:
         """Site A2's low side: built up to the slab's base under it, then down at CUT_SLOPE:1 from just under its edge."""
         u, v = a_xft(x, y), a_yft(x, y)
-        d = math.hypot(max(-u, 0.0, u - a_len), max(-v, 0.0, v - a_wid))
+        d = math.hypot(max(-u, 0.0, u - a_len), max(-a_por - v, 0.0, v - a_wid))
         if d == 0:
             return a_top - SLAB_SECTION * FT
         return a_top - SWALE_DROP * FT - d / CUT_SLOPE * FT
 
     ground.cut(cut_poly, cut_level, fill_level if SHED_SITE == "a2" else None)
-    # What's cleared to build it: the cut and its slopes, the slab and the aprons. The trees standing there come out.
-    cleared = zone.union(unary_union([SPolygon(q) for q in aprons_a(a_len)])).buffer(0.5)
+    # What's cleared to build it: the cut and its slopes, the slab and the aprons (the porch's slab and its ramps, out to
+    # where they could reach). The trees standing there come out.
+    reach = [[(x0, -a_por), (x1, -a_por), (x1, -a_por - 10.0), (x0, -a_por - 10.0)] for x0, x1 in RAMPS] if a_por else []
+    cleared = zone.union(unary_union([SPolygon(q) for q in [*aprons_a(a_len), *reach]])).buffer(0.5)
     cleared = [a_pt(x, y) for x, y in list(cleared.exterior.coords)[:-1]]
     # --focus: everything from here on is cut off at FOCUS_BOX, square to the back line.
     fx0, fy0, fx1, fy1 = FOCUS_BOX
@@ -860,7 +870,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     obj.drape([to_m(p) for p in HOUSE], closed=True)
     building_b = None   # building B is gone from the page (owner, Nov 29 2026); site B was dropped Oct 18
     # Site A (envelope_plan.py): the building's site since site B was dropped (owner, Oct 18 2026): 30 x 30, between the
-    # well and the septic pipe, square to the line and 17 ft inside it, where it costs least (shed_cost.py --place).
+    # well and the septic pipe, parallel to the house, where it costs least (shed_cost.py --place; Dec 2 2026).
     a_m = [to_m(p) for p in SITE_A]
     anw, ane, ase, asw = a_m
     a_len, a_wid = math.dist(asw, ase) / FT, math.dist(asw, anw) / FT   # along the line; across the strip (the span)
@@ -868,14 +878,20 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     obj.obj(f"site_A_footprint_{a_dims}")
     obj.pad(a_m, cell=0.5, lift=0.07)
     obj.drape(a_m, closed=True, lift=0.12)
-    # Building A on it, laid out like a standard kit: 30 x 30, its doors in the south gable end (owner, Oct 28 2026), so
-    # its ridge runs north-south, square to the line. It stands on a slab dug into the high side (owner, Oct 24): the
-    # ground rises ~3 ft to the NE corner, but the door side is nearly level.
+    # Building A on it, laid out like a standard kit: 30 x 30, its doors in a gable end, so its ridge runs back from them.
+    # Since Dec 2 2026 (owner) it stands parallel to the house, its doors in the west gable end under an open porch: the
+    # roof carried 10 ft past them over the slab. It stands on a slab dug into the high side (owner, Oct 24 2026).
     a_ground = [ground.natural(*p) for p in a_m]
     a_slab = a_top - 0.5 * FT   # the viewer draws a slab's top 0.5 ft over this
     a_id = f"building_A_{a_dims}_eave_{A_EAVE:g}ft_assumed"
     obj.obj(a_id)
-    obj.gable(anw, asw, ase, ane, a_top, a_top + A_EAVE * FT, a_len / 2 * B_PITCH * FT)   # the ridge north-south
+    obj.gable(anw, asw, ase, ane, a_top, a_top + A_EAVE * FT, a_len / 2 * B_PITCH * FT)   # the ridge back from the doors
+    if a_por:   # the open porch's roof, carried on past the door wall (the viewer draws its legs)
+        psw, pse = a_pt(0, -a_por), a_pt(a_len, -a_por)
+        z_e, z_r = a_top + A_EAVE * FT, a_top + A_EAVE * FT + a_len / 2 * B_PITCH * FT
+        m_d, m_e = ((asw[0] + ase[0]) / 2, (asw[1] + ase[1]) / 2), ((psw[0] + pse[0]) / 2, (psw[1] + pse[1]) / 2)
+        obj.face([(*asw, z_e), (*psw, z_e), (*m_e, z_r), (*m_d, z_r)])
+        obj.face([(*ase, z_e), (*m_d, z_r), (*m_e, z_r), (*pse, z_e)])
     # The viewer's frame for it: x south from the north wall (along the ridge), y east from the west wall; the doors are
     # in the end wall at x = length.
     building_a = {"id": a_id, "origin": [round(c, 3) for c in anw],
@@ -890,7 +906,10 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                   # The walk door: 3070 hollow metal in a welded frame, outswing, hinged on its west edge so the latch
                   # is on the side you come from (the drive arrives from the east).
                   "walk_doors": [{"center_ft": WALK_AT, "width_ft": 3.0, "height_ft": 7.0, "hinge": "west"}],
-                  "own_aprons": True,   # drawn below, from drive_layout.aprons_a
+                  "own_aprons": True,   # drawn below: the ramps past the porch (or A2's aprons)
+                  # The open porch (Dec 2 2026): the roof carried a_por ft past the door wall, over its slab, which the viewer
+                  # draws falling 1.5% from the doors (drive_layout.PORCH_FALL).
+                  **({"porch_ft": a_por, "apron_ft": [-0.35, round(a_len + 0.35, 2), a_por]} if a_por else {}),
                   "mower": {"x_ft": a_wid - MOWER_IN, "y_ft": A_DOORS[1][0]}}   # east bay, nose to the door
     # Existing drive and front walk, traced from the 1991 plat (front_layout.py, +/-3 ft).
     obj.obj("existing_driveway_1991_plat")
@@ -907,13 +926,25 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     plan_m = lambda g: transform(lambda xs, ys, zs=None: tuple(map(list, zip(*[sv(x, y) for x, y in zip(xs, ys)]))), g)  # noqa: E731
     dl = drive_layout([to_st(p) for p in SITE_A])
     # Building A's aprons: planes falling from just under the slab's edge to the lawn at their outer edge, 1% at least.
+    # Under the porch (site A since Dec 2 2026) the viewer draws the porch's slab; past its edge, where it stands over the
+    # lawn, a ramp at each roll-up comes down to it (drive_layout.ramp_runs).
     sill = a_top - 0.04 * FT
-    aprons = []
-    for q in aprons_a(a_len):
-        (x0, _), (x1, _), (_, y1), _ = q
-        foot = ground(*a_pt((x0 + x1) / 2, y1))
-        k = max((sill - foot) / (-y1 * FT), 0.01)   # m per m
-        aprons.append((SPolygon([a_pt(x, y) for x, y in q]), k))
+    aprons = []   # (outline, z(x, y)) in plan m
+    if a_por:
+        edge = a_top - PORCH_FALL * a_por * FT
+        runs = ramp_runs(edge / FT, lambda x, r: ground(*a_pt(x, -a_por - r)) / FT)
+        for (x0, x1), run in zip(RAMPS, runs):
+            if run <= 0:
+                continue
+            k = (edge - ground(*a_pt((x0 + x1) / 2, -a_por - run))) / (run * FT)   # m per m
+            q = [(x0, -a_por), (x1, -a_por), (x1, -a_por - run), (x0, -a_por - run)]
+            aprons.append((SPolygon([a_pt(x, y) for x, y in q]), lambda x, y, k=k, e=edge: e + k * (a_yft(x, y) + a_por) * FT))
+    else:
+        for q in aprons_a(a_len):
+            (x0, _), (x1, _), (_, y1), _ = q
+            foot = ground(*a_pt((x0 + x1) / 2, y1))
+            k = max((sill - foot) / (-y1 * FT), 0.01)   # m per m
+            aprons.append((SPolygon([a_pt(x, y) for x, y in q]), lambda x, y, k=k: sill + k * min(a_yft(x, y), 0) * FT))
     obj.obj("proposed_drive_gravel")
     obj.area(plan_m(dl["gravel"]), lift=0.06)
     obj.obj("proposed_drive_pavers")
@@ -929,15 +960,15 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
         for (l0, l1), (r0, r1) in zip(zip(left, left[1:]), zip(right, right[1:])):
             obj.face([(x, y, ground(x, y) + 0.11) for x, y in (l0, r0, r1, l1)])
     obj.obj("building_A_aprons")
-    for poly, k in aprons:
-        obj.area(poly, z=lambda x, y, k=k: max(sill + k * min(a_yft(x, y), 0) * FT, ground(x, y) + 0.03))
+    for poly, zf in aprons:
+        obj.area(poly, z=lambda x, y, zf=zf: max(zf(x, y), ground(x, y) + 0.03))
     # Building A's retaining wall: segmental block, 12 in deep, just outside the cut's edge wherever the ground there
     # stands more than ~3 in over the cut (by the septic pipe, where the graded slope can't go); its cap course 3 in
     # proud, a buried course below the cut.
     wall_len, wall_max, wall_pts, wall_prisms = 0.0, 0.0, [], []
     ring = cut_poly + cut_poly[:1]
     for e0, e1 in zip(ring, ring[1:]):
-        if max(a_yft(*e0), a_yft(*e1)) <= 0.01:   # the open south side
+        if max(a_yft(*e0), a_yft(*e1)) <= 0.01:   # the open side, in front of the doors
             continue
         seg = math.dist(e0, e1)
         ex, ey = (e1[0] - e0[0]) / seg, (e1[1] - e0[1]) / seg
@@ -958,7 +989,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
             wall_pts.append(q)
             wall_prisms.append(([p0, p1, (p1[0] + nx * 0.3, p1[1] + ny * 0.3), (p0[0] + nx * 0.3, p0[1] + ny * 0.3)],
                                 cut_level(*q) - 0.15, ground.natural(*q) + 0.08))   # 12 in deep units
-    if wall_prisms:   # none where the graded slope clears the septic pipe's ring all round (the Dec 2 2026 placement)
+    if wall_prisms:   # where the graded slope meets the septic pipe's or the well's ring
         obj.obj("proposed_retaining_wall")
         for args in wall_prisms:
             obj.prism(*args)
@@ -1041,7 +1072,8 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                   ground(cx, cy) + 1.0, ground(cx, cy) + 1.35)
     # The house's power line in its new run round building A (a_groundwork.py; owner, Nov 2 2026): a band ~8 in wide,
     # the trench; risers up the meter pole to 8 ft and up the house's wall at its NW corner; the pull box; and the
-    # building's feeder and data beside it in the shared first leg, then on to the panel inside the west wall.
+    # building's feeder and data beside it in the shared first leg, then on to the porch's NW corner and under its slab
+    # to the panel inside the north wall (site A2: straight to the panel inside its NW corner).
     from a_groundwork import FEEDER_BRANCH, PANEL_AT, PULL_BOX, ROUTE, a_frame
     if SHED_SITE == "a2":   # site A2: the add-on's line goes round its north side instead (site_a2.py)
         from site_a2 import A2_PULL_BOX, A2_ROUTE
@@ -1058,11 +1090,12 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     ux_, uy_ = (qx_ - px_) / lb, (qy_ - py_) / lb
     obj.prism([(px_ + ux_ * a_ - uy_ * b_, py_ + uy_ * a_ + ux_ * b_) for a_, b_ in ((-0.3, -0.17), (0.3, -0.17), (0.3, 0.17), (-0.3, 0.17))],
               ground(px_, py_) - 0.3, ground(px_, py_) + 0.03)
-    feed = [to_m(p) for p in (ROUTE[0], FEEDER_BRANCH, a_frame()(*PANEL_AT))]
+    porch_in = [a_frame()(PANEL_AT[0], -PORCH - 1.0)] if SHED_SITE != "a2" else []   # a_groundwork's feeder
+    feed = [to_m(p) for p in (ROUTE[0], FEEDER_BRANCH, *porch_in, a_frame()(*PANEL_AT))]
     lf = math.dist(feed[0], feed[1])
     sx_, sy_ = -(feed[1][1] - feed[0][1]) / lf * 0.2, (feed[1][0] - feed[0][0]) / lf * 0.2   # beside the house's conduit
     obj.obj("power_feeder_building_a")
-    obj.strip([(feed[0][0] + sx_, feed[0][1] + sy_), (feed[1][0] + sx_, feed[1][1] + sy_), feed[2]], 0.12, lift=0.06)
+    obj.strip([(feed[0][0] + sx_, feed[0][1] + sy_), (feed[1][0] + sx_, feed[1][1] + sy_), *feed[2:]], 0.12, lift=0.06)
 
     # --- The plan's entities ---
     for e in plan["spatial_entities"]:
@@ -1091,24 +1124,35 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     # --- Our planned additions vs the septic system (site frame, ft) ---
     # Building A: its slab against the natural ground, the door sills, the aprons' falls, the cut's wall vs. the pipe.
     a2 = SHED_SITE == "a2"   # A2's frame lists its corners SW, NW, NE, SE as built, its doors in the east wall
-    over = {name: (a_top - ground.natural(*q)) / FT for name, q in zip(("SW", "NW", "NE", "SE") if a2 else ("NW", "NE", "SE", "SW"), a_m)}
+    names = ("SW", "NW", "NE", "SE") if a2 else ("NE", "SE", "SW", "NW")   # as built; site A's doors face west since Dec 2 2026
+    over = {name: (a_top - ground.natural(*q)) / FT for name, q in zip(names, a_m)}
+    over = {k: over[k] for k in ("NW", "NE", "SE", "SW")}
     check("building A's slab over the natural ground, corners", ", ".join(f"{k} {v:+.1f}" for k, v in over.items()) + " ft", "-", "NOTE",
-          f"a slab dug into the high side: its top {SLAB_OVER_LOW:g} ft over the {'SE' if a2 else 'SW'} corner, the NE corner cut "
-          f"{-over['NE']:.1f} ft (plus the slab and its base)" + (f"; the SW built up {over['SW']:.1f} ft" if a2 else ""))
-    sills = [(a_top - ground.natural(*a_pt(c, 0.0))) / FT for c in (*(d[0] for d in A_DOORS), WALK_AT)]
-    check("building A's door sills over the ground", f"{min(sills):.1f}-{max(sills):.1f} ft", "-", "NOTE",
-          "the doors are at grade; the apron rises toward the street (the strip falls west), so a trench drain across it at "
-          "the doors, piped west to daylight" if a2 else
-          "the doors are at grade: the aprons fall " + " and ".join(f"{100 * k:.0f}%" for _, k in aprons) + " to the lawn")
-    gap = min(poly_dist(pipe, [to_m.to_site(q) for q in list(poly.exterior.coords)[:-1]]) for poly, _ in aprons)
-    check("building A's aprons vs septic pipe", f"{gap:.1f} ft", f"{KEEP_OUT:g} ft", "OK" if gap >= KEEP_OUT else "CONFLICT")
+          f"a slab dug into the high side: its top {SLAB_OVER_LOW:g} ft over the {'SE' if a2 else 'NW'} corner, the NE corner cut "
+          f"{-over['NE']:.1f} ft (plus the slab and its base)" + (f"; the SW built up {over['SW']:.1f} ft" if a2 else
+                                                                  f"; the SW corner {over['SW']:.1f} ft over the ground"))
+    if a_por:
+        edge_over = [(a_top - PORCH_FALL * a_por * FT - ground.natural(*a_pt((x0 + x1) / 2, -a_por - 0.5))) / FT for x0, x1 in RAMPS]
+        check("building A's porch edge over the lawn, at the roll-ups", ", ".join(f"{v:.1f}" for v in edge_over) + " ft", "-", "NOTE",
+              f"the porch's slab falls {100 * PORCH_FALL:g}% from the doors; " + (f"{len(aprons)} ramp(s) down to the lawn"
+                                                                               if aprons else "its edge meets the lawn: no ramps"))
+    else:
+        sills = [(a_top - ground.natural(*a_pt(c, 0.0))) / FT for c in (*(d[0] for d in A_DOORS), WALK_AT)]
+        check("building A's door sills over the ground", f"{min(sills):.1f}-{max(sills):.1f} ft", "-", "NOTE",
+              "the doors are at grade; the apron rises toward the street (the strip falls west), so a trench drain across it at "
+              "the doors, piped west to daylight" if a2 else "the doors are at grade, the aprons falling to the lawn")
+    slab_site = [to_m.to_site(a_pt(x, y)) for x, y in ((0, -a_por), (a_len, -a_por), (a_len, a_wid), (0, a_wid))]
+    gap = min([poly_dist(pipe, slab_site)] + [poly_dist(pipe, [to_m.to_site(q) for q in list(poly.exterior.coords)[:-1]]) for poly, _ in aprons])
+    check("building A's slab, porch and ramps vs septic pipe" if a_por else "building A's slab and aprons vs septic pipe", f"{gap:.1f} ft", f"{KEEP_OUT:g} ft", "OK" if gap >= KEEP_OUT else "CONFLICT")
     wall_pipe = min(math.dist(to_m.to_site(q), pipe) for q in wall_pts) if wall_pts else float("inf")
     check("building A's cut", f"wall {wall_len:.0f} ft, up to {wall_max:.1f} ft", "-", "NOTE",
-          f"graded back {CUT_SLOPE:g}:1 from a {SWALE:g} ft swale on the north, east and west; a block wall only where the slope "
-          "would come within 10 ft of the septic pipe")
+          f"graded back {CUT_SLOPE:g}:1 from a {SWALE:g} ft swale on the north, east and {'south' if a_por else 'west'}; a block "
+          "wall only where the slope would come within 10 ft of the septic pipe or the well")
     if wall_pts:
-        check("building A's retaining wall vs septic pipe", f"{wall_pipe:.1f} ft", f"{KEEP_OUT:g} ft",
-              "OK" if wall_pipe >= KEEP_OUT - 0.5 else "CHECK", "it stands on the keep-out's edge: find the tank before digging its footing")
+        wall_well = min(math.dist(to_m.to_site(q), well) for q in wall_pts)
+        check("building A's retaining wall vs septic pipe and well", f"{wall_pipe:.1f}, {wall_well:.1f} ft", f"{KEEP_OUT:g} ft",
+              "OK" if min(wall_pipe, wall_well) >= KEEP_OUT - 0.5 else "CHECK",
+              "it stands on a keep-out's edge: find the tank (or the well's casing) before digging its footing")
     hose = sum(math.dist(a, c) for a, c in zip(HOSE + [pipe], HOSE[1:] + [pipe]))
     check("hose run to the pipe", f"{hose:.0f} ft", f"{HOSE_MAX:g} ft", "OK" if hose <= HOSE_MAX else "CONFLICT")
 
@@ -1129,7 +1173,8 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     gap = min(math.dist(tr["site"], well) for tr in trees)
     check("back-line trees vs well", f"{gap:.1f} ft", f"{KEEP_OUT:g} ft", "CONFLICT" if gap < KEEP_OUT else "OK",
           f"well is {well_in:.0f} ft in; rows at {TREE_ROWS[0]:g} and {TREE_ROWS[1]:g} ft; "
-          f"{dropped['keep_out']} spot(s) left out by the well, {dropped['existing']} already under existing trees")
+          f"{dropped['keep_out']} spot(s) left out by the well, {dropped['doors']} in front of building A's doors, "
+          f"{dropped['existing']} already under existing trees")
     check("digging vs buried electric service", "not located", "-", "UNKNOWN",
           "it runs underground from the NW-corner meter pole to the house's NW corner (owner); the route between "
           "isn't known: locate it before digging the planting, B's or A's footings or a US-290 wall")
@@ -1172,7 +1217,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     view["building_line_tag"] = [round(bm[0], 2), round(bm[1], 2), round(ground(*bm) + 3.0, 2)]
     view["front"] = {"eye": [round(sx, 1), round(sy, 1), round(ground(fx, fy) + 28.0, 1)],
                      "at": [round(fx, 1), round(fy, 1), round(ground(fx, fy), 1)]}
-    # Building A in the yard: from the SE and above, turning round its middle halfway up the walls (as the close-up's).
+    # Building A in the yard: from in front of its doors and above (the SW since Dec 2 2026), turning round its middle.
     se_eye = a_pt(a_len + 70, -80)
     view["shed"] = {"eye": [round(se_eye[0], 2), round(se_eye[1], 2), round(ground(*se_eye) + 75 * FT, 2)],
                     "at": [round(c, 2) for c in (*a_pt(a_len / 2, a_wid / 2), a_top + A_EAVE / 2 * FT)]}
@@ -1229,11 +1274,20 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                 "key": "candelaria-shed-3d:view:v1", "fly_m_s": 4.0, "center": center,
                 "views": [
                     {"id": "top", "label": "Overhead", "eye": [box_mid[0] - 0.05, box_mid[1], box_mid[2] + 190 * FT], "at": box_mid, "exag": 1, "mode": "fly"},
+                ] + ([   # building A's own frame: x runs south along the west (door) wall, y east into the building
+                    {"id": "oblique", "label": "From the SW", "eye": at(a_len + 45, -45, 55), "at": center, "mode": "orbit"},
+                    {"id": "doors", "label": "At the doors", "eye": at(a_len + 3, -a_por - 14.5, 5.0), "at": at(a_len / 2 - 3, 0, 7.0), "exag": 1, "mode": "look"},
+                    {"id": "porch", "label": "Under the porch", "eye": at(a_len - 3, -a_por + 1.5, 5.5), "at": at(4, -2, 6), "exag": 1, "mode": "look"},
+                    {"id": "cut", "label": "The cut, from the NE", "eye": at(-14, a_wid + 36, 24), "at": center, "mode": "orbit"},
+                    {"id": "north", "label": "Along the north cut", "eye": at(-8, a_wid + 9, 9), "at": at(-3, -a_por - 4, 0), "exag": 1, "mode": "look"},
+                    {"id": "west", "label": "From the NW", "eye": at(-20, -a_por - 16, 15), "at": center, "mode": "orbit"},
+                ] if a_por else [
                     {"id": "oblique", "label": "From the SE", "eye": at(a_len + 40, -45, 60), "at": center, "mode": "orbit"},
                     {"id": "doors", "label": "At the doors", "eye": at(a_len / 2, -28, 5.5), "at": at(a_len / 2, a_wid, 5.5), "exag": 1, "mode": "look"},
                     {"id": "cut", "label": "The cut, from the east", "eye": at(a_len + 36, a_wid + 14, 24), "at": center, "mode": "orbit"},
                     {"id": "north", "label": "Along the north cut", "eye": at(-10, a_wid + 7, 9), "at": at(a_len + 2, a_wid + 2, 0), "exag": 1, "mode": "look"},
                     {"id": "west", "label": "From the SW", "eye": at(-16, -14, 15), "at": center, "mode": "orbit"},
+                ]) + [
                     # down the north strip from inside the fence, east of the building, to where the fences meet
                     {"id": "corner", "label": "The NW corner", "eye": [nw_lot[0] - 6.1, nw_lot[1] - 33.0, ground(nw_lot[0] - 6.1, nw_lot[1] - 33.0) + 3.5],
                      "at": [nw_lot[0], nw_lot[1], ground(*nw_lot) + 1.0], "exag": 1, "mode": "look"},
@@ -1241,7 +1295,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                 "tags": [["Meter pole: the power", tag((22.6, -1.0), 22.0)],   # electric_meter_pole in the spec
                          ["Well", tag(to_m(well))], ["Septic access pipe (tank?)", tag(to_m(pipe))],
                          ["US-290 →", tag((nw_lot[0] + 1.5, nw_lot[1] - 28.0), 12.0)], ["NW corner of the lot", tag(nw_lot, 10.0)]]
-                + [["New power run to the house (planned)", tag(to_m((97.0, 178.0)), 3.0)]]
+                + [["New power run to the house (planned)", tag(to_m((97.0, 182.3)), 3.0)]]   # on a_groundwork.ROUTE's third leg
                 + ([["Sprinkler head, zone 7: moves before the dig", tag(to_m(tuple(z7[-1])), 3.0)]]
                    if (z7 := next((z["heads"] for z in (irrigation or {}).get("zones", []) if z["zone"] == 7), None)) else [])}
         house = building_b = None

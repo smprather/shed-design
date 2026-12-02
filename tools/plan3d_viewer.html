@@ -346,10 +346,10 @@ details li b { font-weight: 600; }
       status: "surveyed", source: "1991 survey bearings and distances.", notes: "0.78 ac. The front is on Candelaria Dr; the north side runs along US-290." },
     house_footprint_survey: { label: "House footprint", group: "Your lot", token: "house",
       status: "surveyed", source: "Walls rebuilt from the 1991 plat; north wall laser-checked at 62.0 ft.", notes: "Footprint only. There's no room model yet." },
-    building_A_30x30_eave_11ft_assumed: { label: "Building A, 30 × 30 ft", group: "Your lot", token: "barn", solid: true,
-      status: "planned at site A (site B dropped, owner, Oct 18 2026); a common 30 × 30 kit on 11 ft legs (owner, Oct 24 2026), on a 5 in concrete slab dug into the high side (owner, Oct 24 and Dec 2); the boat plan is dropped (owner, Dec 2 2026)",
-      source: "Site A (SITE_A in tools/envelope_plan.py), placed where it costs least (tools/shed_cost.py --place); size and eave per the owner, Oct 24 2026; the slab's level and cut in tools/drive_layout.py. Prices in tools/shed_cost.py.",
-      notes: "900 sq ft, with the owner's S130 parked inside for scale. Painted as in the owner's configurator (Oct 28 2026): burgundy walls, black trim and a black wainscot ~2.5 ft high, light doors; the roof's color isn't shown there (charcoal, assumed). Light grey inside. Square to the surveyed line and 17 ft inside it (Dec 2 2026): every placement along the strip and off the line was priced, and within ~$1k they cost the same; this one, within $250 of the cheapest, needs no block wall by the septic pipe and keeps the most room to the well (12.8 ft) and the pipe (16.5 ft). A 3:12 gable on 11 ft legs, the ridge ~14.75 ft up, running back from the doors: all its doors are in the front gable end, onto the yard (drawn rolled up), so the roof sheds to the sides, not onto the doors. Two 10 × 9 ft roll-ups, at 2–12 and 18–28 ft from the west corner, and a commercial 3 × 7 ft walk door between them. The S130 is parked in the east bay. The ground under it rises to the NE corner but the door side is nearly level (2017 lidar, 1 m), so it sits on a 5 in slab whose top is 0.8 ft over the SW corner's ground: the door sills are 0.4–0.7 ft up, the doors are at grade, and the NE corner is cut ~1.4 ft (2.1 ft to the bottom of the base). The cut is graded back at 2:1 from a 2 ft swale on the north, east and west (the caliche ground), clear of the septic pipe's 10 ft ring. The buried service line likely runs under it: have it traced first." },
+    building_A_30x30_eave_11ft_assumed: { label: "Building A, 30 × 30 ft, and its porch", group: "Your lot", token: "barn", solid: true,
+      status: "planned at site A (site B dropped, owner, Oct 18 2026); a common 30 × 30 kit on 11 ft legs (owner, Oct 24 2026), on a 5 in concrete slab dug into the high side (owner, Oct 24 and Dec 2); parallel to the house, its doors west under a 10 ft open porch (owner, Dec 2 2026); the boat plan is dropped (owner, Dec 2 2026)",
+      source: "SITE_A and A_CENTER in tools/envelope_plan.py, placed where it costs least (tools/shed_cost.py --place); size and eave per the owner, Oct 24 2026; the slab's level, the porch and its ramps in tools/drive_layout.py. Prices in tools/shed_cost.py.",
+      notes: "900 sq ft and a 300 sq ft porch, with the owner's S130 parked inside for scale. Painted as in the owner's configurator (Oct 28 2026): burgundy walls, black trim and a black wainscot ~2.5 ft high, light doors; the roof's color isn't shown there (charcoal, assumed). Light grey inside. Parallel to the house's north wall (owner, Dec 2 2026: \"more visually pleasing\"), ~9° off square to the surveyed line, 18.7 ft inside it at the NE corner. A 3:12 gable on 11 ft legs, the ridge ~14.75 ft up, running east from the doors: all its doors are in the west gable end (drawn rolled up), two 10 × 9 ft roll-ups at 2–12 and 18–28 ft from the north corner and a commercial 3 × 7 ft walk door between them. The roof runs on 10 ft past them as an open porch on its own legs, two along each eave line and none across the front, over the slab carried out the same 10 ft (falling 1.5% to its edge). Placed where it costs least with the porch's edge 25 ft from the back line, room to swing a car in through the open front past the back-line hollies (every placement was priced; at the deed's 10 ft minimum it costs ~$1.5k less): 14.7 ft from the well, 19.9 ft from the septic pipe, 17.4 ft from the back-lawn oaks. The ground rises ~2 ft from the SW corner to the NE, so the slab's top is 0.1 ft under the NW corner's ground: the porch's edge stands 0.4–0.7 ft over the lawn at the roll-ups, with short concrete ramps down, and the NE corner is cut ~1.3 ft (2.0 ft to the bottom of the base). The cut is graded back at 2:1 from a 2 ft swale on the north, east and south (the caliche ground). The buried service line likely runs under it: have it traced first." },
     house_3d_first_pass: { label: "House (first pass)", group: "Your lot", token: "house", solid: true,
       status: "first pass; to be measured", source: "Walls from the 1991 plat; floor areas from the county; the two-story part, the porch and garage roof, the front gable and the materials from the Oct 13 2026 photos; garage and kitchen from the Oct 15 measurements.",
       notes: "Stone first story, vertical siding above. The two-story part runs along the north wall from just west of the garage through the NW wing (~873 sq ft; the county says 882). The porch and garage share one roof rising west to the two-story eave. The north face's stone stops level at the garage door's header, with a band board; the second floor overhangs the deck by about a foot; the main block's back eave runs level with a gutter; the deck is an L under a four-post pergola (photo scan, Nov 13 2026). One main roof runs across the front, its ridge north-south with a full gable on the south end and a cross gable on the front over the south rooms; on the south gable, a bedroom window, three small high windows, a second AC and the electric meter (owner's street photo, Nov 13; the SE yard walk, Nov 29). The windows facing US-290, and all upstairs, are double-pane with a thin air gap; the rest single panes (owner, Nov 14). Guesses: the floor level (1,055.5 ft), the roof pitches (5:12), the wall heights, the roof over the entry and kitchen, the chimney, and every window on a wall not yet photographed." },
@@ -383,10 +383,10 @@ details li b { font-weight: 600; }
       notes: "45 ft in from the front property line, ~64.5 ft from Candelaria's pavement. No dwelling or structure nearer the street, and \"no fences shall extend beyond the front building setback line\": the north fence ends here. Plantings aren't fences." },
     power_new_run_house: { label: "New power run to the house (planned)", group: "Utilities", token: "power", solid: true,
       status: "planned (Nov 2 2026); the route waits on the locate", source: "tools/a_groundwork.py (ROUTE); site/building-a-groundwork.md.",
-      notes: "207 ft of 2½ in conduit with 24 in of cover, from the meter pole round building A's back strip and door side to the house's NW corner, drawn as an ~8 in band (the trench). Schedule 80 risers up the pole and the house's wall. It replaces the old line, which runs under the building if it's straight. It crosses sprinkler zones 7, 6 and 5, and its last ~35 ft passes the sprinkler controller: hand-dig there." },
+      notes: "205 ft of 2½ in conduit with 24 in of cover, from the meter pole down the back strip, 3 ft past the ramps in front of building A's doors and round its south side to the house's NW corner (Dec 2 2026), drawn as an ~8 in band (the trench). Schedule 80 risers up the pole and the house's wall. It replaces the old line, which runs under the building if it's straight. It crosses sprinkler zones 7, 6 and 5, and its last ~35 ft passes the sprinkler controller: hand-dig there." },
     power_feeder_building_a: { label: "Building A's feeder and data (planned)", group: "Utilities", token: "power-feeder", solid: true,
       status: "planned (Nov 2 2026)", source: "tools/a_groundwork.py (FEEDER_BRANCH, PANEL_AT).",
-      notes: "A 100 A feeder in 1½ in conduit and a 1 in data conduit, in the house run's trench for its first 35 ft, then 32 ft to the panel's stub-up inside the building's west wall. Laid to the dig's edge first, extended under the slab after the dig." },
+      notes: "A 100 A feeder in 1½ in conduit and a 1 in data conduit, in the house run's trench for its first 24 ft, then 20 ft east to the porch's NW corner, ~14 ft from the well, and 15 ft under the porch's slab along its north edge to the panel's stub-up just inside the north wall, 4 ft in from the doors (Dec 2 2026). Laid to the dig's edge first, extended under the slab after the dig." },
     power_pull_box: { label: "Pull box (planned)", group: "Utilities", token: "power", solid: true,
       status: "planned (Nov 2 2026)", source: "tools/a_groundwork.py (PULL_BOX).",
       notes: "In-grade, ~13 × 24 in with a Tier 15 lid, at the run's bend in the back lawn, so neither pull has more than 360° of bends (NEC 352.26)." },
@@ -443,12 +443,12 @@ details li b { font-weight: 600; }
       status: "proposed, Oct 18 2026", source: "drive_layout.py", notes: "Both entrances are concrete from the street to 10 ft inside the front line, flared at the street (Travis County driveway permits). Keeps gravel off the road." },
     proposed_drive_curbs: { label: "Concrete curbs", group: "Proposed", token: "curb",
       status: "proposed, Oct 18 2026", source: "drive_layout.py CURB", notes: "8 in wide, ~12 in deep, with rebar, along every gravel edge. Near the oaks they're set on grade, not trenched." },
-    proposed_retaining_wall: { label: "Block wall by the septic pipe", group: "Proposed", token: "block", solid: true,
+    proposed_retaining_wall: { label: "Block wall by the septic pipe or the well", group: "Proposed", token: "block", solid: true,
       status: "proposed, Oct 24 2026 (owner: back to a slab, dug into the high side)", source: "drive_layout.py; plan3d.py",
-      notes: "Building A's slab is dug into the high NE side, and the cut round its north, east and west sides is graded back at 2:1 from a 2 ft swale. Only where that slope would come within 10 ft of the septic access pipe does a short segmental-block wall hold the ground instead: ~12 ft of it, up to ~1.8 ft, on the keep-out's edge. Find the tank before digging its footing; if the tank is clear of it, the slope can run there too and the wall goes." },
-    building_A_aprons: { label: "Building A's aprons", group: "Proposed", token: "concrete",
-      status: "proposed, Oct 24 2026 (owner: back to a slab)", source: "drive_layout.py aprons_a; plan3d.py",
-      notes: "Concrete at grade, falling away from the doors to the lawn. The west roll-up's is 12 × 8 ft (~11%): the mower drives straight in. The walk door and the east roll-up open onto a 17 × 10 ft work apron (~7%), where the deck landing was to be, at floor level all the same; a roof over it for shade is still to be discussed." },
+      notes: "Building A's slab is dug into the high NE side, and the cut round its north, east and south sides is graded back at 2:1 from a 2 ft swale. Only where that slope would come within 10 ft of the septic access pipe or the well does a short segmental-block wall hold the ground instead. Where the building stands since Dec 2 2026 the slope clears the pipe's ring, and by the well the step is ~6 in at most, so none is drawn; the budget keeps a few feet of it." },
+    building_A_aprons: { label: "Building A's ramps", group: "Proposed", token: "concrete",
+      status: "proposed, Dec 2 2026 (owner: the doors west under a porch)", source: "drive_layout.py RAMPS, ramp_runs; plan3d.py",
+      notes: "Concrete ramps, 12 ft wide, from the porch's edge down to the lawn at the two roll-ups, where the edge stands over it: ~4 ft at the north door and ~8.5 ft at the south, ~10–11%. The walk door opens under the porch, onto its slab. The lawn past them stays open, with no planting, to drive in through the porch's open front." },
     proposed_porte_cochere: { label: "Porte-cochère", group: "Proposed", token: "porte",
       status: "proposed, Oct 18 2026 (owner: a connected cover out to the 45 ft line)", source: "drive_layout.py COVER; house_layout.py porte_spec",
       notes: "11 × 49 ft, from the house out to the 45 ft building line. Two cars nose to tail, either side of the front door, 9 ft clear under the beams. Stone columns like the porch's (three in front, centered on the front door; four at the back, framing the door's recess), a hipped roof at the house's 5:12 pitch. The forecourt's gravel lane runs outside it, so a car can pass a parked one without backing out." },
@@ -726,6 +726,7 @@ details li b { font-weight: 600; }
     const F = B.foundation, PB = !!F && F.kind === "pier_beam";   // A: a pressure-treated pier-and-beam floor
     const L = B.length_ft, W = B.width_ft, E = B.eave_ft, OH = 1, T = 0.15, SLAB = PB ? F.floor_ft : 0.5;
     const z0 = SLAB, ze = SLAB + E, rise = (W / 2) * B.pitch, zr = ze + rise;
+    const PO = B.porch_ft || 0;   // A (Dec 2 2026): an open porch, the roof carried PO ft past the door wall (x = L) on legs at its eaves
     const Q = (x, y, z) => new THREE.Vector3(x, z, -y);   // B's frame (ft) -> its local three space
     const place = (g) => {
       const ex = new THREE.Vector3(B.ux[0], 0, -B.ux[1]).multiplyScalar(0.3048);
@@ -889,7 +890,7 @@ details li b { font-weight: 600; }
       ribs.push([[L + 0.06, ry, z0 + above(dd)], [0.12, 0.1], top - z0 - above(dd)]);
     }
     const slope = [];
-    for (const s of [-1, 1]) for (let rx = -OH + 0.5; rx < L + OH; rx += 1) slope.push([rx, s]);
+    for (const s of [-1, 1]) for (let rx = -OH + 0.5; rx < L + PO + OH; rx += 1) slope.push([rx, s]);
     const inst = new THREE.InstancedMesh(unit, wallM, ribs.length), instR = new THREE.InstancedMesh(unit, roofM, slope.length);
     let k = 0;
     for (const [[px, py, pz], [sx, sy], h] of ribs) {
@@ -913,11 +914,25 @@ details li b { font-weight: 600; }
     // Roof, ridge cap, eave trim (gutters), rake trim, corner and base trim.
     for (const s of [-1, 1]) {
       const yE = s < 0 ? -OH : W + OH, zE = ze - OH * B.pitch;
-      bar([L / 2, yE, zE + 0.06], [L / 2, W / 2, zr + 0.06], L + 2 * OH, 0.12, roofM);
-      box(-OH - 0.05, L + OH + 0.05, s < 0 ? yE - 0.35 : yE, s < 0 ? yE : yE + 0.35, zE - 0.45, zE + 0.12, trimM);
-      for (const rx of [-OH - 0.05, L + OH + 0.05]) bar([rx, yE, zE + 0.05], [rx, W / 2, zr + 0.05], 0.14, 0.42, trimM);
+      bar([(L + PO) / 2, yE, zE + 0.06], [(L + PO) / 2, W / 2, zr + 0.06], L + PO + 2 * OH, 0.12, roofM);
+      box(-OH - 0.05, L + PO + OH + 0.05, s < 0 ? yE - 0.35 : yE, s < 0 ? yE : yE + 0.35, zE - 0.45, zE + 0.12, trimM);
+      for (const rx of [-OH - 0.05, L + PO + OH + 0.05]) bar([rx, yE, zE + 0.05], [rx, W / 2, zr + 0.05], 0.14, 0.42, trimM);
     }
-    box(-OH, L + OH, W / 2 - 0.55, W / 2 + 0.55, zr - 0.02, zr + 0.28, roofM);
+    box(-OH, L + PO + OH, W / 2 - 0.55, W / 2 + 0.55, zr - 0.02, zr + 0.28, roofM);
+    if (PO) {
+      // The porch's frame: 4 in tube legs on the eave lines at mid-porch and its outer end, standing on the porch's slab
+      // (it falls 1.5% from the doors), the eave beams back to the building, the frames' rafters under the roof and a knee
+      // brace at each leg. Open all round: the end is clear between the corner legs.
+      const T4 = 0.17;
+      for (const px of [L + PO / 2, L + PO]) {
+        const zs = z0 - 0.015 * (px - L);
+        for (const py of [T4, W - T4]) box(px - T4, px + T4, py - T4, py + T4, zs, ze, trimM);
+        for (const [y0, y1] of [[T4, W / 2], [W - T4, W / 2]]) bar([px, y0, ze - 0.2], [px, y1, zr - 0.2], 0.33, 0.33, trimM);
+        bar([px, T4, ze - 2.5], [px, 2.6, ze - 0.15], 0.22, 0.22, trimM);
+        bar([px, W - T4, ze - 2.5], [px, W - 2.6, ze - 0.15], 0.22, 0.22, trimM);
+      }
+      for (const py of [T4, W - T4]) box(L, L + PO + T4, py - T4, py + T4, ze - 0.36, ze, trimM);
+    }
     for (const [cx, cy] of [[0, 0], [L, 0], [0, W], [L, W]]) box(cx - 0.2, cx + 0.2, cy - 0.2, cy + 0.2, z0, ze, trimM);
     if (endDoors) {
       box(0, L, -0.14, 0, z0, z0 + 0.3, trimM);

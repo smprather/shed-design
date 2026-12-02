@@ -5,17 +5,17 @@ sources, corrections and dates. This file says what we're doing, in what order, 
 still undecided. Update it when a decision changes; record the facts behind the change in
 `notes.md`.
 
-Last updated: Dec 2 2026 (turnkey: everything hired out under a general contractor, so nothing waits on the owner: ~$108k ($101–115k), ~10–14 weeks if started now; trade by trade it's ~$83k. The retreat: the boat plan and site A2 dropped; building A back at site A, square to the line and 17 ft inside it where it costs least, on 11 ft legs with two 10 × 9 roll-ups, on a 5 in slab: ~$83k all in, $49k of it the building on its slab). Nov 29 2026 (site A2 studied: doors to Candelaria, behind the house's NW corner, if the septic moves; building B removed from the 3D pages; two electric services: the add-on on the NW pole's meter through the buried line, the original house on a meter on its south wall; the house's roof and south face from the SE yard walk). Nov 15 2026 (the north-line wall dropped: ~$30k for ~2 dB; the window upgrades are the noise plan. Nov 13–14: the rebuilt US-290 in the 3D page, and the fence and window study, `fence_noise.py`). Nov 12 2026 (the 1971 deed restrictions found: no fence past the 45 ft line, and a detached building A isn't allowed on its face; an attorney's read comes before the kit. Nov 2: building A's groundwork: the house's power line moved to a new 207 ft run in conduit round the building, and the slab's crushed-rock base, for the owner to do themselves; `site/building-a-groundwork.md`. $85k all in. Oct 31: building A drawn turned 22.5° counter-clockwise and 4.75 ft off the fence, so a boat can drive out in one move; $82k all in; not settled. Oct 30: towing a boat in and out. Oct 28: the doors in the south gable end, a 12 × 12 for a boat and a 10 × 8, burgundy with black trim; on 14 ft legs and a slab dug into its high side, with power and closed-cell foam insulation: ~$83k all in, $51k of it the building on its slab; it comes first, and the drive much later).
+Last updated: Dec 2 2026 (building A parallel to the house's north wall, all its doors in the west gable end under a 10 ft open porch on the same slab, the porch's edge 25 ft from the back line so a pickup can swing in: ~$115k turnkey ($108–122k), ~$89k trade by trade; no drive lane can reach the west doors, so the shop lane is dropped. Earlier the same day: turnkey, everything hired out under a general contractor, so nothing waits on the owner: ~$108k ($101–115k), ~10–14 weeks if started now; trade by trade it's ~$83k. The retreat: the boat plan and site A2 dropped; building A back at site A, square to the line and 17 ft inside it where it costs least, on 11 ft legs with two 10 × 9 roll-ups, on a 5 in slab: ~$83k all in, $49k of it the building on its slab). Nov 29 2026 (site A2 studied: doors to Candelaria, behind the house's NW corner, if the septic moves; building B removed from the 3D pages; two electric services: the add-on on the NW pole's meter through the buried line, the original house on a meter on its south wall; the house's roof and south face from the SE yard walk). Nov 15 2026 (the north-line wall dropped: ~$30k for ~2 dB; the window upgrades are the noise plan. Nov 13–14: the rebuilt US-290 in the 3D page, and the fence and window study, `fence_noise.py`). Nov 12 2026 (the 1971 deed restrictions found: no fence past the 45 ft line, and a detached building A isn't allowed on its face; an attorney's read comes before the kit. Nov 2: building A's groundwork: the house's power line moved to a new 207 ft run in conduit round the building, and the slab's crushed-rock base, for the owner to do themselves; `site/building-a-groundwork.md`. $85k all in. Oct 31: building A drawn turned 22.5° counter-clockwise and 4.75 ft off the fence, so a boat can drive out in one move; $82k all in; not settled. Oct 30: towing a boat in and out. Oct 28: the doors in the south gable end, a 12 × 12 for a boat and a 10 × 8, burgundy with black trim; on 14 ft legs and a slab dug into its high side, with power and closed-cell foam insulation: ~$83k all in, $51k of it the building on its slab; it comes first, and the drive much later).
 
 ## The four projects
 
 | Project | What it is now | Status | Blocked on |
 |---|---|---|---|
-| **1. The building, at site A** (first: owner, Oct 24 2026) | A common 30 × 30 tube-frame kit on 11 ft legs, two 10 × 9 roll-ups and a walk door in its south gable end, on a 5 in concrete slab dug into its high side (owner, Oct 24 and Dec 2 2026), on the north strip between the well and the septic pipe: square to the line, 17 ft inside it, where it costs least (Dec 2). The boat plan (14 ft legs, a 12 × 12 door, turned 22.5°) is dropped: too expensive and too risky (owner, Dec 2). Site B is dropped (owner, Oct 18 2026): it had no slack between the septic pipe and the twin oak, cut into the oak's roots, wasn't a standard kit size, crowded the house and the septic truck's lane, and blocked little noise (notes, "Site B dropped"). A 30 × 30 there with east doors (Nov 1) can't be dug in, since its doors would be on the high side, and a towed boat couldn't get past the oak: too close to the oaks, in too narrow a gap, on too sloped a part of the yard, with no cheap or easy way out of the slope (owner; `tools/site_b_east.py`) | Modeled, placed and priced turnkey, everything hired out under a general contractor (owner, Dec 2 2026: "we need it now"): ~$108k likely all in ($101–115k), with power and closed-cell foam insulation; trade by trade, the owner running it, ~$83k; the doors at grade, with short concrete aprons; no block wall. The groundwork, step by step: `site/building-a-groundwork.md` (Nov 2, updated Dec 2) | **The deed restrictions** (sec. 2 allows no detached building on its face; an attorney's read first); the buried service line; the septic layout (the drainfield may be under it) |
+| **1. The building, at site A** (first: owner, Oct 24 2026) | A common 30 × 30 tube-frame kit on 11 ft legs, on a 5 in concrete slab dug into its high side (owner, Oct 24 and Dec 2 2026), on the north strip between the well and the septic pipe: parallel to the house's north wall, two 10 × 9 roll-ups and a walk door in its west gable end under a 10 ft open porch on the same slab (a gable-end extension), the porch's edge 25 ft from the back line, where it costs least with room to drive in (owner, Dec 2). The boat plan (14 ft legs, a 12 × 12 door, turned 22.5°) is dropped: too expensive and too risky (owner, Dec 2). Site B is dropped (owner, Oct 18 2026): it had no slack between the septic pipe and the twin oak, cut into the oak's roots, wasn't a standard kit size, crowded the house and the septic truck's lane, and blocked little noise (notes, "Site B dropped"). A 30 × 30 there with east doors (Nov 1) can't be dug in, since its doors would be on the high side, and a towed boat couldn't get past the oak: too close to the oaks, in too narrow a gap, on too sloped a part of the yard, with no cheap or easy way out of the slope (owner; `tools/site_b_east.py`) | Modeled, placed and priced turnkey, everything hired out under a general contractor (owner, Dec 2 2026: "we need it now"): ~$115k likely all in ($108–122k), with power and closed-cell foam insulation; trade by trade, the owner running it, ~$89k; the doors at grade, with short concrete ramps from the porch's edge at the roll-ups. No drive lane reaches the west doors: the way in is across the back lawn (a loop there is an open question). The groundwork, step by step: `site/building-a-groundwork.md` (Nov 2, updated Dec 2) | **The deed restrictions** (sec. 2 allows no detached building on its face; an attorney's read first); the buried service line; the septic layout (the drainfield may be under it); the US-290 and back lines pinned |
 | **1b. Site A2** (a study, Nov 29 2026; dropped Dec 2) | The same kit behind the house's NW corner, doors to Candelaria, with a boat lane from the old curb cut, if the septic moved to the front yard. Dropped with the boat plan (owner, Dec 2 2026): ~$94k plus the septic move. `tools/site_a2.py` and its 3D page stay as the record | Dropped | |
 | **2. Screening** (noise and views) | US-290 side: window upgrades (today thin-gap double-pane: ~8–11.5 dB indoors with laminated units or acoustic inserts); the 8 ft fence stays as it is; no new wall (dropped Nov 15 2026: ~$30k for ~2 dB). Back line: 21 new trees in the gaps | Back-line planting ready to buy; US-290 side modeled (`fence_noise.py`) | Septic layout |
 | **3. Garage → kitchen** | Join the 21 × 21 ft attached garage, the hall beside it and the old kitchen into one ~680 sq ft kitchen. Its own repo: `smprather/kitchen-garage-renovation` | Idea stage (~90% likely); layout mocked up | Parking must move first; septic capacity question; structure (see its repo) |
-| **4. The drive + porte-cochère** | Redesigned from scratch: loop D, a forecourt with a porte-cochère (2 cars nose to tail) and a passing lane, the service drive and north court, the shop lane to building A. Estate gravel, concrete-curbed | Designed, drawn in the renders; not priced: it comes much later (owner, Oct 24 2026) | Trunk tapes; buried lines; the septic layout; county permits |
+| **4. The drive + porte-cochère** | Redesigned from scratch: loop D, a forecourt with a porte-cochère (2 cars nose to tail) and a passing lane, the service drive and north court (the shop lane to building A dropped Dec 2 2026: no lane reaches its west doors). Estate gravel, concrete-curbed | Designed, drawn in the renders; not priced: it comes much later (owner, Oct 24 2026) | Trunk tapes; buried lines; the septic layout; county permits |
 
 ## Order of work
 
@@ -50,7 +50,7 @@ around March 2027 if the attorney's answer is clean and the kit comes on time (n
      Enough if the soil takes ~0.1–0.115 gal/sq ft a day. A new field can't go back in the north
      strip (within 100 ft of the well), so building A needn't hold room for it (notes, "The
      replacement septic system, drawn").
-   - The slab is 16.5 ft from the septic access pipe, and the cut stays outside its 10 ft
+   - The slab is 19.9 ft from the septic access pipe, and the cut stays outside its 10 ft
      keep-out. Nothing gets dug, poured or driven over the tank.
    - The county's building permit wants a site plan showing the septic system anyway.
    - The north end of the back-line trees and the septic truck's route wait on it too.
@@ -74,7 +74,8 @@ around March 2027 if the attorney's answer is clean and the kit comes on time (n
      Building A's power comes from there (project 1).
    - **Straight, it would pass over the well,** so it probably bends around it, and maybe
      around the septic tank.
-   - **Straight, it would run ~26 ft under building A.**
+   - **Straight, it would run ~12 ft under building A** (26 ft through the dig, the porch and
+     the ramps).
    - **How to find it:**
      - It's private past the meter, so 811 won't mark it. Hire a private utility locator, or
        rent a cable locator (a transmitter on the line and a hand receiver; tool-rental
@@ -88,9 +89,10 @@ around March 2027 if the attorney's answer is clean and the kit comes on time (n
      line"). Reroute it in new conduit around the building, in the same trench as the
      building's own feeder.
    - Call 811 (Texas811) as well before any digging, for the utility-owned lines.
-3. **Stake the US-290 line.** A surveyor sets pins on it. The building sits 5 ft inside the
-   surveyed line, and the fence wanders off it. Pin the back line on the same visit, for the
-   planting; its fence is partly on the retail lot.
+3. **Stake the US-290 line and the back line.** A surveyor sets pins on both. The building
+   sits 18.7 ft inside the US-290 line at its nearest corner, and the fence wanders off it. It's
+   set square to the back line, its porch's edge 25 ft in from it; the planting needs the back
+   line too, and its fence is partly on the retail lot.
 4. **Arborist visit**, one trip:
    - the twin oak: root-zone protection along the crews' route to the building (mats, the
      pump line), and the compacted ground under the parked cars;
@@ -100,9 +102,9 @@ around March 2027 if the attorney's answer is clean and the kit comes on time (n
 5. **Paperwork:**
    - **the deed restrictions** (found Nov 12 2026: Granada Hills Amended, 1971; notes, "The
      deed restrictions"). Sec. 2 allows only one dwelling with an attached garage or carport,
-     so a detached building A isn't allowed on its face. Sec. 3 sets 10 ft from side lines
-     (building A is at 17 ft) and 25 ft from a side street (if US-290 counts, it's ~8 ft
-     too close).
+     so a detached building A isn't allowed on its face. Sec. 3 sets 10 ft from side and rear
+     lines (building A is 18.7 ft from the US-290 line, and the porch 25 ft from the back
+     line) and 25 ft from a side street (if US-290 counts, it's ~6 ft too close).
      - **Have a real-estate attorney read them against this lot before ordering a kit or
        doing groundwork.**
      - Confirm them on the title commitment's Schedule B.
@@ -116,20 +118,21 @@ around March 2027 if the attorney's answer is clean and the kit comes on time (n
 
 See project 1. In order:
 1. Locate everything buried (811, and a private locator for our own lines), then move the
-   house's power line: a new 207 ft run in conduit round the building's back and door
-   sides (the sprinklers' zones 7, 6 and 5 cross it, and zone 7's last rotor moves out of the
-   west apron: notes, "The sprinklers"), the building's feeder and a data conduit in its first leg. The contractor's crew digs and
+   house's power line: a new 205 ft run in conduit past the porch and round the building's
+   south side (the sprinklers' zones 7, 6 and 5 cross it, and zone 7's last rotor moves out of
+   the dig: notes, "The sprinklers"), the building's feeder and a data conduit in its first leg. The contractor's crew digs and
    lays the conduit; an electrician pulls the wire and cuts over. Step by step in
    `site/building-a-groundwork.md`.
 2. Clear the site and lay it out from the pins.
-3. Dig the high side: the slab's pad, and the swale and graded slope round the north, east
-   and west. Lay the crushed-rock base (37 tons; same
-   guide), with the feeder's conduit stubbed up where the panel goes. The French drain to
-   daylight on the low side, after the slab.
-4. Form and pour the slab, from a line pump on the old drive, with the kit's anchors set in
-   its thickened edges and the feeder's conduit coming up through it.
-5. The dealer sets the kit on the slab and bolts it down.
-6. Pour the aprons (pumped again). The mower drives in about a week after.
+3. Dig the high side: the pad for the slab and the porch, and the swale and graded slope
+   round the north, east and south sides. Lay the crushed-rock base (44 tons with the ramps';
+   same guide), with the feeder's conduit run under the porch and stubbed up where the panel
+   goes. The French drain to daylight past the porch's SW corner, after the slab.
+4. Form and pour the slab and the porch's in one pour, from a line pump on the old drive, with
+   the kit's anchors set in its thickened edges (the porch's legs too) and the feeder's conduit
+   coming up through it.
+5. The dealer sets the kit and the porch's roof on the slab and bolts them down.
+6. Pour the ramps at the roll-ups (pumped again). The mower drives in about a week after.
 7. The electrician's rough-in: the panel, boxes and conduit on the frame.
 8. The spray foam, then its thermal barrier.
 9. The lights and devices; the breaker at the pole; inspection.
@@ -155,7 +158,9 @@ stops being a garage.
    the old drive still serves the north side.
 2. **The north leg, the service drive and the north court,** in the old drive's footprint.
    The rest of the old drive and the walk come out.
-3. **The shop lane and the court** in front of building A's aprons.
+3. **No shop lane** (dropped Dec 2 2026): building A's doors face west, and no lane reaches
+   them past the septic pipe's ring and the back-lawn oaks. A loop across the back lawn, south
+   of the oaks, is the only way a lane could; an open question (project 1).
 4. **The kitchen.**
 5. **Arborist and paperwork for it:** the lone oak in the front lawn (trunk size and root
    zone), and Travis County's driveway permit for the second curb cut.
@@ -169,82 +174,95 @@ was on pier and beam, at ~$85k; the owner sent it back to concrete to cut the co
 
 **The retreat** (owner, Dec 2 2026: "the boat plan is just too expensive and too risky"). The
 boat plan is dropped: the 14 ft legs, the 12 × 12 door, the 22.5° turn and the tow paths
-(Oct 25 – Dec 2), and site A2 with it (Nov 29). The building is back square to the line, placed
-where it costs least, on a 5 in slab (notes, "The retreat"). The boat study stays as the record
-(notes, "Boat storage", "Towing the boat in and out", "Building A turned 22.5°, drawn";
-`tools/tow_plan.py`).
+(Oct 25 – Dec 2), and site A2 with it (Nov 29). The boat study stays as the record (notes, "Boat
+storage", "Towing the boat in and out", "Building A turned 22.5°, drawn"; `tools/tow_plan.py`).
 
-**Placed for the least cost** (`tools/shed_cost.py --place`):
-- Every placement square to the line, along the strip and 10–18 ft off it, at every slab level,
-  priced turnkey under the keep-outs: 10 ft from the septic pipe and the well, the sills over
-  the ground, the aprons falling away.
-- **The cost is flat:** anywhere from ~2 ft west to ~7 ft south of the old spot is within ~$1k.
-  Moving south, off the high ground by the line, it cuts less and needs no block wall, but more
-  trees come out and the feeder is longer.
-- **Chosen:** of the placements within $250 of the cheapest, the one with the most room to the
-  well and the pipe ($83.2k; the cheapest, $83.0k, has the well right on its 10 ft keep-out):
-  - 17 ft off the surveyed line (12 ft inside the 5 ft setback), ~7 ft south of the old square
-    site;
-  - 16.5 ft from the septic access pipe, so no block wall; 12.8 ft from the well; 41 ft from the
-    meter pole;
-  - `A_X0` and `A_INSET` in `tools/envelope_plan.py`.
-
-**All the doors face south, in the gable end** (owner, Oct 18 and 28 2026; the sizes Dec 2), well
-away from the septic pipe:
-- two 10 × 9 ft roll-ups, 2 ft in from each corner (2–12 and 18–28 ft from the SW corner).
-  That's about the largest an 11 ft leg takes, with ~2 ft over the door for its coil. They take
-  a pickup, the mower or a utility trailer;
-- a commercial walk door between them, ~1.5 ft from each roll-up: hollow metal in a welded
-  frame, a continuous hinge, Grade 1 hardware and a closer, so it won't sag or stick (notes,
-  "The walk door"). Ask the dealer for a framed opening or their commercial door.
-- **The roof sheds east and west,** not onto the doors and aprons. Gutters on both eaves:
-  the east one's downspouts away from the septic, the west one's away from the well.
+**Parallel to the house, doors west under a porch** (owner, Dec 2 2026: "if we move away from the
+fence a little, can we put all the doors on the west side. let's extend the slab 10ft beyond the
+doors and include a covered roof for the extension", then "let's align parallel to the north wall
+of the house. i think that would be more visually pleasing"; notes, "Parallel to the house"). It
+was square to the line, its doors south, earlier that day (notes, "The retreat").
+- **Parallel to the house's north wall,** which is square to the back line: ~9° off square to
+  the US-290 line.
+- **All the doors in the west gable end,** facing the back line:
+  - two 10 × 9 ft roll-ups, 2 ft in from each corner (2–12 and 18–28 ft from the NW corner).
+    That's about the largest an 11 ft leg takes, with ~2 ft over the door for its coil. They take
+    a pickup, the mower or a utility trailer;
+  - a commercial walk door between them, ~1.5 ft from each roll-up: hollow metal in a welded
+    frame, a continuous hinge, Grade 1 hardware and a closer, so it won't sag or stick (notes,
+    "The walk door"). Ask the dealer for a framed opening or their commercial door.
+- **The porch** (dealers call it a gable-end extension, or an extended roof; on a side wall it
+  would be a lean-to): the slab and the roof carried 10 ft past the doors, the roof on its own
+  legs on the two eave lines and none across the front, so it's open in front of the doors.
+  Gutters and two lights. Its slab falls 1.5% to its edge. ~$2.7–4.5k for the roof, ~$2–3k for
+  the extra slab.
+- **The roof sheds north and south,** not onto the doors. Gutters on both eaves: the north
+  one's downspouts away from the septic pipe and the well, the south one's onto the lawn.
 - **The paint:** burgundy walls, black trim and a black wainscot ~2.5 ft high, light doors
   (the roof's color isn't chosen). The 3D plan and the close-up draw it.
 
-**Dig in, don't build up.** The ground under it rises ~2.2 ft to the NE corner, but the door
-(south) side is within ~0.6 ft of level (2017 lidar at 1 m, ±0.5 ft).
-- So the slab's top sits 0.8 ft over the SW corner's ground, and the doors are at grade: the
-  sills sit 0.7 ft (west) and 0.4 ft (east) over the ground.
-- The NE corner is cut ~1.4 ft (2.1 ft to the bottom of the base): 33 cu yd of soil, no fill.
+**Placed for the least cost, with room to drive in** (`tools/shed_cost.py --place`):
+- Every middle on a grid over the strip, parallel to the house, at every slab level, priced
+  turnkey under the keep-outs: the slab, porch and ramps 10 ft from the surveyed line, the
+  septic pipe, the well and the back line (deed sec. 3's rear setback); 15 ft from the
+  back-lawn oaks' trunks.
+- **The doors face the back line,** so the porch's edge has to stand off it to drive in. The
+  cheapest at each depth, trade by trade: 10 ft $87.8k, 15 ft $88.4k, 20 ft $88.8k, **25 ft
+  $89.1k**, 30 ft $89.5k (~32 ft is the most any placement gets).
+- **Chosen: 25 ft,** ~$1.5k turnkey over the deed's minimum: the back-line hollies take the
+  first 10 ft, which leaves ~15 ft of open lawn to swing a pickup or a trailer in square to a
+  door. The back-line planting's second row in front of the doors is dropped.
+- **Where it stands:** 18.7 ft from the surveyed line at the NE corner (23.4 at the NW); 35.2 ft
+  in from the back line at the door wall; 19.9 ft from the septic access pipe; 14.7 ft from the
+  well (12.8 to the porch's north ramp); 17.4 ft from the back-lawn oaks' trunks; 41 ft from the
+  meter pole. `A_CENTER` in `tools/envelope_plan.py`.
+- **No drive lane reaches the doors.** From the house's side it would have to squeeze past the
+  NE corner, ~5 ft from the septic pipe's ring, or through the back-lawn oaks' rings. Until
+  there's a drive, the way in is across the back lawn, round south of the oaks; a gravel loop
+  there is the only lane that could reach them (decisions, below).
+
+**Dig in, don't build up.** The ground under it rises ~2 ft from the porch's SW corner to the
+NE, away from the doors (2017 lidar at 1 m, ±0.5 ft).
+- So the slab's top sits 0.1 ft under the NW corner's ground, and the doors are at grade. The
+  porch's edge meets the lawn at its north end; at the roll-ups it stands ~0.4 and ~0.7 ft over
+  the lawn, so short concrete ramps run down to it: 11% over 4 ft (north) and 10% over 8.5 ft
+  (south).
+- The NE corner is cut ~1.3 ft (2.1 ft to the bottom of the base): ~37 cu yd of soil, no fill.
 
 The same building at three slab levels, turnkey (with power, insulation and the contractor):
 
-| Slab | Dig | Fill | Stem walls | Aprons or ramps at the doors | Likely (80% band) |
+| Slab | Dig | Fill | Stem walls | Ramps at the roll-ups | Likely (80% band) |
 |---|---|---|---|---|---|
-| **Dug into the high side** (the plan) | 33 cu yd | 0 | none | aprons 8–10 ft | **$108k** ($101–115k) |
-| Balanced cut and fill (the Oct 18 slab) | 9 cu yd | 7 cu yd | 13 ft | ramps 15–20 ft | $112k ($105–119k) |
-| Built up, level with the high corner | 0 | 50 cu yd | 132 ft | ramps 30–34 ft | $138k ($130–147k) |
+| **Dug into the high side** (the plan) | 37 cu yd | 0 | none | 4 and 8.5 ft | **$115k** ($108–122k) |
+| Balanced cut and fill | 8 cu yd | 11 cu yd | 14 ft | 11.5 and 16 ft | $119k ($112–127k) |
+| Built up, level with the high corner | 0 | 55 cu yd | 117 ft | 20.5 and 26.5 ft | $141k ($133–149k) |
 
 - **The slab: 5 in** (owner, Dec 2 2026; the code's minimum is 3.5 in, the trade's habit 4):
-  4,000 psi, #3 rebar at 18 in each way on chairs, thickened edges at the kit's anchors, a vapor
-  barrier, on 4 in of compacted crushed-limestone base. Saw cuts on a 10 ft grid within ~12
-  hours; 7 days of wet cure or a curing compound.
+  4,000 psi, #3 rebar at 18 in each way on chairs, thickened edges at the kit's anchors and the
+  porch's legs, a vapor barrier, on 4 in of compacted crushed-limestone base. Saw cuts on a
+  10 ft grid within ~12 hours; 7 days of wet cure or a curing compound.
   - The extra inch is ~$0.5–0.7k, under 1% of the job, for ~1.5× the bending strength and ~2×
     the stiffness: margin for jacks and loaded tires, and for the mixed ground under it (cut
     toward rock at the NE, soil at the SW).
   - The base, the rebar's height, the mix and the joints matter more than the inch. 6 in is for
     heavy trucks or a lift.
-- **The cut** is graded back at 2:1 from a 2 ft swale round the north, east and west.
-  - It stays clear of the septic pipe's 10 ft ring, so there's no block wall.
-  - A French drain carries water round to daylight on the low SW side. Gutters are piped
-    away.
+- **The cut** is graded back at 2:1 from a 2 ft swale round the north, east and south sides.
+  - The cost model counts ~5 ft of low block wall (~0.5 ft) where the slope comes within 10 ft
+    of the well; the 3D page grades it out a little steeper instead. A few hundred dollars
+    either way. It stays clear of the septic pipe's ring.
+  - A French drain carries water round to daylight past the porch's SW corner. Gutters are
+    piped away.
   - **2:1 is too steep to mow.** It's for rock or groundcover. The S130 is rated to 13°, so
     feather the cut to the lawn at 5:1 where it mows.
-  - **Behind the north wall** the strip is 17 ft wide now (it was 10), so a gentler slope may
-    fit. Check it on the 1 m ground before choosing rock or grass (notes, "The strip behind the
+  - **Behind the north wall** the strip is 18.7–23.4 ft wide, so a gentler slope may fit. Check
+    it on the 1 m ground before choosing rock or grass (notes, "The strip behind the
     building").
 - **The soil** is Brackett (USDA soil survey): 10–20 in of soil over soft, weathered
   limestone, with rock showing in places. Little of the cut reaches rock.
-- **The aprons** are concrete at grade, falling away from the doors to the lawn.
-  - The west roll-up's is 12 × 8 ft (~10%).
-  - The walk door and the east roll-up open onto a 17 × 10 ft work apron (~7%), where the
-    deck landing was to be, at floor level all the same. A roof over it for shade is to be
-    discussed.
-- **Trees:** ~474 sq ft of crown come out where the cut, the slab and the aprons go (2017 lidar
-  canopy). They're in the budget.
+- **Trees:** ~527 sq ft of crown come out where the cut, the slab, the porch and the ramps go
+  (2017 lidar canopy). They're in the budget.
 
-The 3D plan draws the slab, the graded cut, the aprons and the S130 inside.
+The 3D plan draws the slab, the porch, the graded cut, the ramps and the S130 inside.
 **A close-up page** (Oct 27 2026) has just the building and the ground round it, on the
 1 m lidar: https://claude.ai/artifact/8JBtwHwc9gbG8wbeGaT5kJ
 
@@ -260,19 +278,20 @@ Tube frame, dealer-installed (owner, Oct 18 2026: red-iron is out).
   - The line to the house is the house's feeder, sized and protected for the house. Tapping
     the building off it in the yard isn't allowed.
 - **The trench is shared.** The house's line has to be rerouted round the building anyway.
-  - It's replaced, not patched (Nov 2): a new 207 ft run in 2½ in conduit from the pole round
-    the building's back and door sides to the house's NW corner, with a pull box and no
-    splices. ~$3.5–6k turnkey, less with the owner digging (`site/building-a-groundwork.md`,
+  - It's replaced, not patched (Nov 2): a new 205 ft run in 2½ in conduit from the pole, past
+    the porch and round the building's south side to the house's NW corner, with a pull box and
+    no splices (rerouted Dec 2 for the porch layout). ~$3.5–6k turnkey, less with the owner digging (`site/building-a-groundwork.md`,
     `tools/a_groundwork.py`). It was a ~60 ft spliced detour at $1–2.5k.
-  - The building's 100 A feeder and a data conduit share its first 35 ft of trench, then
-    branch 33 ft to the panel.
+  - The building's 100 A feeder and a data conduit share its first 24 ft of trench, branch
+    20 ft to the porch's NW corner and run 15 ft under the porch's slab to the panel, just
+    inside the north wall by the doors: 59 ft.
 - **Inside:**
   - a 100 A main-breaker panel, with two ground rods;
   - EMT on the frame;
   - LED shop lights;
   - GFCI outlets every ~6 ft at bench height;
   - three 240 V circuits: a table saw, a dust collector, and a compressor or a mini-split;
-  - lights outside the doors.
+  - two lights under the porch.
 
 **Insulation, the high-grade kind** (owner, Oct 24 2026):
 - **Closed-cell spray foam:** 2 in (~R-13) on the walls and gable ends, 3 in (~R-20) under
@@ -284,33 +303,34 @@ Tube frame, dealer-installed (owner, Oct 18 2026: red-iron is out).
   It's less airtight, and a tear lets condensation in.
 - **The roll-up doors stay uninsulated.** Insulated sectional doors are an option (~$3–6k).
 
-**Where the $108k goes** (turnkey, likely, with the 10% contingency; Dec 2 2026):
+**Where the $115k goes** (turnkey, likely, with the 10% contingency; Dec 2 2026):
 
 | Part | Likely (80% band) |
 |---|---|
-| The building on its slab: the kit on 11 ft legs, the walk door, the 5 in slab, the dig, the aprons, the trees, prep, permits, access | $49k ($45–54k) |
-| Power: the breaker at the pole, the feeder, the panel, the wiring | $13k ($11–16k) |
+| The building on its slab: the kit on 11 ft legs, the porch's roof, the walk door, the 5 in slab and the porch's, the dig, the ramps, the trees, prep, permits, access | $56k ($51–61k) |
+| Power: the breaker at the pole, the feeder, the panel, the wiring | $14k ($11–16k) |
 | Insulation: closed-cell foam and its thermal barrier | $15k ($13–17k) |
 | The house's line in a new run round the building | $5k ($4–6k) |
 | The small jobs, hired out: the attorney, the surveyor's pins and plot plan, the septic probe, the arborist, the sprinklers, gutters, rock behind the north wall, the lawn put back, the kit's tax and delivery | $11k ($9–12k) |
-| The general contractor, 10–20% of the work | $14k ($10–17k) |
-| **All of it, turnkey** | **$108k** ($101–115k), $120 a sq ft |
+| The general contractor, 10–20% of the work | $15k ($11–18k) |
+| **All of it, turnkey** | **$115k** ($108–122k), $128 a sq ft of the enclosed 900 |
 
-- **Trade by trade,** with the owner hiring and scheduling each trade and doing the small jobs: $83k ($78–89k).
+- **Trade by trade,** with the owner hiring and scheduling each trade and doing the small jobs: $89k ($83–95k).
 - **Wanting it fast** means the first good contractor free, not the cheapest of three: expect the upper half of
-  the band, ~$108–115k.
+  the band, ~$115–122k.
 - **A middle way:** a metal-building company that does the site work, the slab and the kit as one contract, with
   the electrician and the foam crew hired directly. It saves part of the fee, maybe $5–8k, but the owner
   schedules between three contracts.
 
-- The boat plan was $85k. The 11 ft legs and smaller doors save ~$2.5k on the kit and ~$2k of
-  foam; the 5 in slab adds ~$0.6k, and the trees, priced now, ~$1.7k.
+- Square to the line with south doors and aprons (earlier on Dec 2) it was $108k turnkey,
+  $83k trade by trade. The porch's roof, its slab, the ramps and a little more tree work add
+  ~$6k, ~$7k with the contractor's fee.
 - Options, not in it: insulated sectional doors (~$3–6k) and a ductless mini-split
   (~$4–7.5k), ~$11k together.
 
 - **Cheaper still:**
   - fiberglass blanket instead of the foam and its barrier, ~$12–13k less with the fee;
-  - gravel aprons instead of concrete, ~$1.5k less;
+  - the porch's slab without its roof, ~$3–5k less with the fee (the roof can come later);
   - owner work (clearing, the conduit, the rock base: `site/building-a-groundwork.md`) is off the
     table while it's wanted now;
   - the kit's own walk door instead of the commercial one, ~$2k less. But sticky doors are
@@ -321,16 +341,16 @@ Tube frame, dealer-installed (owner, Oct 18 2026: red-iron is out).
   building at site A costs", have the breakdown, the sources and the owner work that cuts the
   cost.
 - **Impervious cover: confirm the limit applies before anything else.**
-  - Against 15%, the lot is already at ~17% (5,610 sq ft of 5,065 allowed; the deck is an L, Nov 13). The building and
-    its aprons make it ~20%. With the new drive (old drive out), ~19% if gravel isn't counted,
-    ~30% if it is.
+  - Against 15%, the lot is already at ~17% (5,610 sq ft of 5,065 allowed; the deck is an L, Nov 13). The building,
+    its porch and ramps make it ~21% (6,960 sq ft). With the new drive (old drive out), ~19% if gravel isn't
+    counted, ~25% if it is.
   - But 15% is the City's SOS number, and the 1992 ordinance exempted single-family
     development on lots that existed by Nov 1, 1991. This one did (recorded plat Vol. 55
     Pg. 69; the April 1991 survey shows the house).
   - Ask Travis County TNR whether any limit applies to an accessory building here.
   - See notes, "Does the 15% even apply?".
-- **Before anything:** trace the buried service line (straight, it would run 26 ft under the
-  building) and find the drainfield and the tank's outline. The slab is 16.5 ft from the septic
+- **Before anything:** trace the buried service line (straight, it would run 12 ft under the
+  building) and find the drainfield and the tank's outline. The slab is 19.9 ft from the septic
   access pipe and the cut stays outside its 10 ft ring: nothing gets dug, poured or driven over
   the tank.
 - **Decisions for you** (defaults in brackets, so nothing waits: notes, "Turnkey"):
@@ -338,11 +358,13 @@ Tube frame, dealer-installed (owner, Oct 18 2026: red-iron is out).
     legs and two 10 × 9 roll-ups); Wolf Steel Buildings is the one the front face was drawn in;
   - the roof's color;
   - foam and its barrier, or fiberglass blanket (~$12–13k) [foam];
-  - concrete or gravel aprons [concrete];
+  - a way to drive to the west doors: across the lawn as needed, or a gravel loop across the
+    back lawn, south of the oaks [across the lawn, for now];
+  - concrete or gravel ramps at the roll-ups [concrete];
   - the strip behind the north wall: rock, a gentler slope in grass if it fits, or a low limestone
     boulder terrace (~$3–5k more) [rock, in the price];
   - insulated doors and a mini-split, now or later [later; a 240 V circuit is there for it];
-  - a roof over the work apron, for shade [later, if at all].
+  - the porch's roof now or later [now, as asked; leaving it off saves ~$3–5k].
 
 The rest of this section is building B's study at site B, kept for the record.
 
@@ -521,9 +543,11 @@ drive, redesigned from scratch", has the detail, the clearances and the sources.
     **north court**, on the old garage apron.
     - The court is the septic truck's stop, a turnaround and two guest spaces.
     - It stops 12 ft from the twin oak, and 4 ft off the kitchen's new north glass.
-  - **The shop lane** (10 ft) runs west past the house and the twin oak (12.2 ft) and along
-    the strip to a gravel court in front of building A's aprons. Until then the aprons come
-    down to the lawn (project 1).
+  - **No shop lane** (dropped Dec 2 2026). It ran west past the house and the twin oak along
+    the strip to a court at building A's south doors. With the doors west, no lane reaches them
+    past the septic pipe's ring and the back-lawn oaks; `SHOP_LANE` stays in
+    `tools/drive_layout.py` as the record. A loop across the back lawn, south of the oaks, is
+    the only lane that could (project 1).
 - **The surfaces:**
   - 3/8 in angular gravel locked in a stabilizer grid, on compacted base;
   - concrete ribbon curbs along every gravel edge;
@@ -535,12 +559,11 @@ drive, redesigned from scratch", has the detail, the clearances and the sources.
   stop.
 - **Cost:** out of every budget until the drive comes back into the planning. The last
   figures, and the unit prices, are in notes ("The drive, redesigned from scratch").
-- **Impervious cover with building A and its aprons:** 18.9% if gravel doesn't count, 30.1% if it does (Dec 2 2026). That
+- **Impervious cover with building A, its porch and ramps:** 18.9% if gravel doesn't count, 25.1% if it does (Dec 2 2026). That
   waits on the county's answer, as for the building.
 - **Before staking:**
   - **Tape the trunks** near the lanes: the bulge oak and its leaning crown over the north
-    leg, the lone oak, the twin oak's crown by the shop lane, and the two back-lawn oaks by
-    the shop lane and court.
+    leg, the lone oak, and the two back-lawn oaks by building A.
   - **Find the crape myrtle and the AC unit.**
   - **Locate the 1991 electric line and the buried service line.**
   - **Find the street ditch** (a culvert for each entrance?).
@@ -551,7 +574,8 @@ drive, redesigned from scratch", has the detail, the clearances and the sources.
 **Decisions for you:**
 - the gravel's color;
 - pavers or concrete under the cover;
-- whether the shop lane is built now or after building A.
+- whether to add a gravel loop across the back lawn, south of the oaks, to building A's west
+  doors (no other lane reaches them), and whether now or with the drive.
 
 ## Measurements still needed
 
@@ -564,7 +588,7 @@ The kitchen's measurements are listed in its own repo.
 | The rusty casing by the burn barrel: is it the well? Its distance to both fences | Keep-outs for the trees and any wall | Look and tape |
 | Lone front-lawn oak: trunk position and girth. Two tapes from house corners pin it: from the south rooms' front corners (south and north ends) | Loop D's north leg | Tape |
 | Bulge oak, between the drive and the porch's north end (and the stump beside it): trunk position and girth, the same way from the porch's front corners; the height of its lowest limbs over the north leg (~s 32, t 86) | Loop D's north leg, the forecourt, the service drive | Tape; laser or pole |
-| Trunks near the shop lane and building A's court: the back-lawn oaks near s 160, t 92 and s 173, t 83 (lidar treetops), from the house's NW corner (A); their lowest limbs over the lane | The shop lane and the court | Tape; laser or pole |
+| The back-lawn oaks near s 160, t 92 and s 173, t 83 (lidar treetops): trunks from the house's NW corner (A), and their lowest limbs | Building A's 15 ft keep-out (17.4 ft now) and any loop to its doors | Tape; laser or pole |
 | The twin oak's limbs over the shop lane, along the house's north wall | Clearance for a pickup, trailer or septic truck | Laser or pole |
 | The AC unit on the house's north wall: its ends and how far it stands out | The shop lane passes 3.4–7 ft off that wall | Tape |
 | The crape myrtle in the south lawn: from the south rooms' front corners | The south leg | Tape |

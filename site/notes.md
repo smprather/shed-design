@@ -4604,6 +4604,9 @@ assumed. Rough planning prices for Austin, 2026, not quotes.
 
 ### The retreat: no boat; building A back at site A, square, placed for least cost, on a 5 in slab (owner, Dec 2 2026)
 
+*Its placement, doors, levels, groundwork and costs are superseded the same day by "Parallel to the house, doors west
+under a porch" (below): the building, the 5 in slab and the search's method stand.*
+
 - **The owner's words:** "the boat plan is just too expensive and too risky. let's plan a retreat. let's redesign
   back at the original location. i do want to eat the expense of a concrete slab though. do the placement again,
   optimizing for minimum cost. how do you feel about a 5" slab instead of the minimum 4"?"
@@ -4696,6 +4699,9 @@ assumed. Rough planning prices for Austin, 2026, not quotes.
 
 ### Turnkey: everything hired out, now (owner, Dec 2 2026)
 
+*The method stands; the totals below are for the square layout. With the porch layout (below) it's ~$115k turnkey
+($108–122k) and ~$89k trade by trade.*
+
 - **The owner's words:** "price for turnkey. if this project waits on me to do things, it could take a very very long
   time. we need it now."
 - **What changed in the budget** (`shed_cost.py`; planning ranges, not quotes):
@@ -4746,6 +4752,99 @@ assumed. Rough planning prices for Austin, 2026, not quotes.
   - So ~10–14 weeks: done around March 2027 if the attorney's answer is clean and the kit comes on time.
 - `site/building-a-groundwork.md` stays as the scope to hand the contractor; its owner-work split is now only a way
   to save money if time ever allows.
+
+### Parallel to the house, doors west under a porch (owner, Dec 2 2026)
+
+- **The owner's words:** "if we move away from the fence a little, can we put all the doors on the west side. let's
+  extend the slab 10ft beyond the doors and include a covered roof for the extension (can't remember what that's
+  called)." Then: "let's align parallel to the north wall of the house. i think that would be more visually
+  pleasing."
+- **What it's called:** a **porch**, or in metal-building dealers' terms a **gable-end extension** (an "extended
+  roof" or "front porch" on the order form): the roof and its ridge carried past the gable end on their own legs. A
+  roof off a side wall would be a **lean-to**; a short one with no legs, an **overhang**.
+- **The building:**
+  - the same 30 × 30 kit on 11 ft legs and the 5 in slab ("The retreat", above);
+  - **parallel to the house's north wall**, which is square to the back line: ~9° off square to the US-290 line
+    (`envelope_plan.house_rect`, `HOUSE_DIR`);
+  - **all three doors in the west gable end**, facing the back line: the two 10 × 9 roll-ups 2–12 and 18–28 ft from
+    the NW corner, the commercial walk door between them;
+  - **the porch:** the slab and the roof carried 10 ft past the door wall (`drive_layout.PORCH`), the roof on its
+    own legs on the two eave lines and none across the front, so it's open in front of the doors. Gutters and two
+    lights. The porch's slab falls 1.5% to its edge (`PORCH_FALL`).
+- **The placement search** (`shed_cost.py --place`, redone for this layout):
+  - The building's middle on a grid over the strip, parallel to the house, and the slab's level, each priced
+    turnkey with the same model as before.
+  - The keep-outs: the slab, porch and ramps 10 ft from the surveyed line, the septic pipe and the well; 15 ft from
+    the back-lawn oaks' trunks (`OAKS`, `OAK_CLEAR`); and **10 ft from the back line** (`BACK_CLEAR`; the deed
+    restrictions' rear setback, sec. 3).
+  - **The approach:** the doors face the back line, so the porch's edge has to stand far enough from it to drive in.
+    The search prices the cheapest at each depth (trade by trade, likely):
+
+    | Porch's edge to the back line | 10 ft | 15 ft | 20 ft | 25 ft | 30 ft |
+    |---|---|---|---|---|---|
+    | Cheapest placement | $87.8k | $88.4k | $88.8k | $89.1k | $89.5k |
+
+    The most any placement gets is ~32 ft. **Chosen: 25 ft** (`APPROACH_CLEAR`), ~$1.3k (~$1.5k turnkey) over
+    the deed's minimum: the back-line hollies take the first 10 ft, which leaves ~15 ft of open lawn to swing a
+    pickup or a trailer in square to a door.
+  - **Where it lands:** `envelope_plan.A_CENTER = (108, 147.5)` (site ft, the enclosed 30 × 30's middle), the slab's
+    top 0.1 ft under the NW corner's ground (`drive_layout.SLAB_OVER_LOW = -0.1`).
+- **Where it stands** (the surveyed lines and the 2017 lidar at 1 m, ±0.5 ft in level; `a_groundwork.py`):
+  - 18.7 ft from the surveyed line at the NE corner (23.4 at the NW); 35.2 ft in from the back line at the door
+    wall, 25.2 at the porch's edge;
+  - 19.9 ft from the septic access pipe; 14.7 ft from the well (12.8 to the porch and its north ramp); 17.4 ft from
+    the back-lawn oaks' trunks; 41 ft from the meter pole;
+  - the ground over the NW corner's: NE +1.2, SE −0.2, SW −0.8; the porch's NW −0.3, its SW −1.2 ft. So it rises
+    ~2 ft from the porch's SW corner to the NE, away from the doors: the doors are at grade;
+  - the NE corner cut 1.3 ft (2.1 to the base's bottom); dig ~37 cu yd of soil, ~0.4 of rock; no fill; ~72 ft of
+    graded slope round the north, east and south sides, from a swale;
+  - **a block wall?** The cost model counts ~5 ft of it, up to ~0.5 ft high, where the graded slope comes within
+    10 ft of the well; the 3D page grades it out at a slightly steeper slope there instead. Either way it's a few
+    hundred dollars;
+  - **ramps:** the porch's edge meets the lawn at its north end and stands ~0.4 and ~0.7 ft over it at the two
+    roll-ups, so short concrete ramps run down to the lawn, 11% over 4 ft (north) and 10% over 8.5 ft (south), 150
+    sq ft in all (`drive_layout.RAMPS`, `ramp_runs`);
+  - trees taken out: ~527 sq ft of crown (474 in the square layout).
+- **The cost** (`shed_cost.py`; planning ranges, not quotes): **turnkey ~$115k ($108–122k)**, $128 a sq ft of the
+  enclosed 900; **trade by trade ~$89k ($83–95k)**. Against $108k and $83k for the square layout:
+  - the porch's roof and legs, $2.7–4.5k;
+  - the porch's slab: 1,200 sq ft of slab instead of 900, ~$2–3k more;
+  - the ramps, $1.2–2k, instead of 266 sq ft of aprons;
+  - a little more tree work, and the contractor's fee on all of it.
+  - Dug in is still the cheapest way: balanced ~$119k, built up level with the high corner ~$141k, turnkey.
+- **No drive reaches the doors.** A lane from the house's side would have to pass the building's NE corner, ~5 ft
+  from the septic pipe's 10 ft ring, or cut through the back-lawn oaks' rings on the south. So the shop lane and its
+  court are dropped from the (deferred) drive (`drive_layout.layout(..., shop=False)`, the default; `SHOP_LANE` is
+  kept as the record, and `tow_plan.py` still draws it). Until there's a drive, the way to the doors is across the
+  back lawn, round south of the oaks, onto the open lawn in front of the porch. **A loop across the back lawn,
+  south of the oaks, is the only lane that would reach them: an open question for the owner.**
+- **The groundwork** (`a_groundwork.py`, `site/building-a-groundwork.md`, both updated):
+  - the house's new power run rerouted: down the back strip, past the front of the porch and south-west of its
+    south ramp to the pull box, then as before: 205 ft of trench (bends 142° and 237°), 3.0 ft clear of the
+    south ramp, 24 ft from the well, 22 ft from the back-lawn oaks, ~45 ft under canopy;
+  - the building's feeder and data conduits: 24 ft in the shared trench, 20 ft east to the porch's NW corner, 15 ft
+    under the porch's slab along its north edge to the panel just inside the north wall, 4 ft in from the doors;
+    59 ft;
+  - the base: 32 × 42 ft under the slab and the porch, 4–10 in thick (thickest at the porch's SW corner), plus the
+    ramps': 44 tons; the dig, the swale and the slope 46 cu yd to spread;
+  - the French drain round the north, east and south sides to daylight past the porch's SW corner: 77 ft
+    perforated, ~93 ft solid, crossing over the power run's conduit;
+  - the sprinklers: zone 7's nearest head is in the dig; zones 7, 6 and 5 each cross the power run, zone 7 the
+    drain.
+- **The planting:** the back-line planting's second-row spots (22 ft in) in front of the doors are dropped; the
+  holly row at 10 ft stays. The 3D page marks that lawn "open lawn: no planting" (`envelope_plan.SITE_A_FRONT`).
+- **Impervious cover:** today's plus the building, its porch and ramps, 6,960 sq ft, 20.6%; with the new drive 18.9%
+  (gravel not counted) or 25.1% (counted).
+- **Tools changed:** `envelope_plan.py` (`house_rect`, `A_CENTER`, `SITE_A_PORCH`, `SITE_A_FRONT`; the square
+  layout's `A_X0`, `A_INSET` and `SITE_A_SQUARE` kept as the record); `drive_layout.py` (`PORCH`, `PORCH_FALL`, `RAMPS`, `ramp_runs`, `SLAB_OVER_LOW`; `layout`'s
+  `shop`); `shed_cost.py` (the porch, the ramps, `BACK_CLEAR`, `APPROACH_CLEAR`, `--place` per approach);
+  `a_groundwork.py` (the route, the feeder under the porch, the drain, the map); `plan3d.py` and its viewer (the
+  porch, the west doors, the ramps, the open lawn, the views); `drive_plan.py`, `impervious_cover.py` and
+  `tow_plan.py`.
+- The 3D pages are republished: the whole site, https://claude.ai/artifact/DnfinmkvF9EfmcC7nLYGRz; the close-up,
+  https://claude.ai/artifact/8JBtwHwc9gbG8wbeGaT5kJ.
+- **Still before the first dig, unchanged:** an attorney's read of the deed restrictions; the buried line's route
+  and depth; the septic tank and field (the OSSF file); the US-290 and back lines staked.
 
 ### Building B removed from the 3D pages (owner, Nov 29 2026)
 

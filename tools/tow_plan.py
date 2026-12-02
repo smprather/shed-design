@@ -549,7 +549,7 @@ def main(truck: str, radius: float, turn: float, search: bool, margin: float | N
     pipe, _, well = field_features()
     pipe, well = sf.from_site(pipe), sf.from_site(well)
     corners, moved = place_a(sf, turn, pipe, well)
-    L = layout(corners)
+    L = layout(corners, shop=True)   # the boat plan's shop lane and court (drive_layout.SHOP_LANE)
     A = L["A"]
     k_max = 1 / radius
     walls = unary_union([LineString([A(0, 0), A(1.5, 0)]), LineString([A(13.5, 0), A(30, 0), A(30, 30), A(0, 30), A(0, 0)])])

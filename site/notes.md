@@ -4626,7 +4626,11 @@ assumed. Rough planning prices for Austin, 2026, not quotes.
     this subgrade, which is mixed: the NE corner is cut toward the soft rock and the SW is on soil, so a thicker
     slab bridges the soft spots better.
   - What matters more than the extra inch, and goes in the spec: a compacted crushed-limestone base, proof-rolled;
-    #3 rebar at 18 in each way **on chairs**, not walked down to the bottom; 4,000 psi, no water added at the truck;
+    #3 rebar at 18 in each way **on chairs about every 3 ft each way, with sand plates (or concrete dobies) so they
+    don't sink into the rock**, about 2½ in tall to put the bars near mid-depth; not laid on the base and hooked up
+    during the pour (owner's question, Dec 2: a crew chief calls walking it down a myth. Once concrete surrounds the
+    bars, a boot mostly doesn't push them down for good. They end up low when the chairs are too far apart, tip
+    or sink, or are left out); 4,000 psi, no water added at the truck;
     thickened edges at the kit's anchors; saw cuts within ~12 hours on a 10 ft grid (joints at 24–36× the thickness:
     10–15 ft for 5 in), so 3 × 3 panels; 7 days of wet cure or a curing compound.
   - 6 in only for heavy trucks or a two-post lift, and an 11 ft leg doesn't take a lift.

@@ -4524,6 +4524,52 @@ A rough estimate, not an appraisal: no paired sales of homes with shops were pul
 - Sources: Redfin, "Does a garage add value to a home?" (2019); RecNation and Neighbor.com
   Austin boat storage pages (2026); appraisers' forum threads on shop contributory value.
 
+### Without the boat: the cheapest decent storage per sq ft, north half of the back yard (owner's question, Dec 2 2026)
+
+The question: drop the boat; what's the cheapest way per sq ft to get reasonable-quality storage in the
+north half of the back yard (the strip at site A, now "throw-away" yard)? No power or insulation
+assumed. Rough planning prices for Austin, 2026, not quotes.
+
+- **Ranked, all in on this site:**
+
+  | Option | Size | All in | Per sq ft |
+  |---|---|---|---|
+  | Used 40 ft high-cube containers, painted light, vented, on blocks | ~303 sq ft each | ~$3–6k each | ~$12–20 |
+  | **Steel building (carport-dealer kit), 10 ft legs, on a gravel pad** | **30 × 30** | **~$18–28k** | **~$20–31** |
+  | The same steel building on a concrete slab | 30 × 30 | ~$28–45k | ~$30–50 |
+  | Portable wood barns on blocks (Oct 18 note) | two 12 × 32 | ~$25–36k | ~$33–47 |
+  | Tuff Shed or site-built wood | 12 × 24 or so | | ~$45–75 |
+  | For scale: building A as planned (14 ft legs, slab, foam, power) | 30 × 30 | ~$85k | ~$94 |
+
+- **The steel building on gravel, itemized (30 × 30 at site A, square to the line):**
+  - the kit, installed: 12-gauge tube frame, certified for wind, vertical roof, 10 ft legs, a
+    10 × 10 roll-up and a walk door, ~$13–19k;
+  - a drip-stop liner under the roof (bare steel drips condensation), vents, foam closures and
+    hardware cloth along the base rail against rodents, ~$1–1.5k;
+  - the pad: the ground falls ~2.8 ft across it (lidar); a level pad cuts and fills ~7 cu yd
+    each way, then ~17 cu yd of compacted crushed limestone, fabric, a timber or block edge
+    ~1–1.5 ft high on the low (SW) side, and a short gravel ramp at the doors, which stand ~1 ft
+    over the lawn on the south side: ~$3–5k;
+  - locating the septic tank and field and the add-on's buried line first (the kit's ground
+    anchors go ~30 in down): ~$0.5–1k; sales tax if not included, ~$1–1.5k.
+- **Why it wins:** a big plain box is cheapest per sq ft (the doors, end walls and the pad's edge
+  cost about the same at any size), and the gravel pad skips the slab, the dig, the engineer and
+  the concrete pump: everything that made building A cost ~$94 a sq ft. A 30 × 30 is the largest
+  that fits between the well's and the septic pipe's keep-outs at the 10 ft setback.
+- **Containers are cheaper but:**
+  - only ~7.7 ft wide inside, and hot (Corten steel in the sun; paint them white, vent them);
+  - the delivery: a tilt-bed with a 40 ft box needs ~100 ft of straight run and ~14 ft of headroom;
+    to reach site A it would come down the old drive, under the twin oak and along the strip.
+    Have the company walk it first; 20 ft boxes are easier but ~$20–30 per sq ft;
+  - a neighbor is likelier to object to a container than to a barn or a plain steel building.
+- **The same caveats as building A:** the deed restrictions (sec. 2) allow no detached structure
+  at all, so even a shed is the attorney's question (a low, plain building on the back strip, behind
+  the fence, draws less notice); the drainfield is unlocated, and nothing goes on it.
+- **Optional:** one 20 A circuit from the meter pole (~40 ft), ~$1.5–3k; a solar light, ~$100.
+- Sources: Eveon Containers and Conexwest (Austin container prices); Eversafe and Keens (24 × 30
+  steel buildings); AA Metal Buildings' Texas price guide ($24–40 per sq ft installed shell);
+  the Oct 18 portable-barn note's dealers; Tuff Shed cost guides (latestcost.com, weak).
+
 ### Building B removed from the 3D pages (owner, Nov 29 2026)
 
 Site B was dropped Oct 18; the owner asked to get rid of it. It's gone from the 3D pages (its

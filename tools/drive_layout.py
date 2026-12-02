@@ -2,7 +2,7 @@
 
 The owner's brief: no tree removal; keep loop D (the circle through the open path between the lawn oaks); a
 covered porte-cochere on the house front, out to the 45 ft building line, with a lane outside it so a car can
-pass a parked one; building A's doors on its south side; and an estate-style drive: gravel
+pass a parked one; building A's doors facing the house (east, since Dec 2 2026); and an estate-style drive: gravel
 held in a stabilizer grid, bounded by concrete curbs so it never ruts, sinks or spreads into the lawn or the
 house. The old drive and the front walk come out.
 
@@ -15,8 +15,8 @@ How it's laid out:
   no deeper than the old one: those roots have lived beside it for 35 years) to the north court, the old garage
   apron. The court is the septic truck's stop, a turnaround and two guest spaces.
 - The shop lane runs west from the court, between the house and the twin oak (outside its 12 ft no-dig), along
-  the strip to a gravel court in front of building A's aprons, at grade (A sits on a slab dug into its high side,
-  Oct 24 2026).
+  the strip between the septic pipe and the back-lawn oaks to a gravel court in front of building A's porch, at
+  grade (Dec 2 2026).
 
 Survey-local (s, t) feet: s back from the front line, t from the south line toward US-290 (site_plan.st).
 No heavy imports, so drive_plan.py and plan3d.py can both use it.
@@ -38,16 +38,16 @@ LANE = 12.0        # ft: loop D's legs
 SERVICE = 10.0     # ft: the service drive and the shop lane, which carry a pickup, a trailer and a septic truck now and then
 CURB = 0.67        # ft: concrete ribbon curb, 8 in wide (and ~12 in deep, with rebar)
 APRON_TO = 10.0    # ft: the street aprons are concrete from the asphalt to this far inside the front line
-# Building A on a concrete slab dug into its high side (owner, Oct 24 2026; it was on pier and beam that morning). Since
-# Dec 2 2026 it stands parallel to the house with its doors in the west gable end under a PORCH ft open porch
-# (envelope_plan A_CENTER). The ground under it rises ~2 ft from its SW corner to its NE, away from the doors, so the
-# slab's top sits SLAB_OVER_LOW over the ground at the door wall's north (NW) corner, its "SW" corner in building A's own
-# frame: the porch's edge, 1.5% lower, meets the lawn, short ramps take up the rest, and the east side is cut. Round the
-# north, east and south sides a SWALE ft strip runs SWALE_DROP under the slab and drains round to the low SW corner; past
-# it the cut is graded back at CUT_SLOPE:1 to the natural ground, except where that would come within 10 ft of the septic
-# pipe or the well, where a short block wall holds it (at most a few feet of it, ~6 in high, by the well where it
-# stands now: the cost model counts it, the 3D page grades it out).
-SLAB_OVER_LOW = -0.1   # ft: the slab's top over the NW corner's ground, 2017 lidar (shed_cost.py --place, Dec 2 2026)
+# Building A on a concrete slab (owner, Oct 24 2026; it was on pier and beam that morning). Since Dec 2 2026 it stands
+# parallel to the house with its doors in the east gable end, facing the house, under a PORCH ft open porch
+# (envelope_plan A_CENTER, A_DOORS). Where it stands the ground is nearly flat: ~0.8 ft up to the NE corner and ~0.8 ft
+# down to the SW, from the SE corner. So the slab's top sits SLAB_OVER_LOW over the ground at the door wall's south (SE)
+# corner, its "SW" corner in building A's own frame: about level with the ground at the doors, filled a little at the
+# SW and cut a little at the NE. Past the porch's edge the ground rises a few inches at the north door: the approach is
+# graded down to it with a shallow dip across it (shed_cost.py). Where it's cut, a SWALE ft strip runs SWALE_DROP under
+# the slab round the north side; past it the cut is graded back at CUT_SLOPE:1 to the natural ground, except where that
+# would come within 10 ft of the septic pipe or the well, where a short block wall holds it.
+SLAB_OVER_LOW = 0.75   # ft: the slab's top over the ground at the door wall's south (SE) corner, 2017 lidar (shed_cost.py --place, Dec 2 2026)
 SLAB_SECTION = 0.75    # ft: a 5 in slab (owner, Dec 2 2026) on 4 in of crushed base
 SWALE = 2.0            # ft: the strip round the cut sides
 SWALE_DROP = 0.5       # ft below the slab's top
@@ -69,10 +69,11 @@ BOAT_LANE = [(-19.5, 96.0), (0.0, 99.0), (20.0, 102.0), (40.0, 106.0), (56.0, 10
 if SHED_SITE == "a2":
     APRON_WEST = (0.0, 14.5, A2_APRON)
     APRON_EAST = (14.5, None, A2_APRON)
-APPROACH_FOOT = 25.0             # ft out from the south wall: the gravel court in front of the aprons, with the drive
+COURT_OUT = 15.0   # ft out past the porch's edge: the gravel court in front of it, with the drive (envelope_plan.A_APPROACH)
+COURT_SIDE = 2.0   # ft past the porch's width each way
 
 
-# Since Dec 2 2026 (owner): building A stands parallel to the house with all its doors in the west gable end, under an
+# Since Dec 2 2026 (owner): building A stands parallel to the house with all its doors in the east gable end, under an
 # open porch: the roof carried PORCH ft on past the door wall, over the slab run out the same PORCH ft, falling
 # PORCH_FALL away from the doors. Where the porch's edge stands more than RAMP_FROM ft over the lawn, a concrete ramp at
 # each roll-up (RAMPS, ft along the door wall) comes down to it at APPROACH at most (shed_cost.py and plan3d.py size them).
@@ -109,12 +110,15 @@ def ramp_runs(top_edge: float, ground_out) -> list[float]:
 
 
 def approach_a(L: float) -> list[tuple[float, float]]:
-    """The whole area in front of building A's doors, in its own frame (ft), for a building L ft long: the aprons and,
-    with the drive, the gravel court around them.
+    """The whole area in front of building A's doors, in its own frame (ft), for a building L ft long: the porch's slab
+    and, with the drive, the gravel court past its edge, where the shop lane comes in."""
+    return [(-COURT_SIDE, 0.0), (L + COURT_SIDE, 0.0), (L + COURT_SIDE, -PORCH - COURT_OUT), (-COURT_SIDE, -PORCH - COURT_OUT)]
 
-    Its SE corner is cut back on a diagonal for an oak, and a stub on its east side takes the shop lane.
-    """
-    return [(-1.0, 0.0), (L + 1.0, 0.0), (L + 5.0, -14.0), (L + 5.0, -16.0), (L - 4.0, -APPROACH_FOOT), (-1.0, -APPROACH_FOOT)]
+
+def approach_a_south_doors(L: float) -> list[tuple[float, float]]:
+    """The court in front of the square layout's and the boat plan's south doors (the record, for tow_plan.py): its SE
+    corner cut back on a diagonal for an oak, and a stub on its east side for SHOP_LANE_SOUTH_DOORS."""
+    return [(-1.0, 0.0), (L + 1.0, 0.0), (L + 5.0, -14.0), (L + 5.0, -16.0), (L - 4.0, -25.0), (-1.0, -25.0)]
 
 # Loop D's legs, centerlines. The south leg comes in from the new curb cut and runs west into the forecourt's south
 # end; the north leg leaves the forecourt's north end through the open path between the lone lawn oak and the bulge
@@ -141,13 +145,13 @@ SERVICE_DRIVE = [(9, 93.0), (20, 97.0), (31, 101.5), (39, 105.5), (47, 108.0), (
 # north wall (the old garage door, which becomes a glass slider), leaving a planted strip under the glass.
 NORTH_COURT = [(58.5, 94.5), (80.0, 94.5), (80.0, 106.0), (76.0, 110.0), (58.5, 110.0)]
 # The shop lane: the north court to building A's court, past the house's north wall (4-7 ft off it) and the twin
-# oak (12 ft off its trunks), then along the strip north of the back-lawn oaks.
-# Since Dec 2 2026 building A's doors face west, onto the open lawn, and no lane reaches them: north of the building
-# the septic pipe's ring leaves ~5 ft, and south of it the back-lawn oaks' no-dig rings close the gap, so only a loop
-# across the back lawn south of the oaks would. layout() leaves the shop lane and court out unless asked (shop=True,
-# the boat plan's record in tow_plan.py); SHOP_LANE stays as their record.
-SHOP_LANE = [(78, 98.5), (91, 99.0), (101, 100.0), (113, 102.0), (126, 104.5), (140, 107.0), (153, 109.0), (163, 108.0),
-             (171, 104.0), (178, 98.0), (185, 93.0)]   # ends in the shop court, in front of the east apron
+# oak (12 ft off its trunks), then along the strip between the septic pipe's ring and the back-lawn oaks, straight into
+# the court in front of the porch (Dec 2 2026: the doors face east, toward it). SHOP_LANE_SOUTH_DOORS is the old one,
+# to the square layout's south doors and the boat plan's (tow_plan.py draws it).
+SHOP_LANE = [(78, 98.5), (91, 99.0), (101, 100.0), (113, 102.0), (126, 104.5), (140, 108.0), (153, 111.0), (166, 112.0),
+             (178, 110.0), (190, 108.0)]   # ends in the shop court, in front of the porch
+SHOP_LANE_SOUTH_DOORS = [(78, 98.5), (91, 99.0), (101, 100.0), (113, 102.0), (126, 104.5), (140, 107.0), (153, 109.0),
+                         (163, 108.0), (171, 104.0), (178, 98.0), (185, 93.0)]
 
 
 def a_frame(sw, se, nw):
@@ -174,9 +178,9 @@ def street_flares(points, width: float, flare: float = 3.0) -> list[tuple[float,
             (s0 + u[0] * k - v[0] * width / 2, t0 + u[1] * k - v[1] * width / 2), (s0 - v[0] * h, t0 - v[1] * h)]
 
 
-def layout(a_corners, shop: bool = False) -> dict:
+def layout(a_corners, shop: bool = True, lane_pts=None) -> dict:
     """Every surface as a shapely shape in (s, t) ft. a_corners: building A's NW, NE, SE and SW corners in (s, t), in its
-    own frame. `shop` keeps the shop lane and court (the old south doors' and the boat plan's; see SHOP_LANE)."""
+    own frame. `shop` keeps the shop lane and court; `lane_pts` is the lane's centerline (SHOP_LANE by default)."""
     from shapely.geometry import Polygon, box
     from shapely.ops import unary_union
 
@@ -187,7 +191,8 @@ def layout(a_corners, shop: bool = False) -> dict:
     a_len = math.dist(sw, se)
     # building A's aprons, priced with it; welded where they meet, so the shapes built round them stay valid
     approach = unary_union([Polygon([A(x, y) for x, y in q]) for q in aprons_a(a_len)]).buffer(0.01, join_style=2).buffer(-0.01, join_style=2)
-    court = Polygon([A(x, y) for x, y in approach_a(a_len)]).difference(approach)
+    court_a = approach_a_south_doors if lane_pts is SHOP_LANE_SOUTH_DOORS else approach_a
+    court = Polygon([A(x, y) for x, y in court_a(a_len)]).difference(approach)
     house = Polygon(HOUSE_ST).union(Polygon(PORCH_ST))
     parts = {
         "south leg": Polygon(lane(SOUTH_LEG, LANE)).union(Polygon(street_flares(SOUTH_LEG, LANE))),
@@ -195,7 +200,7 @@ def layout(a_corners, shop: bool = False) -> dict:
         "forecourt": Polygon(FORECOURT),
         "service drive": Polygon(lane(SERVICE_DRIVE, SERVICE)),
         "north court": Polygon(NORTH_COURT),
-        "shop lane": Polygon(lane(SHOP_LANE, SERVICE)),
+        "shop lane": Polygon(lane(lane_pts or SHOP_LANE, SERVICE)),
         "shop court": court,
     }
     if not shop or SHED_SITE == "a2":

@@ -92,28 +92,38 @@ def turned(corners, turn: float, shift: float):
 SITE_A_LINE = turned(SITE_A_SQUARE, A_TURN, A_SHIFT)   # the retreat's site (Dec 2 2026), square to the line: the record
 
 # Parallel to the house (owner, Dec 2 2026: "let's align parallel to the north wall of the house. i think that would be
-# more visually pleasing"), ~9 degrees off square to the line, with all its doors in the west gable end and the roof
-# carried A_PORCH ft on past them over the slab, an open porch ("extend the slab 10ft beyond the doors and include a
-# covered roof for the extension"). A_CENTER is the enclosed 30 x 30's middle, site ft, where it costs least
-# (shed_cost.py --place). Like site A2, SITE_A lists its corners in building A's own frame, whose doors are in its
-# "SE-SW" wall, so every tool that takes SITE_A can take it: [NE, SE, SW, NW] as built.
+# more visually pleasing"), ~9 degrees off square to the line, with all its doors in one gable end and the roof carried
+# A_PORCH ft on past them over the slab, an open porch ("extend the slab 10ft beyond the doors and include a covered
+# roof for the extension"). The doors went in the west end first; the owner meant east, facing the house and the old
+# drive ("i meant put the doors on the East side. i just got my east/west confused", Dec 2 2026): A_DOORS. A_CENTER is
+# the enclosed 30 x 30's middle, site ft, where it costs least with room to drive in (shed_cost.py --place). Like site
+# A2, SITE_A lists its corners in building A's own frame, whose doors are in its "SE-SW" wall and whose x runs along it
+# from its "SW" corner (the door wall's left end, seen from outside), so every tool that takes SITE_A can take it;
+# A_AS_BUILT names each of those corners as built.
 HOUSE_DIR = ((HOUSE[5][0] - HOUSE[4][0]) / math.dist(HOUSE[4], HOUSE[5]),
              (HOUSE[5][1] - HOUSE[4][1]) / math.dist(HOUSE[4], HOUSE[5]))   # along the house's north wall, west to east
 HOUSE_IN = (-HOUSE_DIR[1], HOUSE_DIR[0])   # square to it, south
-A_CENTER = (108.0, 147.5)   # shed_cost.py --place: the porch's edge 25 ft from the back line (Dec 2 2026)
+A_DOORS = "east"
+A_CENTER = (85.5, 150.0)   # shed_cost.py --place: within $250 of the cheapest with A_APPROACH ft open past the porch (Dec 2 2026)
+A_APPROACH = 15.0          # ft of open ground past the porch's edge, kept clear of trunks and the septic pipe: with the
+                           # porch's 10 ft, the ~25 ft a pickup needs to pull straight in at a 10 ft door
+AS_BUILT = {"west": {"NW": "NE", "NE": "SE", "SE": "SW", "SW": "NW"},
+            "east": {"NW": "SW", "NE": "NW", "SE": "NE", "SW": "SE"}}
+A_AS_BUILT = AS_BUILT[A_DOORS]
 
 
-def house_rect(cx: float, cy: float, size: float = 30.0):
-    """Building A square to the house, its middle at (cx, cy) site ft, its doors in the west wall: its corners in its own
-    frame (the doors in its "SE-SW" wall), [NE, SE, SW, NW] as built."""
+def house_rect(cx: float, cy: float, size: float = 30.0, doors: str = A_DOORS):
+    """Building A square to the house, its middle at (cx, cy) site ft, its doors in its `doors` (west or east) gable
+    end: its corners in its own frame (the doors in its "SE-SW" wall), NW, NE, SE, SW."""
     (ex, ey), (nx, ny), h = HOUSE_DIR, HOUSE_IN, size / 2
     nw, ne = (cx - h * ex - h * nx, cy - h * ey - h * ny), (cx + h * ex - h * nx, cy + h * ey - h * ny)
     se, sw = (cx + h * ex + h * nx, cy + h * ey + h * ny), (cx - h * ex + h * nx, cy - h * ey + h * ny)
-    return [ne, se, sw, nw]
+    return [ne, se, sw, nw] if doors == "west" else [sw, nw, ne, se]
 
 
 def porch(corners, depth: float = A_PORCH):
-    """The porch's slab and roof in front of the door wall (site ft), for corners in building A's own frame."""
+    """The porch's slab and roof in front of the door wall (site ft), for corners in building A's own frame: its corners
+    at the door wall's left and right ends, then out at its edge, right and left."""
     _, _, se, sw = corners
     nw = corners[0]
     w = math.dist(sw, nw)
@@ -121,21 +131,13 @@ def porch(corners, depth: float = A_PORCH):
     return [sw, se, (se[0] + depth * oy[0], se[1] + depth * oy[1]), (sw[0] + depth * oy[0], sw[1] + depth * oy[1])]
 
 
-FRONT_KEEP = 15.0   # ft in from the back line: the back-line hollies (10 ft in) and their crowns; the rest is kept open
-
-
-def front_ground(corners, depth: float = A_PORCH, side: float = 4.0):
-    """The open lawn in front of the porch, where nothing is planted (site ft): the porch's width and `side` ft past it
-    each way, from its edge out to FRONT_KEEP ft from the back line. It drops the back-line planting's second row (22 ft
-    in) there, which would stand on the ramps (Dec 2 2026)."""
+def front_ground(corners, depth: float = A_PORCH, side: float = 4.0, out: float = A_APPROACH):
+    """The open ground in front of the porch, where nothing is planted and a pickup pulls in (site ft): the porch's width
+    and `side` ft past it each way, from its edge out `out` ft."""
     p = porch(corners, depth)
     w = math.dist(p[0], p[1])
-    ex = ((p[1][0] - p[0][0]) / w, (p[1][1] - p[0][1]) / w)   # along the edge, north to south
-    oy = ((p[3][0] - p[0][0]) / depth, (p[3][1] - p[0][1]) / depth)   # out of the doors, west
-    rs, rn = PARCEL[3], PARCEL[2]
-    mx, my = (p[2][0] + p[3][0]) / 2, (p[2][1] + p[3][1]) / 2
-    ux, uy = (rn[0] - rs[0]) / math.dist(rs, rn), (rn[1] - rs[1]) / math.dist(rs, rn)
-    out = abs((mx - rs[0]) * uy - (my - rs[1]) * ux) - FRONT_KEEP   # the porch's edge to the back line, less FRONT_KEEP
+    ex = ((p[1][0] - p[0][0]) / w, (p[1][1] - p[0][1]) / w)   # along the edge, left to right seen from outside
+    oy = ((p[3][0] - p[0][0]) / depth, (p[3][1] - p[0][1]) / depth)   # out of the doors
     a, b = (p[3][0] - side * ex[0], p[3][1] - side * ex[1]), (p[2][0] + side * ex[0], p[2][1] + side * ex[1])
     return [a, b, (b[0] + out * oy[0], b[1] + out * oy[1]), (a[0] + out * oy[0], a[1] + out * oy[1])]
 

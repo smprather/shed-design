@@ -158,7 +158,7 @@ def main() -> None:
         ((14, 62), "loop D's island\n(lawn, lone oak)", (180, 240, 180), 15), ((24, 112), "service drive\n(old curl, rebuilt in place)", (240, 220, 170), 15),
         ((60, 120), "north court\nseptic truck stop,\n2 guest spaces", (240, 220, 170), 15),
         *([((118, 118), "shop lane", (240, 220, 170), 16)] if lane else []),
-        ((a_s + 2, a_t - 22), "porch and ramps, doors west\n(priced with A); open lawn\nto them, no lane (the oaks)", (230, 230, 225), 15),
+        ((a_s - 20, a_t - 21), "porch, doors east (priced\nwith A); the shop court\nin front, 15 ft out", (230, 230, 225), 15),
         ((a_s - 6, a_t + 6), "BUILDING A\n30 x 30, slab dug in", WHITE, 16),
         ((150, 140), "septic pipe\n10 ft keep-out", RED, 15), ((86, 132), "twin oak\n12 ft no-dig", GREEN, 15),
         ((210, 150), "well", CYAN, 15), ((-3, 2), "1991 electric (locate)", YELLOW, 14), ((150, 120), "service line (locate)", YELLOW, 14),

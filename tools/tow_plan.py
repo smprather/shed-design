@@ -55,7 +55,7 @@ from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from drive_layout import ROAD, SERVICE_DRIVE, SHOP_LANE, layout
+from drive_layout import ROAD, SERVICE_DRIVE, SHOP_LANE_SOUTH_DOORS as SHOP_LANE, layout
 from envelope_plan import A_TURN_BOAT as A_TURN, SITE_A_BOAT_SQUARE as SITE_A_SQUARE   # the dropped boat plan's site A
 from front_layout import EXISTING_DRIVE, FRONT_WALK, catmull_rom
 from front_plan import SurveyFrame, canopy_in_st
@@ -549,7 +549,7 @@ def main(truck: str, radius: float, turn: float, search: bool, margin: float | N
     pipe, _, well = field_features()
     pipe, well = sf.from_site(pipe), sf.from_site(well)
     corners, moved = place_a(sf, turn, pipe, well)
-    L = layout(corners, shop=True)   # the boat plan's shop lane and court (drive_layout.SHOP_LANE)
+    L = layout(corners, lane_pts=SHOP_LANE)   # the boat plan's shop lane (drive_layout.SHOP_LANE_SOUTH_DOORS)
     A = L["A"]
     k_max = 1 / radius
     walls = unary_union([LineString([A(0, 0), A(1.5, 0)]), LineString([A(13.5, 0), A(30, 0), A(30, 30), A(0, 30), A(0, 0)])])

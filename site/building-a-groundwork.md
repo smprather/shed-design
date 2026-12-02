@@ -1,9 +1,9 @@
 # Building A: the groundwork
 
 Nov 2 2026; updated Dec 2 2026 for the building without the boat: a 30 × 30 × 11 kit on a 5 in slab, parallel
-to the house's north wall (and so square to the back line), its doors in the west gable end under a 10 ft open
-porch on the same slab. Two jobs, in this order, before the slab is poured:
-1. Move the house's buried power line out from under the building.
+to the house's north wall (and so square to the back line), its doors in the east gable end, facing the house,
+under a 10 ft open porch on the same slab. Two jobs, in this order, before the slab is poured:
+1. Move the house's buried power line out of the way of the work, if the locate finds it there.
 2. Build the crushed-rock base the slab sits on.
 
 **It's all hired out now** (owner, Dec 2 2026: the building is wanted now, and nothing should wait on the owner's
@@ -20,9 +20,9 @@ Prices are rough Central Texas figures, not local quotes.
 ## Before any of it
 
 - **The building is settled** (owner, Dec 2 2026): 30 × 30 on 11 ft legs, parallel to the house,
-  its doors west under a 10 ft porch, 18.7 ft from the US-290 line at its NE corner and 25 ft from
-  the back line at the porch's edge, where it costs least with room to drive in
-  (`shed_cost.py --place`; `envelope_plan.A_CENTER`). Don't stake it before the attorney's read on
+  its doors east under a 10 ft porch, 23.6 ft from the US-290 line at the porch's NE corner and
+  12.7 ft from the back line at its back wall, where it costs least with 15 ft of open lawn past
+  the porch (`shed_cost.py --place`; `envelope_plan.A_CENTER`, `A_DOORS`). Don't stake it before the attorney's read on
   the deed restrictions.
 - **Get the slab's design** from the engineer who stamps the kit's drawings:
   - the base's thickness and how compacted it must be;
@@ -46,13 +46,13 @@ Prices are rough Central Texas figures, not local quotes.
 ### Worth measuring this afternoon
 
 1. **The ground at the four corners and the porch's two,** with a laser level or a water level,
-   as heights over the NW corner (the door wall's north end). The lidar says:
+   as heights over the SE corner (the door wall's south end). The lidar says:
 
-   | Corner | NW | NE | SE | SW | Porch's NW | Porch's SW |
+   | Corner | NW | NE | SE | SW | Porch's NE | Porch's SE |
    |---|---|---|---|---|---|---|
-   | Ground over the NW corner (ft, ±0.5) | 0 | +1.2 | −0.2 | −0.8 | −0.3 | −1.2 |
+   | Ground over the SE corner (ft, ±0.5) | +0.1 | +0.8 | 0 | −0.8 | +1.1 | +0.2 |
 
-   The dig, the base's thickness and the ramps hang on these.
+   The dig, the base's thickness and the dug approach at the north door hang on these.
 2. **The power line's ends.**
    - Photograph where it leaves the meter pole and where it reaches the house.
    - Read the size printed on the cable or conduit, e.g. "4/0 AL".
@@ -60,7 +60,7 @@ Prices are rough Central Texas figures, not local quotes.
    - Check whether the pole's panel has spare spaces. Photograph it with its door open, but
      don't take the inner cover off.
 3. **What's on the ground along the route.** The aerial is old, and it shows two sheds and a
-   round tank or pool on the west side of the route. Note what's still there, plus any deck,
+   round tank or pool by the route, south of the building. Note what's still there, plus any deck,
    AC unit or hose bib near the house's NW corner.
 4. **The well:** is it in use, or capped? Does any pipe or wire run from it?
 5. **The septic tank's lids,** and where the sewer leaves the house (look for a cleanout).
@@ -85,12 +85,11 @@ Prices are rough Central Texas figures, not local quotes.
 
 | Where | What the plan shows | What to do |
 |---|---|---|
-| By the building | Zone 7's nearest rotor is in the dig; ~6 ft of its pipe is in the dig, the porch and the ramps | Before the dig, cut the pipe back and cap it. Move the head out past the work on a ¾ in swing joint. Set its arc to throw away from the building |
-| South of the building | Zone 6's nearest rotor, ~13 ft from it | Re-arc it so it doesn't spray the walls or into the porch |
+| By the building | Zone 7's nearest rotor is in the dig; ~9 ft of its pipe is in the dig, the slab and the porch | Before the dig, cut the pipe back and cap it. Move the head out past the work on a ¾ in swing joint. Set its arc to throw away from the building |
+| South-east of the building | Zone 6's nearest rotor, ~35 ft from it | Check its throw doesn't reach the porch or the doors |
 | The power trench, leg 3 | Crosses zone 7's pipe | Find it by hand first, cut it cleanly, and rejoin it once the conduit is in |
 | The power trench, leg 4 | Crosses zones 6 and 5 | The same |
 | The power trench's last ~35 ft, along the house's west wall | Zone 5's pipe, and the controller's wires at the NW corner | Hand-dig that stretch. Keep the controller's wires whole, or mark and splice them in a valve box |
-| The drain's outlet | Crosses zone 7's pipe | Pass under it; the drain is deeper |
 
 - **Finding the lines:**
   - Run each zone and flag its heads, a flag color per zone.
@@ -105,21 +104,24 @@ Prices are rough Central Texas figures, not local quotes.
 
 ## Part 1: move the house's power line
 
-### Why it has to move
+### Whether it has to move
 
 - The meter and the disconnect for the add-on are on the pole at the lot's NW fence corner. The
   line runs underground from there to the house's NW corner. (The house has two services, owner,
   Nov 29 2026: this one feeds the add-on; the original house is on a second meter, on its south
   wall, fed overhead from the street.)
-- Drawn straight between those ends, it's 136 ft long, passes 0.6 ft from the well, and runs
-  12 ft under the building. That's 26 ft through the dig, the slab, the porch and the ramps.
+- Drawn straight between those ends, it's 136 ft long, passes 0.6 ft from the well, and passes
+  3.3 ft from the slab and the porch, clipping ~2 ft of the dug approach's edge at the north door
+  (a few inches deep there, over a line 18–24 in down).
 - The real route bends somewhere, at least round the well, and only the locate will show
-  where.
+  where. **If it's there, 3 ft or more clear of the slab, the porch and the cut, it can stay:**
+  hand-dig round it, and the new run below (~$5k) isn't needed. The budget keeps the run until
+  the locate says so.
 - **No line can stay under the slab.** The dig and the thickened edges would cut it. A fault
   under the slab can't be dug out, and the code allows wiring under a building only in
   conduit.
 
-### The plan: a new run in conduit, round the porch and the building's south side
+### The plan, if it's in the way: a new run in conduit, behind the building
 
 - **Why a new run, not a patch:** it's simpler and safer than splicing a detour into an old
   cable whose route and condition are unknown.
@@ -130,38 +132,38 @@ Prices are rough Central Texas figures, not local quotes.
 
   | Leg | From | To | Length | Where |
   |---|---|---|---|---|
-  | 1 | the pole (62, 106) | 62, 145 | 39.5 ft | down the back strip, ~4 ft inside the back fence, outside the back-line tree row |
-  | 2 | 62, 145 | 72, 163 | 20.6 ft | angling off the fence, in front of the porch |
-  | 3 | 72, 163 | the pull box (116, 197) | 55.6 ft | diagonally across, south-west of the porch's SW corner and its south ramp |
+  | 1 | the pole (62, 106) | 62, 182 | 76.5 ft | south down the back strip, ~5 ft in from the back line, behind the building and ~17 ft past its SW corner |
+  | 2 | 62, 182 | 79, 191 | 19.2 ft | angling off the back line |
+  | 3 | 79, 191 | the pull box (116, 197) | 37.5 ft | across the back lawn |
   | 4 | the pull box | 172, 199 | 56.0 ft | along the back lawn |
   | 5–7 | 172, 199 | the house's NW corner (182, 170) | 33.3 ft | up along the house's west wall, ~3 ft off it |
 
-  It's 205 ft of trench and ~217 ft of conduit, counting the risers. A straight run would be
+  It's 223 ft of trench and ~235 ft of conduit, counting the risers. A straight run would be
   136 ft.
 - **What it stays clear of:**
-  - the dig, the slab, the porch and the ramps: 3.0 ft, at the south ramp (stake the ramp's
-    corner before trenching);
-  - the well: 24 ft;
+  - the dig, the slab and the porch: 6.3 ft, behind the back wall;
+  - the well: 24.5 ft;
   - the septic pipe: 59 ft;
   - the twin oak: 44 ft;
-  - the back-lawn oaks: 22 ft.
+  - the back-lawn oaks: 21.6 ft;
+  - the lot lines: 2.8 ft, at the pole.
 
-  About 45 ft of it is under tree canopy. Dig there with the trencher's teeth cutting the roots
+  About 44 ft of it is under tree canopy. Dig there with the trencher's teeth cutting the roots
   cleanly. Hand-dig past any root over 2 in.
-- **One spot** on the back-line planting plan ends up 2.3 ft from the trench. Plant it a few
-  feet further along its row. (The second row's spots in front of the doors are dropped: that
-  lawn stays open to drive in.)
+- **The back-line planting:** the spots behind the building and beside it are dropped (it
+  stands 12.7 ft from the back line and screens that stretch itself); the nearest spot left is
+  3.5 ft from the trench. Plant it a few feet further along its row if the trench comes closer.
 - **A pull box at the leg 3/4 corner.**
   - A pull can take only 360° of bends (NEC 352.26).
-  - This route has 142° from the pole to the box and 237° from the box to the house, counting
+  - This route has 171° from the pole to the box and 237° from the box to the house, counting
     a 90° bend at each end where the conduit rises.
-- **The building's feeder and a data conduit** share leg 1's trench for 24 ft. Then they branch
-  20 ft east to the porch's NW corner (13.8 ft from the well) and run 15 ft under the porch's
-  slab, along its north edge, to the panel's stub-up just inside the north wall, 4 ft in from the
-  doors: 59 ft in all (orange on the map).
+- **The building's feeder and a data conduit** share leg 1's trench for 33 ft. Then they turn
+  8 ft east, square to it, to the back (west) wall, 25.5 ft from the well, and come up through
+  the slab 1.5 ft in at the panel's stub-up, just inside the back wall, 4 ft from the north
+  wall: 43 ft in all (orange on the map). If the old line can stay, they get a trench of their
+  own along the same path.
   - Lay them only to the edge of the dig, capped and staked.
-  - After the dig, extend them under the porch and the pad to the panel's stub-up. They pass
-    ~½ ft north of the north ramp: keep them out from under it.
+  - After the dig, extend them under the pad to the panel's stub-up.
 - **Depth:** 24 in of cover over the conduit, so a trench ~27–30 in deep. The code minimum
   for PVC is 18 in (NEC Table 300.5), but this route crosses lawn a loaded pickup may drive on,
   and a future drive.
@@ -193,9 +195,9 @@ electrician confirms them once the house's wire size is known.
 
 | Item | Quantity | Rough cost |
 |---|---|---|
-| 2½ in Schedule 40 PVC conduit, 10 ft sticks (the house) | 22 | ~$620 |
-| 1½ in Schedule 40 PVC (the building's feeder) | 7 | ~$90 |
-| 1 in Schedule 40 PVC (data) | 7 | ~$50 |
+| 2½ in Schedule 40 PVC conduit, 10 ft sticks (the house) | 24 | ~$680 |
+| 1½ in Schedule 40 PVC (the building's feeder) | 5 | ~$65 |
+| 1 in Schedule 40 PVC (data) | 5 | ~$35 |
 | Long-radius sweeps, 2½ in: 45° and 22½° (cut to suit the bends) | ~6 and ~4 | ~$150 |
 | Sweeps for the 1½ and 1 in: two 45° and one 90° each | | ~$40 |
 | 2½ in Schedule 80 PVC (the risers out of the ground, at the pole and the house), 90° Sch 80 sweeps, straps | 2 sticks, 2 sweeps | ~$150 |
@@ -214,8 +216,8 @@ The shared leg is three conduits side by side, 12 in wide. Dig it with the loade
 excavator's bucket when they're on site for the dig.
 
 Your part comes to ~$1.8–2.2k, with the sprinkler repairs. The electrician's work and the new wire are another ~$2–4k,
-depending on the wire size. The budget carries $3.5–6k for the whole new run, in the ~$115k
-turnkey total (~$89k trade by trade; Dec 2 2026).
+depending on the wire size. The budget carries $3.5–6k for the whole new run, in the ~$111k
+turnkey total (~$86k trade by trade; Dec 2 2026).
 
 ### Steps
 
@@ -260,31 +262,35 @@ turnkey total (~$89k trade by trade; Dec 2 2026).
 
 ### The design
 
-- **The slab's top** sits 0.1 ft (1¼ in) under the NW corner's natural ground, at the door wall.
-  The ground falls west and south from there, so the doors are at grade.
+- **The slab's top** sits 0.75 ft (9 in) over the SE corner's natural ground, at the door wall's
+  south end. The ground there is nearly flat: from the SE corner it rises ~0.8 ft to the NE corner
+  and falls ~0.8 ft to the SW. So the doors are at grade.
   - **The porch** is the same slab carried 10 ft past the doors, falling 1.5% (1¾ in) to its
-    edge, so its edge is 0.25 ft under the NW corner's ground.
-  - **The base's top** is 5 in under the slab's: 0.52 ft (6¼ in) under the NW corner's ground,
-    and the porch's falls with it.
+    edge: 0.60 ft over the SE corner's ground. The edge meets the lawn at both roll-ups (~0.2 ft
+    over it at the south one, ~0.3 ft under at the north): no ramps.
+  - **The base's top** is 5 in under the slab's: 0.33 ft (4 in) over the SE corner's ground, and
+    the porch's falls with it.
   - **The base's bottom** is at least 4 in under its top.
 - **Strip** 4 in of topsoil and roots off everything the base goes on, plus 1 ft past the
   slab's and the porch's edges.
-- **The high side is dug down** to the base's bottom. It's deepest at the NE corner, about
-  2.1 ft.
-  - The soil there is Brackett: 10–20 in over soft limestone. Expect to dig into weathered
-    rock in the NE corner, about 0.4 cu yd of it.
+- **The high side is dug down** to the base's bottom. It's deepest at the porch's NE corner,
+  about 1.3 ft, and ~0.8 ft at the building's NE corner.
+  - The soil there is Brackett: 10–20 in over soft limestone. This dig barely reaches it.
   - A loader's bucket rips weathered rock. A hard ledge needs a mini excavator with a rock
     bucket.
-- **The low side is built up with base.** The base is 4 in thick at the NE side and ~10 in at
-  the porch's SW corner, where the stripped ground is lowest.
+- **The low side is built up with base.** The base is 4 in thick at the NE side and ~17 in at
+  the SW corner, where the stripped ground is lowest.
 - **The base runs 1 ft past the slab's and the porch's edges,** for the forms' stakes: 32 × 42 ft.
-- **The ramps** at the roll-ups get the same base under concrete. Where the porch's edge stands
-  over the lawn they fall to it: 11% over 4 ft at the north roll-up, 10% over 8.5 ft at the
-  south one (the edge stands ~0.4 and ~0.7 ft over the lawn there). The walk door opens onto
-  the porch.
-- **The swale** round the north, east and south sides is 2 ft wide, its floor 0.5 ft under the
-  slab's top. The graded slope runs back from it at 2:1 (3:1 also fits, for mowing).
-  - A French drain runs under the swale to daylight past the porch's SW corner.
+- **The approach at the north roll-up.** Past the porch's edge the ground rises, so it's dug
+  down to the edge at 10% at most: ~8 ft out, ~0.5 ft deep at the edge, its sides at 2:1, ~53 sq
+  ft. Fabric and 4 in of the same base over it. A shallow dip graded across it a foot or two out
+  from the edge carries the water that runs down it round the NE corner to the swale, so none
+  ponds on the porch. The walk door opens onto the porch.
+- **The swale** round the north, west and south sides is 2 ft wide, its floor 0.5 ft under the
+  slab's top. The graded slope runs back from it at 2:1 (3:1 also fits, for mowing). Toward the
+  SW corner the ground is already lower than the swale, so it's just the graded fall there.
+  - A French drain runs under the swale along the north side and round the back wall to
+    daylight past the SW corner.
 - **The material:**
   - **Use:** crushed limestone base ("flex base", "road base"; TxDOT Item 247, Type A, Grade
     1–2). It's angular and locks together when it's wet and compacted. Crushed recycled
@@ -296,10 +302,9 @@ turnkey total (~$89k trade by trade; Dec 2 2026).
 
 | | Dig (cu yd, in place) | Base (cu yd, compacted) | Base to order |
 |---|---|---|---|
-| Under the slab and the porch (32 × 42 ft) | 34.1 | 18.9 | 39 tons |
-| Under the ramps (150 sq ft) | 2.7 | 2.2 | 5 tons |
-| The swale and its 2:1 slope | 8.9 | | |
-| **In all** | **46** (spread on the lot) | **21.1** | **44 tons** (~3 truckloads) |
+| Under the slab and the porch (32 × 42 ft) | 20.6 | 31.3 | 65 tons |
+| The swale, its 2:1 slope and the dug approach | 2.4 | | |
+| **In all** | **23** (spread on the lot) | **31.3** | **65 tons** (~4–5 truckloads) |
 
 - **Ordering:** 1.9 tons per compacted cu yd, plus 10%.
 - **Where the spoil goes:** spread it on the lot, but not on the drainfield, in the septic
@@ -309,9 +314,9 @@ turnkey total (~$89k trade by trade; Dec 2 2026).
 
 | Item | Quantity | Rough cost |
 |---|---|---|
-| Crushed limestone base, delivered | 44 tons | ~$1.3–2.0k ($30–45/ton) |
-| Washed ¾ in crushed stone (#57), for the drain | ~4.5 tons | ~$150–250 |
-| 4 in drain pipe: perforated (SDR 35 PVC, or corrugated with a sock) and solid, with three or four 45° bends, a cleanout and a pop-up outlet | 77 ft perforated, 93 ft solid | ~$300–500 |
+| Crushed limestone base, delivered (the approach's 4 in too) | 65 tons | ~$2.0–2.9k ($30–45/ton) |
+| Washed ¾ in crushed stone (#57), for the drain | ~1.5 tons | ~$75–150 |
+| 4 in drain pipe: perforated (SDR 35 PVC, or corrugated with a sock) and solid, with three or four 45° bends, a cleanout and a pop-up outlet | 25 ft perforated, 66 ft solid | ~$200–350 |
 | Non-woven filter fabric, 4 ft wide | 100 ft roll | ~$60–100 |
 | Batter boards and stakes: twelve 2 × 4 × 8, two dozen 1 × 4 or rebar stakes, screws, 500 ft of mason's line, marking paint, flagging | | ~$120–180 |
 | Compact track loader, ~70 hp, with a smooth bucket (rent), and delivery | 3 days | ~$1.3–1.8k |
@@ -322,7 +327,7 @@ turnkey total (~$89k trade by trade; Dec 2 2026).
 | Safety: gloves, glasses, hearing protection, boots, N95 masks for the dust | | |
 | **For the pour** (often the concrete crew's): 15 mil Class A vapor barrier, one 14 × 140 ft roll, and seam tape | | ~$350–500 |
 
-That's ~$3.5–5k out of pocket for the base and the drain, without the vapor barrier. The
+That's ~$4–6k out of pocket for the base and the drain, without the vapor barrier. The
 budget's matching lines are site prep, the dig, the slope and the drain: ~$4–8k for a
 contractor, plus whatever the concrete crew charges for the base.
 
@@ -337,7 +342,8 @@ contractor, plus whatever the concrete crew charges for the base.
    line and ~9° off square to the US-290 line: set each corner from its own pair of numbers.
    - Measure along the string from the NW pin, then square in from it (3-4-5).
    - Check each corner's distance in from the back line (pull a second string on its pins):
-     the door wall's two corners are the same distance in, and so are the back wall's.
+     the back wall's two corners are the same distance in (12.7 ft), and so are the door
+     wall's.
    - Check the sides, 30 ft, and the diagonals: 42.43 ft each, to within ¼ in; with the
      porch, 50.00 ft.
    - Check the distances to the well and the septic pipe. Those two are only ±2 ft, so
@@ -345,45 +351,47 @@ contractor, plus whatever the concrete crew charges for the base.
 
    | Corner | Along the line from the NW pin | Square in from the line | In from the back line | To the well | To the septic pipe |
    |---|---|---|---|---|---|
-   | NW (door side) | 39.5 ft | 23.4 ft | 35.2 ft | 14.7 ft | 48.9 ft |
-   | NE | 69.1 | 18.7 | 65.2 | 39.4 | 19.9 |
-   | SE | 73.9 | 48.3 | 65.2 | 56.7 | 42.1 |
-   | SW (door side) | 44.2 | 53.1 | 35.2 | 43.4 | 61.4 |
-   | The porch's NW | 29.6 | 25.0 | 25.2 | 13.1 | 58.8 |
-   | The porch's SW (the low corner) | 34.4 | 54.7 | 25.2 | 42.8 | 69.5 |
+   | NW | 17.8 ft | 29.9 ft | 12.8 ft | 21.9 ft | 71.5 ft |
+   | NE (door side) | 47.4 | 25.2 | 42.8 | 21.6 | 42.1 |
+   | SE (door side) | 52.2 | 54.8 | 42.7 | 48.0 | 57.7 |
+   | SW (the low corner) | 22.5 | 59.5 | 12.7 | 48.2 | 81.7 |
+   | The porch's NE | 57.3 | 23.6 | 52.8 | 29.4 | 32.6 |
+   | The porch's SE | 62.0 | 53.2 | 52.7 | 52.0 | 51.1 |
 
 3. **Set batter boards** 4 ft outside each corner, and string the slab's edges from them. They
    bring the corners back after the dig takes the stakes out.
-4. **Set a benchmark** outside the work, a rebar pin or a nail in a post, and read the NW
+4. **Set a benchmark** outside the work, a rebar pin or a nail in a post, and read the SE
    corner's natural ground on it with the laser. Everything after is a rod reading from that
    one shot:
 
-   | Target | Over the NW corner's natural ground |
+   | Target | Over the SE corner's natural ground |
    |---|---|
-   | The slab's top, in the building | −0.10 ft (1¼ in under) |
-   | The porch's edge | −0.25 ft (3 in under) |
-   | The base's top, in the building | −0.52 ft (6¼ in under) |
-   | The base's bottom (the dig's floor) | −0.85 ft (10¼ in under), or lower where stripping goes deeper |
-   | The swale's floor | −0.60 ft |
+   | The slab's top, in the building | +0.75 ft (9 in over) |
+   | The porch's edge | +0.60 ft (7¼ in over) |
+   | The base's top, in the building | +0.33 ft (4 in over) |
+   | The base's bottom (the dig's floor) | 0.00 ft, or lower where stripping goes deeper |
+   | The swale's floor | +0.25 ft |
+   | The dug approach | +0.60 ft at the porch's edge, rising 10% (1¼ in a ft) out from it |
 
 **Dig**
 
 5. **Move zone 7's end.** Cap the sprinkler pipe short of the dig, and move its nearest head out
-   past the porch and the ramps (see "The sprinklers in the way").
+   past the work (see "The sprinklers in the way").
 6. **Clear and strip** 4 in of topsoil and roots over the pad and the porch, 1 ft past them, and
-   the ramps.
+   the approach at the north door.
    Stockpile the topsoil.
 7. **Dig the high side** to the base's bottom, checking with the laser every few feet.
    - Cut the swale and lay the slope back, 2:1 (or 3:1).
+   - Cut the approach at the north door down to the porch's edge, and grade its dip.
    - Don't over-dig: fill a hole with base, never with loose soil.
 8. **Proof-roll** the dug ground. Drive the loaded track loader over it in lanes.
    - Mark anything that pumps or ruts more than ½ in.
    - Dig those spots out 6–12 in, and refill with base.
    - Then run the plate over the bare ground, wetting it if it's dusty.
 9. **The building's conduits.** Extend the feeder (1½ in) and data (1 in) conduits from the dig's
-   edge, under the porch along its north edge, to the panel's spot.
-   - The panel goes just inside the north wall, ~4 ft in from the doors. The electrician picks
-     the exact spot.
+   edge behind the back wall to the panel's spot.
+   - The panel goes just inside the back (west) wall, ~4 ft from the north wall. The
+     electrician picks the exact spot.
    - Lay them in a shallow groove in the dug ground, so the base covers them.
    - Turn them up with Schedule 80 sweeps, 4–6 in inside the wall line so they come up
      inside the kit's base rail.
@@ -392,7 +400,7 @@ contractor, plus whatever the concrete crew charges for the base.
 **Build the base**
 
 10. **Place the base in layers about 5 in deep, loose,** which compacts to about 4 in.
-   - The porch's SW (low) corner takes two layers before the whole pad gets its last one.
+   - The SW (low) corner takes three layers before the whole pad gets its last one.
    - Dump in piles, and spread with the loader.
 11. **Wet each layer** until it's damp right through, like sand for a sandcastle: it holds a
     squeeze without dripping. Don't leave puddles.
@@ -426,20 +434,20 @@ contractor, plus whatever the concrete crew charges for the base.
     - the kit's anchors per the dealer's anchor plan;
     - a boot on the conduit stub;
     - then the inspection, then the pour.
-17. **The ramps' base** goes in after the building is up, the same way, following each ramp's
-    fall.
+17. **The approach's rock** goes in after the building is up: fabric, then 4 in of base,
+    compacted, following its rise from the porch's edge, and the dip across it.
 18. **The French drain** goes in after the slab, so equipment doesn't crush it.
     - A trench 12 in wide and 1 ft under the swale's floor, falling at least 1% (⅛ in per
       ft) to the outlet. Check it with the laser.
     - Fabric in the trench, 2 in of stone, the pipe with its holes down, stone to 2 in over
       it, then fold the fabric over.
-    - Perforated pipe where the cut is, along the north and east sides; solid pipe round the
-      corners and down the south side's low end, and ~56 ft out past the porch's SW corner. It
-      crosses over the power run's conduit there: keep a foot between them.
+    - Perforated pipe where the cut is, along the north side from the porch's edge; solid pipe
+      round the NW corner and down the back wall to the low SW corner, and ~18 ft out past it to
+      daylight. It crosses over the power run's conduit there: keep a foot between them.
     - A pop-up outlet on a rock splash pad, inside our lot and in the open lawn, not in a
-      planting bed. The ground past the porch is nearly flat, so a pop-up nearer in is cheaper
-      if the pipe can hold some water.
-    - A cleanout at the high end, on the north side.
+      planting bed. The ground is nearly flat, so a pop-up nearer in is cheaper if the pipe can
+      hold some water.
+    - A cleanout at the high end, at the porch's NE corner.
 
 **How to tell it's right**
 

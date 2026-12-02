@@ -39,21 +39,23 @@ SERVICE = 10.0     # ft: the service drive and the shop lane, which carry a pick
 CURB = 0.67        # ft: concrete ribbon curb, 8 in wide (and ~12 in deep, with rebar)
 APRON_TO = 10.0    # ft: the street aprons are concrete from the asphalt to this far inside the front line
 # Building A on a concrete slab dug into its high side (owner, Oct 24 2026; it was on pier and beam that morning). The
-# ground under the 30 x 30 rises ~3 ft to the NE corner, but its door (south) side is within ~0.6 ft of level, so
-# the slab's top sits SLAB_OVER_LOW over the SW corner's ground: the doors are at grade and the NE corner is cut
-# ~2.1 ft (2.7 ft to the bottom of the base; the 1 m lidar). Round the north, east and west sides a SWALE ft strip runs SWALE_DROP under the slab and drains round to
-# the low SW side; past it the cut is graded back at CUT_SLOPE:1 to the natural ground, except where that would come
-# within 10 ft of the septic pipe, where a short block wall holds it.
-SLAB_OVER_LOW = 0.8    # ft: the slab's top over the footprint's lowest (SW) corner, 2017 lidar
-SLAB_SECTION = 0.67    # ft: a 4 in slab on 4 in of crushed base
+# ground under the 30 x 30 rises ~2.2 ft to the NE corner (where it stands since Dec 2 2026), but its door (south)
+# side is within ~0.6 ft of level, so the slab's top sits SLAB_OVER_LOW over the SW corner's ground: the doors are at
+# grade and the NE corner is cut ~1.4 ft (2.1 ft to the bottom of the base; the 1 m lidar). Round the north, east and
+# west sides a SWALE ft strip runs SWALE_DROP under the slab and drains round to the low SW side; past it the cut is
+# graded back at CUT_SLOPE:1 to the natural ground, except where that would come within 10 ft of the septic pipe, where
+# a short block wall holds it (none where it stands now).
+SLAB_OVER_LOW = 0.8    # ft: the slab's top over the footprint's lowest (SW) corner, 2017 lidar (shed_cost.py --place, Dec 2 2026)
+SLAB_SECTION = 0.75    # ft: a 5 in slab (owner, Dec 2 2026) on 4 in of crushed base
 SWALE = 2.0            # ft: the strip round the cut sides
 SWALE_DROP = 0.5       # ft below the slab's top
 CUT_SLOPE = 2.0        # run per rise of the graded cut
 # Its aprons, concrete, falling away from the doors to the lawn (owner, Oct 24 2026): a short one at the west
-# roll-up, which the mower (and, for a later owner, a boat trailer) drives straight up; and a 10 ft work apron in
-# front of the walk door and the east roll-up, where the deck landing was to be, at floor level all the same.
-APRON_WEST = (0.5, 14.5, 8.0)    # ft: x from, x to along the south wall; out from it (the 12 ft boat door is 1.5-13.5)
-APRON_EAST = (14.5, None, 10.0)  # to the SE corner
+# roll-up, which the mower drives straight up; and a 10 ft work apron in front of the walk door and the east roll-up,
+# where the deck landing was to be, at floor level all the same. The doors since the boat plan was dropped (owner,
+# Dec 2 2026): two 10 x 9 roll-ups at 2-12 and 18-28 ft along the south wall, the walk door at 13.5-16.5.
+APRON_WEST = (1.0, 13.0, 8.0)    # ft: x from, x to along the south wall; out from it
+APRON_EAST = (13.0, None, 10.0)  # to the SE corner
 # Site A2 (SHED_SITE=a2, owner, Nov 29 2026): one apron across the whole door wall, deep enough for a pickup to park on
 # while it hitches or unhitches the boat's trailer; and in place of the service drive, north court, shop lane and shop
 # court, one boat lane from the old curb cut along the existing drive and past the twin oak to the apron. A trailer

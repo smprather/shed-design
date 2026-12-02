@@ -56,7 +56,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from drive_layout import ROAD, SERVICE_DRIVE, SHOP_LANE, layout
-from envelope_plan import A_TURN, SITE_A_SQUARE
+from envelope_plan import A_TURN_BOAT as A_TURN, SITE_A_BOAT_SQUARE as SITE_A_SQUARE   # the dropped boat plan's site A
 from front_layout import EXISTING_DRIVE, FRONT_WALK, catmull_rom
 from front_plan import SurveyFrame, canopy_in_st
 from drive_plan import trees

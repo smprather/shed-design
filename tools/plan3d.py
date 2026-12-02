@@ -37,7 +37,7 @@ from drive_layout import (
 from front_layout import EXISTING_DRIVE, FRONT_WALK, offset
 from house_layout import FF_FT, NORTH_UP, house_spec, porte_spec
 from us290_layout import HWY_BARRIER, HWY_MAIN, HWY_POLES, HWY_ROAD, HWY_STATIONS, HWY_WALL, HWY_Z, hwy_frame, hwy_offsets, hwy_profile
-from envelope_plan import SHED_SITE, SITE_A
+from envelope_plan import FN, RN, SHED_SITE, SITE_A
 
 SPEC = REPO / "property_total_plan.jsonc"
 TERRAIN = REPO / "site" / "terrain-lidar.json"
@@ -65,14 +65,13 @@ B_EAVE = 14.0  # ft; undecided, the noise model's case
 B_PITCH = 3 / 12  # building B's gable roof, ridge along the long side; undecided
 B_DOORS = (12.0, 12.0)  # ft, width x height: two roll-up doors on the south wall at the quarter points (owner, Oct 18 2026); size undecided
 MOWER_IN = 8.0  # ft in from the door wall to the rear axle: the owner's John Deere S130, parked in building A, for scale
-# Building A: a common 30 x 30 kit (owner, Oct 24 2026) on 14 ft legs, for boat storage (owner, Oct 25: a 12 ft door
-# clears most wake boats with the tower folded and pontoons with the bimini down, and a roll-up wants ~2 ft over it).
-# Its doors are all in its south wall, now a gable end (owner, Oct 28: the front face in the dealer's configurator), so
-# the ridge runs north-south, square to the line: a 12 x 12 roll-up for a boat at the west end, a 10 x 8 at the east
-# end, and the walk door between them, ~1'1" from each. Feet east of the SW corner (the wall is 30 ft wide).
-A_EAVE = 14.0           # ft: the kit's leg height
-A_DOORS = ((7.5, 12.0, 12.0), (23.75, 10.0, 8.0))   # roll-ups: center, width, height; 1'6" and 1'3" of wall at the corners
-WALK_AT = 16.125        # the walk door's center
+# Building A: a common 30 x 30 kit on 11 ft legs (owner, Oct 24 2026; the boat plan's 14 ft legs and 12 x 12 door,
+# Oct 25 - Dec 2, are dropped). Its doors are all in its south wall, a gable end (owner, Oct 28: the front face in the
+# dealer's configurator), so the ridge runs north-south, square to the line: two 10 x 9 roll-ups at 2-12 and 18-28 ft,
+# and the walk door between them at 13.5-16.5. Feet east of the SW corner (the wall is 30 ft wide).
+A_EAVE = 11.0           # ft: the kit's leg height
+A_DOORS = ((7.0, 10.0, 9.0), (23.0, 10.0, 9.0))   # roll-ups: center, width, height; 2 ft of wall at the corners
+WALK_AT = 15.0          # the walk door's center
 # Its paint, from the owner's configurator (Oct 28 2026): burgundy walls, black trim and a black wainscot ~2.5 ft high,
 # light doors. The roof's color isn't shown there: charcoal, assumed.
 A_COLORS = {"wall": "#5b2226", "roof": "#3a3c40", "trim": "#1d1d1f", "wainscot": "#1d1d1f", "wainscot_ft": 2.5, "door": "#d9d6c1"}
@@ -860,8 +859,8 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     obj.obj("house_footprint_survey")
     obj.drape([to_m(p) for p in HOUSE], closed=True)
     building_b = None   # building B is gone from the page (owner, Nov 29 2026); site B was dropped Oct 18
-    # Site A (envelope_plan.py): the building's site since site B was dropped (owner, Oct 18 2026). 30 x 35 ft, a
-    # standard kit size, between the well and the septic pipe, 5 ft inside the line.
+    # Site A (envelope_plan.py): the building's site since site B was dropped (owner, Oct 18 2026): 30 x 30, between the
+    # well and the septic pipe, square to the line and 17 ft inside it, where it costs least (shed_cost.py --place).
     a_m = [to_m(p) for p in SITE_A]
     anw, ane, ase, asw = a_m
     a_len, a_wid = math.dist(asw, ase) / FT, math.dist(asw, anw) / FT   # along the line; across the strip (the span)
@@ -892,10 +891,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                   # is on the side you come from (the drive arrives from the east).
                   "walk_doors": [{"center_ft": WALK_AT, "width_ft": 3.0, "height_ft": 7.0, "hinge": "west"}],
                   "own_aprons": True,   # drawn below, from drive_layout.aprons_a
-                  "mower": {"x_ft": a_wid - MOWER_IN, "y_ft": A_DOORS[1][0]},   # east bay, nose to the door: the west bay is the boat's
-                  # For scale: a 22 ft wake boat on its trailer, backed into the west bay (owner, Oct 25 2026: boat storage).
-                  "boat": {"x_ft": A_DOORS[0][0], "transom_y_ft": 27.5, "hull_ft": 20.5, "platform_ft": 1.5, "beam_ft": 8.5,
-                           "tongue_ft": 5.0}}
+                  "mower": {"x_ft": a_wid - MOWER_IN, "y_ft": A_DOORS[1][0]}}   # east bay, nose to the door
     # Existing drive and front walk, traced from the 1991 plat (front_layout.py, +/-3 ft).
     obj.obj("existing_driveway_1991_plat")
     obj.pad([to_m(p) for p in site(st(*q) for q in EXISTING_DRIVE)], lift=0.05)
@@ -938,8 +934,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     # Building A's retaining wall: segmental block, 12 in deep, just outside the cut's edge wherever the ground there
     # stands more than ~3 in over the cut (by the septic pipe, where the graded slope can't go); its cap course 3 in
     # proud, a buried course below the cut.
-    obj.obj("proposed_retaining_wall")
-    wall_len, wall_max, wall_pts = 0.0, 0.0, []
+    wall_len, wall_max, wall_pts, wall_prisms = 0.0, 0.0, [], []
     ring = cut_poly + cut_poly[:1]
     for e0, e1 in zip(ring, ring[1:]):
         if max(a_yft(*e0), a_yft(*e1)) <= 0.01:   # the open south side
@@ -961,8 +956,12 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
             wall_len += seg / n / FT
             wall_max = max(wall_max, h / FT)
             wall_pts.append(q)
-            obj.prism([p0, p1, (p1[0] + nx * 0.3, p1[1] + ny * 0.3), (p0[0] + nx * 0.3, p0[1] + ny * 0.3)],
-                      cut_level(*q) - 0.15, ground.natural(*q) + 0.08)   # 12 in deep units
+            wall_prisms.append(([p0, p1, (p1[0] + nx * 0.3, p1[1] + ny * 0.3), (p0[0] + nx * 0.3, p0[1] + ny * 0.3)],
+                                cut_level(*q) - 0.15, ground.natural(*q) + 0.08))   # 12 in deep units
+    if wall_prisms:   # none where the graded slope clears the septic pipe's ring all round (the Dec 2 2026 placement)
+        obj.obj("proposed_retaining_wall")
+        for args in wall_prisms:
+            obj.prism(*args)
     # Candelaria Dr (drive_layout.ROAD): very dark asphalt and its white edge lines, drawn straight along the front line
     # (the aerial shows only our frontage; the lots south of us line up with it).
     ts = [ROAD_T[0] + (ROAD_T[1] - ROAD_T[0]) * k / 200 for k in range(201)]   # ~4 ft stations
@@ -1148,7 +1147,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
         check(f"straight service line vs {label}", f"{u:.1f} ft under", "0", "CONFLICT" if u > 0 else "OK",
               "if it runs straight: reroute it in conduit, or sleeve it under the slab; locate it first")
     check("site A vs well", f"{poly_dist(well, SITE_A):.1f} ft", f"{KEEP_OUT:g} ft",
-          "OK" if poly_dist(well, SITE_A) >= KEEP_OUT else "CONFLICT", f"{a_wid:.0f} x {a_len:.0f} ft, 10 ft inside the line")
+          "OK" if poly_dist(well, SITE_A) >= KEEP_OUT else "CONFLICT", f"{a_wid:.0f} x {a_len:.0f} ft, {min(seg_dist(c, RN, FN) for c in SITE_A):.0f} ft inside the line")
     check("site A vs septic pipe", f"{poly_dist(pipe, SITE_A):.1f} ft", f"{KEEP_OUT:g} ft",
           "OK" if poly_dist(pipe, SITE_A) >= KEEP_OUT else "CONFLICT", "the drainfield may run under site A: find it first")
     fp = json.loads((REPO / "site" / "field-points.json").read_text())

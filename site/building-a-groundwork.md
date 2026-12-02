@@ -1,6 +1,7 @@
 # Building A: the groundwork
 
-Nov 2 2026. Two jobs, in this order, before the slab is poured:
+Nov 2 2026; updated Dec 2 2026 for the building without the boat: a 30 × 30 × 11 kit, square to the
+line and 17 ft inside it, on a 5 in slab. Two jobs, in this order, before the slab is poured:
 1. Move the house's buried power line out from under the building.
 2. Build the crushed-rock base the slab sits on. The owner may do this themselves.
 
@@ -13,15 +14,16 @@ Prices are rough Central Texas figures, not local quotes.
 
 ## Before any of it
 
-- **Settle the building.** The angle is still open: drawn turned 22.5°, or square to the line.
-  The size is open too: 30 × 30, or a 24 × 30. The layout, the dig and the base all move with
-  them, so don't stake anything until they're decided.
+- **The building is settled** (owner, Dec 2 2026): 30 × 30 on 11 ft legs, square to the line and
+  17 ft inside it, where it costs least (`shed_cost.py --place`). Don't stake it before the
+  attorney's read on the deed restrictions.
 - **Get the slab's design** from the engineer who stamps the kit's drawings:
   - the base's thickness and how compacted it must be;
   - the thickened edges' size;
   - where the anchors go.
 
-  Everything here assumes a 4 in slab on 4 in of base, with thickened edges at the anchors.
+  Everything here assumes a 5 in slab (owner, Dec 2 2026) on 4 in of base, with thickened edges
+  at the anchors.
 - **The permit.** Travis County's accessory-building permit. Ask the permit desk, (512)
   854-4215, whether the electrical work needs anything from them.
 - **Locate everything that's buried.**
@@ -41,7 +43,7 @@ Prices are rough Central Texas figures, not local quotes.
 
    | Corner | NW | NE | SE | SW |
    |---|---|---|---|---|
-   | Ground over the SW corner (ft, ±0.5) | +0.7 | +2.5 | +0.9 | 0 |
+   | Ground over the SW corner (ft, ±0.5) | +0.9 | +2.2 | +0.6 | 0 |
 
    The dig and the base's thickness hang on these.
 2. **The power line's ends.**
@@ -76,8 +78,8 @@ Prices are rough Central Texas figures, not local quotes.
 
 | Where | What the plan shows | What to do |
 |---|---|---|
-| Building A's boat-door corner (SW) | Zone 7's last rotor, ~3 ft off the corner; the end of its pipe is in the dig and the apron | Before the dig, cut the pipe back ~10 ft and cap it. Move the head south, out of the apron and the boat's way in, on a ¾ in swing joint. Set its arc to throw away from the building |
-| In front of the doors | Zone 6's last rotor, 13 ft out | Re-arc it so it doesn't spray the doors. It's in the lane the boat backs down, so a pop-up head there may get run over |
+| By the building | Zone 7's nearest rotor, ~5 ft off it; ~6 ft of its pipe is in the dig and the aprons | Before the dig, cut the pipe back and cap it. Move the head out of the apron on a ¾ in swing joint. Set its arc to throw away from the building |
+| In front of the doors | Zone 6's nearest rotor, ~15 ft from the building | Re-arc it so it doesn't spray the doors |
 | The power trench, leg 3 | Crosses zone 7's pipe | Find it by hand first, cut it cleanly, and rejoin it once the conduit is in |
 | The power trench, leg 4 | Crosses zones 6 and 5 | The same |
 | The power trench's last ~35 ft, along the house's west wall | Zone 5's pipe, and the controller's wires at the NW corner | Hand-dig that stretch. Keep the controller's wires whole, or mark and splice them in a valve box |
@@ -103,7 +105,7 @@ Prices are rough Central Texas figures, not local quotes.
   Nov 29 2026: this one feeds the add-on; the original house is on a second meter, on its south
   wall, fed overhead from the street.)
 - Drawn straight between those ends, it's 136 ft long, passes 0.6 ft from the well, and runs
-  24 ft under the building. That's 35 ft through the dig, the slab and the aprons.
+  26 ft under the building. That's 37 ft through the dig, the slab and the aprons.
 - The real route bends somewhere, at least round the well, and only the locate will show
   where.
 - **No line can stay under the slab.** The dig and the thickened edges would cut it. A fault
@@ -123,19 +125,20 @@ Prices are rough Central Texas figures, not local quotes.
   |---|---|---|---|---|
   | 1 | the pole (62, 106) | 62, 152 | 46.5 ft | down the back strip, ~4 ft inside the back fence, outside the back-line tree row |
   | 2 | 62, 152 | 78, 159 | 16.8 ft | angling off the fence |
-  | 3 | 78, 159 | the pull box (116, 197) | 54.1 ft | diagonally across, past the building's SW corner |
+  | 3 | 78, 159 | the pull box (116, 197) | 54.1 ft | diagonally across, south of the building's SW corner and its west apron |
   | 4 | the pull box | 172, 199 | 56.0 ft | along the back lawn |
   | 5–7 | 172, 199 | the house's NW corner (182, 170) | 33.3 ft | up along the house's west wall, ~3 ft off it |
 
   It's 207 ft of trench and ~219 ft of conduit, counting the risers. A straight run would be
   136 ft.
 - **What it stays clear of:**
-  - the dig, the slab and the aprons: 10 ft;
+  - the dig, the slab and the aprons: 5.6 ft (the building moved 7 ft south on Dec 2; stake
+    the apron's corner before trenching);
   - the well: 24 ft;
   - the septic pipe: 59 ft;
   - the twin oak: 44 ft.
 
-  About 50 ft of it is under tree canopy. Dig there with the trencher's teeth cutting the roots
+  About 52 ft of it is under tree canopy. Dig there with the trencher's teeth cutting the roots
   cleanly. Hand-dig past any root over 2 in.
 - **One yaupon spot** on the back-line planting plan ends up 3 ft from the trench. Plant it a
   few feet further along its row.
@@ -144,11 +147,11 @@ Prices are rough Central Texas figures, not local quotes.
   - This route has 179° from the pole to the box and 237° from the box to the house, counting
     a 90° bend at each end where the conduit rises.
 - **The building's feeder and a data conduit** share leg 1's trench for 35 ft. Then they branch
-  32 ft east to the building's panel inside its west wall (orange on the map).
+  33 ft east to the building's panel inside its west wall (orange on the map).
   - Lay them only to the edge of the dig, capped and staked.
   - After the dig, extend them under the pad to the panel's stub-up.
 - **Depth:** 24 in of cover over the conduit, so a trench ~27–30 in deep. The code minimum
-  for PVC is 18 in (NEC Table 300.5), but this route crosses the lawn the boat's truck uses,
+  for PVC is 18 in (NEC Table 300.5), but this route crosses lawn a loaded pickup may drive on,
   and a future drive.
 - **The old line:** once the new one is live, it's dead. Cut it back and cap it at both ends,
   and pull it out where the dig uncovers it.
@@ -199,8 +202,8 @@ The shared leg is three conduits side by side, 12 in wide. Dig it with the loade
 excavator's bucket when they're on site for the dig.
 
 Your part comes to ~$1.8–2.2k, with the sprinkler repairs. The electrician's work and the new wire are another ~$2–4k,
-depending on the wire size. The budget now carries $3.5–6k for the whole new run. It was
-$1–2.5k for a spliced detour, which raises the turnkey total from $82k to $85k.
+depending on the wire size. The budget carries $3.5–6k for the whole new run, in the ~$83k
+turnkey total (Dec 2 2026).
 
 ### Steps
 
@@ -247,21 +250,21 @@ $1–2.5k for a spliced detour, which raises the turnkey total from $82k to $85k
 
 - **The slab's top** sits 0.8 ft (9½ in) over the SW corner's natural ground. That corner is
   the lowest, and the doors stay at grade.
-  - **The base's top** is 4 in under that: 0.47 ft (5½ in) over the SW corner's ground.
+  - **The base's top** is 5 in under that: 0.38 ft (4½ in) over the SW corner's ground.
   - **The base's bottom** is at least 4 in under its top.
 - **Strip** 4 in of topsoil and roots off everything the base goes on, plus 1 ft past the
   slab's edges.
 - **The high side is dug down** to the base's bottom. It's deepest at the NE corner, about
-  2.5 ft.
+  2.3 ft.
   - The soil there is Brackett: 10–20 in over soft limestone. Expect to dig into weathered
-    rock in the NE corner, about 0.8 cu yd of it.
+    rock in the NE corner, about 0.7 cu yd of it.
   - A loader's bucket rips weathered rock. A hard ledge needs a mini excavator with a rock
     bucket.
-- **The low side is built up with base.** The base is 4 in thick at the NE side and ~10 in at
+- **The low side is built up with base.** The base is 4 in thick at the NE side and ~8 in at
   the SW corner, where the stripped ground is lowest.
 - **The base runs 1 ft past the slab's edges,** for the forms' stakes: 32 × 32 ft.
 - **The aprons** at the doors get the same 4 in of base under 4 in of concrete. They fall to
-  the lawn: 10% from the 12 × 12 door, 4% from the 10 × 8.
+  the lawn: 10% from the west roll-up, 7% from the east one and the walk door.
 - **The swale** round the north, east and west is 2 ft wide, its floor 0.5 ft under the
   slab's top. The graded slope runs back from it at 2:1 (3:1 also fits, for mowing).
   - A French drain runs under the swale to daylight past the SW corner.
@@ -276,10 +279,10 @@ $1–2.5k for a spliced detour, which raises the turnkey total from $82k to $85k
 
 | | Dig (cu yd, in place) | Base (cu yd, compacted) | Base to order |
 |---|---|---|---|
-| Under the slab (32 × 32 ft) | 28.4 | 14.8 | 31 tons |
-| Under the aprons (267 sq ft) | 5.3 | 3.6 | 7 tons |
-| The swale and its 2:1 slope | 10.2 | | |
-| **In all** | **44** (spread on the lot) | **18.4** | **38 tons** (~3 truckloads) |
+| Under the slab (32 × 32 ft) | 29.0 | 13.9 | 29 tons |
+| Under the aprons (266 sq ft) | 4.5 | 3.8 | 8 tons |
+| The swale and its 2:1 slope | 9.2 | | |
+| **In all** | **43** (spread on the lot) | **17.7** | **37 tons** (~3 truckloads) |
 
 - **Ordering:** 1.9 tons per compacted cu yd, plus 10%.
 - **Where the spoil goes:** spread it on the lot, but not on the drainfield, in the septic
@@ -289,7 +292,7 @@ $1–2.5k for a spliced detour, which raises the turnkey total from $82k to $85k
 
 | Item | Quantity | Rough cost |
 |---|---|---|
-| Crushed limestone base, delivered | 38 tons | ~$1.1–1.7k ($30–45/ton) |
+| Crushed limestone base, delivered | 37 tons | ~$1.1–1.7k ($30–45/ton) |
 | Washed ¾ in crushed stone (#57), for the drain | ~4 tons | ~$150–250 |
 | 4 in drain pipe: perforated (SDR 35 PVC, or corrugated with a sock) and solid, with two or three 45° bends, a cleanout and a pop-up outlet | 64 ft perforated, 77 ft solid | ~$250–450 |
 | Non-woven filter fabric, 4 ft wide | 100 ft roll | ~$60–100 |
@@ -321,10 +324,10 @@ contractor, plus whatever the concrete crew charges for the base.
 
    | Corner | Along the line from the NW pin | Square in from the line | To the well | To the septic pipe |
    |---|---|---|---|---|
-   | NW | 38.0 ft | 21.6 ft | 12.4 ft | 49.8 ft |
-   | NE | 65.8 | 10.2 | 35.5 | 20.3 |
-   | SE (door side) | 77.2 | 37.9 | 53.6 | 31.1 |
-   | SW (door side, low corner) | 49.5 | 49.3 | 42.0 | 55.1 |
+   | NW | 42.1 ft | 17.0 ft | 12.8 ft | 44.8 ft |
+   | NE | 72.1 | 17.0 | 42.1 | 16.5 |
+   | SE (door side) | 72.1 | 47.0 | 54.5 | 41.4 |
+   | SW (door side, low corner) | 42.1 | 47.0 | 36.9 | 58.7 |
 
 3. **Set batter boards** 4 ft outside each corner, and string the slab's edges from them. They
    bring the corners back after the dig takes the stakes out.
@@ -335,14 +338,14 @@ contractor, plus whatever the concrete crew charges for the base.
    | Target | Over the SW corner's natural ground |
    |---|---|
    | The slab's top | +0.80 ft (9½ in) |
-   | The base's top | +0.47 ft (5½ in) |
-   | The base's bottom (the dig's floor) | +0.13 ft (1½ in), or lower where stripping goes deeper |
+   | The base's top | +0.38 ft (4½ in) |
+   | The base's bottom (the dig's floor) | +0.05 ft (½ in), or lower where stripping goes deeper |
    | The swale's floor | +0.30 ft |
 
 **Dig**
 
-5. **Move zone 7's end.** Cap the sprinkler pipe ~10 ft short of the building's SW corner, and
-   move the head out of the apron (see "The sprinklers in the way").
+5. **Move zone 7's end.** Cap the sprinkler pipe short of the dig, and move its nearest head out
+   of the apron (see "The sprinklers in the way").
 6. **Clear and strip** 4 in of topsoil and roots over the pad, 1 ft past it, and the aprons.
    Stockpile the topsoil.
 7. **Dig the high side** to the base's bottom, checking with the laser every few feet.

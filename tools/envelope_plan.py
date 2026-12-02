@@ -59,12 +59,20 @@ def line_rect(x0: float, length: float, depth: float, inset: float = 0.0):
 # Back on a slab dug into the high side (owner, Oct 24 2026), it moved 3 ft west and 5 ft south: 10 ft off the
 # surveyed line, so the cut on the north can be a graded slope rather than a wall, and 13.4 ft from the septic pipe
 # (was 10.3); the well is 12.3 ft off.
-SITE_A_SQUARE = line_rect(98.6 + 2 * ALONG[0], 30, 30, inset=5.0)
-# Turned 22.5 degrees counter-clockwise about its middle, the doors toward the SSE, and moved straight off the line
-# until 10 ft clear of it, the well and the septic pipe (Oct 31 2026, drawn for the owner to see; tow_plan.py found a
-# boat can then drive out in one move). A_TURN = 0 puts it back square to the line.
-A_TURN = 22.5      # degrees, counter-clockwise seen from above
-A_SHIFT = 4.75     # ft off the line, into the lot (tow_plan.place_a finds it)
+SITE_A_BOAT_SQUARE = line_rect(98.6 + 2 * ALONG[0], 30, 30, inset=5.0)
+# For the boat (Oct 31 2026): turned 22.5 degrees counter-clockwise about its middle, the doors toward the SSE, and moved
+# straight off the line until 10 ft clear of it, the well and the septic pipe (tow_plan.py found a boat can then drive
+# out in one move). The boat plan is dropped (owner, Dec 2 2026): these stay for tow_plan.py, as the record.
+A_TURN_BOAT = 22.5      # degrees, counter-clockwise seen from above
+A_SHIFT_BOAT = 4.75     # ft off the line, into the lot (tow_plan.place_a finds it)
+# The retreat (owner, Dec 2 2026): no boat; the 30 x 30 x 11 kit back square to the line, at the station along the
+# strip (A_X0, the NW corner's foot on the setback line, site x) and the inset (ft inside the setback line: 5 is 10 ft
+# off the surveyed line) where it costs least, on its 5 in slab (shed_cost.py --place finds them).
+A_X0 = 100.0      # 7 ft south and ~0.5 ft west of the boat plan's square site (Dec 2 2026): within $250 of the cheapest
+A_INSET = 12.0    # placement, with no block wall by the septic pipe and the most room to the well (12.8 ft) and pipe
+SITE_A_SQUARE = line_rect(A_X0, 30, 30, inset=A_INSET)
+A_TURN = 0.0
+A_SHIFT = 0.0
 
 
 def turned(corners, turn: float, shift: float):

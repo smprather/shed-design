@@ -48,7 +48,7 @@ IRRIGATION = REPO / "site" / "irrigation-2017.json"   # the sprinklers, from the
 BLUE = (90, 170, 255)
 VIEW = (40, 88, 200, 212)
 SIZE = 30.0          # ft: the 30 x 30 kit
-SLAB = 4 / 12        # ft: the slab
+SLAB = 5 / 12        # ft: the slab (5 in, owner, Dec 2 2026)
 BASE = 4 / 12        # ft: crushed base under the slab at its thinnest (drive_layout.SLAB_SECTION = SLAB + BASE)
 STRIP = 4 / 12       # ft of topsoil and roots stripped off everything the base goes on
 PAD_OVER = 1.0       # ft: the base runs this far past the slab's edges, for the forms' stakes

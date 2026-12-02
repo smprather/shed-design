@@ -15,8 +15,8 @@ The layout:
   south rooms' front);
 - subsurface drip dispersal, which can run under the outer parts of the crowns (installed shallow, by hand near
   roots), clear of the trunks (12 ft; 20 ft for the two big lawn oaks), 5 ft in from the lot lines, 5 ft off the house
-  in front and 10 ft in back, off the drive (2 ft), the deck (5 ft), the boat's tow paths (their swept areas with
-  margin), the back-line tree rows and the well's 100 ft:
+  in front and 10 ft in back, off the drive (2 ft), the deck (5 ft), the back-line tree rows and the well's 100 ft
+  (they were drawn clear of the boat's tow paths too, before the boat plan was dropped, Dec 2 2026):
   - zone A, the front's south strip, south of loop D's south leg;
   - zones B1 and B2, the back lawn's south half;
 - a pressure line from the pump tank to the zones, along the south side yard.
@@ -68,10 +68,9 @@ def main(print_zones: bool) -> None:
     from shapely.geometry import Point, Polygon, box
     from shapely.ops import unary_union
 
-    import tow_plan as tp
     from drive_layout import layout
     from drive_plan import SurveyFrame, trees
-    from envelope_plan import A_TURN
+    from envelope_plan import SITE_A
     from house_layout import DECK, DECK2
     from plan3d import Frame, field_features
     from site_plan import HOUSE_ST, PARCEL
@@ -79,13 +78,7 @@ def main(print_zones: bool) -> None:
     sf, to_m = SurveyFrame(), Frame()
     pipe, _, well = field_features()
     pipe, well = sf.from_site(pipe), sf.from_site(well)
-    corners, _ = tp.place_a(sf, A_TURN, pipe, well)
-    L = layout(corners)
-    margin, program = tp.EXITS[A_TURN]
-    phases = tp.moves(tp.TRUCKS["half"], 1 / tp.R_PLAN, L["A"], program)
-    for ph in phases:
-        ph.swept(tp.TRUCKS["half"])
-    tow = unary_union([ph.rig.buffer(margin) for ph in phases])
+    L = layout([sf.from_site(p) for p in SITE_A])   # the boat and its tow paths are gone (owner, Dec 2 2026)
     lot = Polygon([sf.from_site(p) for p in PARCEL])
     house = Polygon(HOUSE_ST)
     deck = unary_union([box(DECK[0], DECK[2], DECK[1], DECK[3]), box(DECK2[0], DECK2[2], DECK2[1], DECK2[3])])
@@ -97,7 +90,7 @@ def main(print_zones: bool) -> None:
                           Point(well).buffer(WELL_CLEAR), tanks.buffer(5), box(250 - 28, -10, 260, 200)])   # tree rows
     inset = lot.buffer(-5)
     front = box(-10, -10, 56.7, 400).intersection(inset).difference(common).difference(house.buffer(5))
-    back = box(100.8, 0, 250, 110).intersection(inset).difference(common).difference(house.buffer(10)).difference(tow)
+    back = box(100.8, 0, 250, 110).intersection(inset).difference(common).difference(house.buffer(10))
     rows = []
     for name, g in (("front, open", front), ("back-south, open", back)):
         pieces = sorted(getattr(g, "geoms", [g]), key=lambda p: -p.area)
@@ -116,7 +109,7 @@ def main(print_zones: bool) -> None:
                      "pieces over 100 sq ft": f"{min(Point(p).distance(Point(well)) for p in poly):.0f} ft from the well at its nearest"})
     total = sum(area(p) - sum(area(h) for h in hs) for p, hs in DRIP_ZONES.values())
     with pl.Config(tbl_hide_dataframe_shape=True, tbl_hide_column_data_types=True, fmt_str_lengths=120, tbl_width_chars=200):
-        click.echo("Open ground for a drip field (clear of trunks, the drive, the deck, the tow paths, the well's 100 ft, "
+        click.echo("Open ground for a drip field (clear of trunks, the drive, the deck, the well's 100 ft, "
                    "the back-line tree rows; 5 ft in from the lot lines)")
         click.echo(pl.DataFrame(rows))
         need = [{"design flow (gal/day)": f"{q:g}", **{f"at {r:g} gal/sq ft/day": f"{q / r:,.0f}" for r in RATES}} for q in FLOWS]

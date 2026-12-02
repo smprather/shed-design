@@ -7,9 +7,10 @@
 Tube frame only: the owner ruled out red-iron (Oct 18 2026; see site/notes.md, "Tube frame or red-iron").
 
 The building is a common 30 x 30 kit (owner, Oct 24 2026): 30 ft wide, the most common shop span, across the strip,
-30 ft along it, on 14 ft legs so it can store a boat (owner, Oct 25 2026). Its doors are all in the south wall, a gable
-end (owner, Oct 28 2026): a 12 x 12 roll-up for a boat on its trailer, a 10 x 8 roll-up, and the walk door between
-them. Dealer listings put 14 ft legs ~6-9% over 12 ft ones on a kit's price; the bigger roll-ups add ~$1-2k.
+30 ft along it, on 11 ft legs. Its doors are all in the south wall, a gable end (owner, Oct 28 2026): two 10 x 9
+roll-ups and the walk door between them. The boat plan (14 ft legs, a 12 x 12 door, Oct 25 - Dec 2 2026) is dropped:
+too expensive and too risky (owner, Dec 2 2026), and the building is back square to the line at site A, placed for the
+least cost (`--place` searches it; envelope_plan.A_X0 and A_INSET hold the answer). The slab is 5 in (owner, Dec 2).
 
 It stands on a concrete slab dug into its high side (owner, Oct 24 2026: back to concrete, the costs down; it was
 on pier and beam that morning, at ~$85k). The ground under it rises ~2.9 ft to the NE corner, but its door (south)
@@ -53,24 +54,31 @@ import math
 
 import polars as pl
 import rich_click as click
+import numpy as np
 from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import unary_union
 
 from drive_layout import CUT_SLOPE, SLAB_OVER_LOW, SLAB_SECTION, SWALE, SWALE_DROP, aprons_a
-from envelope_plan import FN, RN, SITE_A
-from plan3d import FT, KEEP_OUT, TERRAIN, Frame, Terrain, field_features
+from envelope_plan import A_INSET, A_X0, FN, RN, SITE_A, line_rect
+from plan3d import CANOPY, FT, KEEP_OUT, TERRAIN, Canopy, Frame, Terrain, field_features
 
 LENGTH = DEPTH = 30.0   # ft: the 30 x 30 kit
-EAVE = 14.0
+EAVE = 11.0
 SOIL = 1.5              # ft of soil over soft rock (Brackett: 10-20 in)
-APPROACH = 0.10         # the steepest fall from a door down to the lawn, for the mower and a boat trailer
+APPROACH = 0.10         # the steepest fall from a door down to the lawn, for the mower
 STEM_FROM = 1.0         # ft of fill at a slab edge past which it takes a stem wall, not a thickened edge
 PITCH = 3 / 12          # the kit's roof
-DOORS = 12 * 12 + 10 * 8 + 3 * 7   # sq ft of wall the two roll-ups and the walk door take
+DOORS = 2 * 10 * 9 + 3 * 7   # sq ft of wall the two roll-ups and the walk door take
+SILL_MIN = 0.15         # ft: each roll-up's sill at least this far over the ground at the wall, so rain runs away
+CROWN_MIN = 2.5         # m: canopy at least this tall counts as a tree to take out
+CLEAR_PAD = 3.0         # ft round the slab and the aprons that's cleared for the forms, the swale and the crews
+TIE = 250               # dollars: placements within this of the cheapest count as tied
 POLE_M = (22.6, -1.0)   # plan m: the meter pole at the NW fence corner (electric_meter_pole in property_total_plan.jsonc)
 
 # (low, high) dollars, and the unit.
 PRICES = {
     "prep": ((1500, 3500), "lot", "Site prep: clear, strip the topsoil, lay out"),
+    "trees": ((2, 5), "sq ft of crown", "Trees taken out where the cut, slab and aprons go, and 3 ft round them (2017 lidar canopy)"),
     "locate": ((300, 600), "lot", "Locate the buried service line (private locator)"),
     "permits": ((1500, 4000), "lot", "Permits and plans: county permit, septic (OSSF) review, the slab's engineer"),
     "access": ((1500, 4000), "lot", "Access, no drive yet: a line pump on the old drive for each pour, mats over lawn and oak roots"),
@@ -81,9 +89,10 @@ PRICES = {
     "wall": ((20, 40), "sq ft of face", "Segmental-block wall where the slope can't go (by the septic pipe), base course and cap"),
     "stem": ((70, 140), "ft", "Stem walls where the fill is deep: the slab's edges, the ramps' sides"),
     "drain": ((1500, 3000), "lot", "Swale round the cut sides, a French drain to daylight on the low side, gutters piped away"),
-    "slab": ((6, 10), "sq ft", "Slab: 4 in, rebar, thickened edges at the kit's anchors, vapor barrier"),
+    "slab": ((6.6, 10.8), "sq ft", "Slab: 5 in, 4,000 psi, #3 rebar at 18 in each way on chairs, thickened edges at the kit's anchors, "
+                                  "vapor barrier, saw cuts at ~10 ft"),
     "apron": ((8, 13), "sq ft", "Concrete aprons and ramps at the doors, on base, falling to the lawn"),
-    "tube": ((17, 29), "sq ft", "Building, installed: tube frame, 14 ft legs, end-wall roll-ups 12 x 12 and 10 x 8, the kit's walk door"),
+    "tube": ((15, 26), "sq ft", "Building, installed: tube frame, 11 ft legs, two 10 x 9 roll-ups in the south gable end, the kit's walk door"),
     "walk_door": ((1500, 3000), "lot", "Walk door upgrade, net of the kit door: 3070 hollow metal, welded frame, continuous hinge, "
                                       "Grade 1 lever and deadbolt, closer, stop, seals"),
     # insulation, the high-grade kind
@@ -97,11 +106,11 @@ PRICES = {
     "panel": ((1200, 2500), "lot", "100 A main-breaker panel in the building, two ground rods"),
     "wiring": ((5000, 9000), "lot", "Wiring in EMT on the frame: LED shop lights, GFCI outlets every ~6 ft, three 240 V circuits, outside lights"),
     # options, and the cheaper insulation
-    "doors_insulated": ((3500, 6500), "lot", "Option: insulated sectional doors, 12 x 12 and 10 x 8, in place of the roll-ups"),
+    "doors_insulated": ((3000, 6000), "lot", "Option: insulated sectional doors, two 10 x 9, in place of the roll-ups"),
     "minisplit": ((4000, 7500), "lot", "Option: a ductless mini-split, 1.5-2 tons, on one of the 240 V circuits"),
     "fiberglass": ((1.25, 2.5), "sq ft of wall and roof", "Instead of the foam and its barrier: dealer-installed fiberglass blanket, R-13 walls, R-19 roof"),
 }
-SITE = ("prep", "locate", "permits", "access")
+SITE = ("prep", "trees", "locate", "permits", "access")
 FOUNDATION = ("soil", "rock", "fill", "slope", "wall", "stem", "drain", "slab", "apron")
 BUILDING = ("tube", "walk_door")
 INSULATION = ("foam_walls", "foam_roof", "barrier")
@@ -110,6 +119,25 @@ REROUTE = ("reroute",)
 OPTIONS = ("doors_insulated", "minisplit")
 CONTINGENCY = 0.10
 Z80 = 1.2816  # half-width of an 80% band, in standard deviations
+
+
+_CANOPY = []
+
+
+def crown_area(to_m: Frame, zone: Polygon) -> float:
+    """Sq ft of standing canopy at least CROWN_MIN tall inside a zone (site ft), from the 1 m lidar canopy grid."""
+    if not _CANOPY:
+        _CANOPY.append(Canopy() if CANOPY.exists() else None)
+    c = _CANOPY[0]
+    if c is None:
+        return 0.0
+    import shapely
+    pm = Polygon([to_m(p) for p in zone.exterior.coords])
+    x0, y0, x1, y1 = pm.bounds
+    c = c.crop(x0 - 1, y0 - 1, x1 + 1, y1 + 1)
+    xx, yy = np.meshgrid(c.x0 + 0.5 + np.arange(c.nx), c.y0 + 0.5 + np.arange(c.ny))
+    hit = shapely.contains_xy(pm, xx, yy) & (c.h >= CROWN_MIN)
+    return float(hit.sum()) / FT ** 2
 
 
 def site_quantities(ground: Terrain, to_m: Frame, level: float, soil: float = SOIL,
@@ -172,12 +200,13 @@ def site_quantities(ground: Terrain, to_m: Frame, level: float, soil: float = SO
     # The aprons (drive_layout.aprons_a), lengthened into ramps where the doors stand high: each falls from the sill to
     # the lawn at APPROACH at most; the base under them is filled up from the ground, and a ramp's sides take stem walls
     # where it stands more than STEM_FROM over the ground.
-    q["sills"], q["runs"], q["falls"] = [], [], []
+    q["sills"], q["runs"], q["falls"], q["falls_raw"] = [], [], [], []
     for (x0, _), (x1, _), (_, y1), _ in aprons_a(LENGTH):
         xc = (x0 + x1) / 2
         run = -y1
         while run < 60 and top - APPROACH * run > g(xc, -run) + 0.05:
             run += 0.5
+        q["falls_raw"].append((top - g(xc, -run)) / run)
         fall = max((top - g(xc, -run)) / run, 0.01)
         q["sills"].append(top - g(xc, 0))
         q["runs"].append(run)
@@ -189,6 +218,11 @@ def site_quantities(ground: Terrain, to_m: Frame, level: float, soil: float = SO
             q["fill"] += max(dz, 0) * 0.5 * (x1 - x0) / 27
             if dz + SLAB_SECTION > STEM_FROM:
                 q["stem"] += 2 * 0.5
+    # The trees: standing canopy over the slab, the cut's slopes and the aprons, and CLEAR_PAD round them, comes out.
+    reach = max(CLEAR_PAD, SWALE + CUT_SLOPE * q["h_max"]) if q["h_max"] > 0.25 else CLEAR_PAD
+    zone = Polygon(corners).buffer(reach, join_style=2).union(
+        unary_union([Polygon([at(x, y) for x, y in a]) for a in aprons_a(LENGTH)]).buffer(CLEAR_PAD, join_style=2))
+    q["trees"] = crown_area(to_m, zone)
     q["pipe"] = Polygon(corners).distance(Point(pipe))
     q["well"] = Polygon(corners).distance(Point(well))
     # The feeder: from the meter pole to the panel inside the building's west wall, a fifth longer than straight for the
@@ -202,7 +236,7 @@ def estimate(q: dict) -> tuple[list[dict], dict]:
     area = LENGTH * DEPTH
     walls = 2 * (LENGTH + DEPTH) * EAVE + DEPTH * DEPTH / 2 * PITCH - DOORS   # the gable ends' triangles; less the doors
     roof = area / math.cos(math.atan(PITCH))
-    qty = {**{k: q[k] for k in FOUNDATION}, "prep": 1, "locate": 1, "permits": 1, "access": 1, "tube": area, "walk_door": 1,
+    qty = {**{k: q[k] for k in FOUNDATION}, "prep": 1, "trees": q.get("trees", 0.0), "locate": 1, "permits": 1, "access": 1, "tube": area, "walk_door": 1,
            "foam_walls": walls, "foam_roof": roof, "barrier": walls + roof, "reroute": 1, "pole": 1, "feeder": q["feeder"],
            "panel": 1, "wiring": 1, "doors_insulated": 1, "minisplit": 1, "fiberglass": walls + roof}
     rows, sums = [], {}
@@ -227,13 +261,95 @@ def estimate(q: dict) -> tuple[list[dict], dict]:
     return rows, totals
 
 
+def place(ground: Terrain, to_m: Frame, soil: float, x0s, insets, levels) -> list[dict]:
+    """Price building A square to the line at each NW-corner station `x0s` (site x on the setback line), `insets` (ft
+    inside the setback line, so 5 is 10 ft off the surveyed line) and slab level (ft over the SW corner's ground), and
+    return the placements that keep it 10 ft from the septic pipe and the well, with every door's sill over the ground
+    and its apron falling away, cheapest first."""
+    pipe, _, well = field_features()
+    nat = ground.natural
+    rows = []
+    try:
+        for x0 in x0s:
+            for inset in insets:
+                corners = line_rect(x0, LENGTH, DEPTH, inset=inset)
+                fp = Polygon(corners)
+                if fp.distance(Point(pipe)) < KEEP_OUT or fp.distance(Point(well)) < KEEP_OUT:
+                    continue
+                cache: dict = {}
+
+                def cached(x, y, cache=cache):
+                    k = (round(x, 4), round(y, 4))
+                    if k not in cache:
+                        cache[k] = nat(x, y)
+                    return cache[k]
+                ground.natural = cached   # the same ground points at every level: sample them once
+                for lev in levels:
+                    q = site_quantities(ground, to_m, lev, soil, corners)
+                    if min(q["sills"]) < SILL_MIN or min(q["falls_raw"]) < 0.01:
+                        continue
+                    _, t = estimate(q)
+                    rows.append({"x0": round(x0, 2), "inset": inset, "level": round(lev, 2), "likely": t["likely"][0],
+                                 "foundation": t["foundation"][0], "feeder": q["feeder"], "trees": q["trees"],
+                                 "dig": q["soil"] + q["rock"], "fill": q["fill"], "wall": q["wall_len"], "stem": q["stem"],
+                                 "sills": min(q["sills"]), "pipe": q["pipe"], "well": q["well"]})
+    finally:
+        del ground.natural   # back to the class's method
+    return sorted(rows, key=lambda r: r["likely"])
+
+
+def search(ground: Terrain, to_m: Frame, soil: float) -> None:
+    """Coarse, then fine: the cheapest placements, and the plan's for comparison."""
+    k = lambda v: f"${v / 1000:,.1f}k"  # noqa: E731
+    levels = [0.1 * i for i in range(2, 21)]
+    coarse = place(ground, to_m, soil, [80.0 + 2 * i for i in range(20)], [5.0 + i for i in range(0, 9)], levels)
+    b = coarse[0]
+    fine = place(ground, to_m, soil, [b["x0"] + 0.5 * i for i in range(-4, 5)],
+                 [max(5.0, b["inset"] + 0.5 * i) for i in range(-2, 3)], [b["level"] + 0.05 * i for i in range(-3, 4)])
+    best = fine[0]
+    plan = place(ground, to_m, soil, [A_X0], [A_INSET], levels)
+    seen, out = set(), []
+    for r in fine + coarse:
+        key = (r["x0"], r["inset"])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(r)
+        if len(out) == 8:
+            break
+    rows = [{"x0 (NW, site x)": r["x0"], "inset (ft)": r["inset"], "off the line (ft)": r["inset"] + 5, "slab over SW (ft)": r["level"],
+             "dig / fill (cu yd)": f"{r['dig']:.0f} / {r['fill']:.0f}", "wall / stem (ft)": f"{r['wall']:.0f} / {r['stem']:.0f}",
+             "trees (sq ft of crown)": round(r["trees"]), "feeder (ft)": r["feeder"], "pipe / well (ft)": f"{r['pipe']:.1f} / {r['well']:.1f}",
+             "foundation": k(r["foundation"]), "turnkey, likely": k(r["likely"])} for r in out]
+    cfg = dict(tbl_hide_dataframe_shape=True, tbl_hide_column_data_types=True, fmt_str_lengths=40, tbl_width_chars=240, tbl_rows=-1,
+               tbl_cols=-1)
+    click.echo(f"{len(coarse) + len(fine)} placements priced (square to the line; 10 ft from the pipe and the well; sills {SILL_MIN} ft over the "
+               "ground, aprons falling away). The cheapest distinct ones:")
+    with pl.Config(**cfg):
+        click.echo(pl.DataFrame(rows))
+    # Within TIE of the cheapest is a tie (the lidar's +/-0.5 ft moves more than that): of those, the one with the most
+    # room to the well and the septic pipe.
+    pick = max((r for r in fine + coarse if r["likely"] <= best["likely"] + TIE), key=lambda r: min(r["pipe"], r["well"]))
+    if plan:
+        p = plan[0]
+        click.echo(f"\nThe plan (envelope_plan A_X0 {A_X0:.2f}, A_INSET {A_INSET}) at its best level, {p['level']:.2f} ft: {k(p['likely'])}; "
+                   f"the cheapest, {k(best['likely'])}, saves {k(p['likely'] - best['likely'])}.")
+    click.echo(f"Cheapest: A_X0 = {best['x0']}, A_INSET = {best['inset']}, SLAB_OVER_LOW = {best['level']:.2f}. Within ${TIE} of it, the most "
+               f"room to the well and the pipe: A_X0 = {pick['x0']}, A_INSET = {pick['inset']}, SLAB_OVER_LOW = {pick['level']:.2f} "
+               f"({k(pick['likely'])}; pipe {pick['pipe']:.1f} ft, well {pick['well']:.1f} ft).")
+
+
 @click.command()
 @click.option("--level", default=SLAB_OVER_LOW, show_default=True, help="The slab's top over the SW corner's ground (ft).")
 @click.option("--soil", default=SOIL, show_default=True, help="Ft of soil over the soft rock; deeper cut is priced as rock.")
 @click.option("--detail/--no-detail", default=True, show_default=True, help="Print the line items.")
-def main(level: float, soil: float, detail: bool) -> None:
+@click.option("--place", is_flag=True, help="Search the placement along the strip, off the line, and the slab's level for the least cost.")
+def main(level: float, soil: float, detail: bool, place: bool) -> None:
     """Price the building at site A, turnkey, on a slab dug into its high side, and the other ways to set the slab."""
     ground, to_m = Terrain(TERRAIN), Frame()
+    if place:
+        search(ground, to_m, soil)
+        return
     k = lambda v: f"${v / 1000:,.0f}k"  # noqa: E731
     fmt = lambda t: f"{k(t[0])} ({k(t[1])}-{k(t[2])})"  # noqa: E731
     cfg = dict(tbl_hide_dataframe_shape=True, tbl_hide_column_data_types=True, fmt_str_lengths=95, tbl_width_chars=170,

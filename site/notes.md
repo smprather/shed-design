@@ -2819,6 +2819,8 @@ the tables below.
 
 ### Boat storage: 12 ft doors on 14 ft legs (owner, Oct 25 2026)
 
+*Superseded Dec 2 2026: the boat plan is dropped ("The retreat", below).*
+
 - **The owner's call:** "The ability to store a boat is a big add-on to a house in 78737.
   What's the recommended door height, and can you find a shed kit matching those specs?"
 - **Door height: 12 ft.**
@@ -3139,6 +3141,8 @@ the tables below.
 
 ### Towing the boat in and out (owner's question, Oct 30 2026; `tools/tow_plan.py`)
 
+*Superseded Dec 2 2026: the boat plan is dropped ("The retreat", below).*
+
 - **The ask:**
   - In: from the street into the back yard, a left turn (no jackknife) that lines the boat up
     on the garage door, then straight back in.
@@ -3265,6 +3269,8 @@ the tables below.
   - [TCEQ RG-347: a landowner's guide to plugging abandoned wells](https://www.tceq.texas.gov/downloads/publications/rg/landowners-guide-to-plugging-abandoned-water-wells-rg-347.pdf)
 
 ### Building A turned 22.5°, drawn (owner, Oct 31 2026)
+
+*Superseded Dec 2 2026: the boat plan is dropped ("The retreat", below).*
 
 - **The owner's call:** "let's go ahead and see what the rotation looks like." Not settled:
   the family has a say.
@@ -4421,6 +4427,8 @@ proposal to test, not a design.
 
 ### Site A2: the building moved east, doors to Candelaria, if the septic moves (owner, Nov 29 2026)
 
+*Site A2 is dropped with the boat plan (Dec 2 2026; "The retreat", below).*
+
 The owner's "big swing": with the septic system replaced in the front yard (septic_layout.py), redo
 the building's placement, as close to the trees as it can get, square to the property line again,
 its doors facing Candelaria, and its aprons big enough for a pickup to park on to hitch or unhitch
@@ -4481,6 +4489,8 @@ the boat's trailer. Site A stays the plan of record; A2 is a study beside it (`t
   rerouted; the attorney's read.
 
 ### What building A adds at resale, at site A2 (owner's question, Dec 2 2026)
+
+*Site A2 is dropped with the boat plan (Dec 2 2026; "The retreat", below).*
 
 A rough estimate, not an appraisal: no paired sales of homes with shops were pulled. ±50%.
 
@@ -4591,6 +4601,94 @@ assumed. Rough planning prices for Austin, 2026, not quotes.
 - Sources: Eveon Containers and Conexwest (Austin container prices); Eversafe and Keens (24 × 30
   steel buildings); AA Metal Buildings' Texas price guide ($24–40 per sq ft installed shell);
   the Oct 18 portable-barn note's dealers; Tuff Shed cost guides (latestcost.com, weak).
+
+### The retreat: no boat; building A back at site A, square, placed for least cost, on a 5 in slab (owner, Dec 2 2026)
+
+- **The owner's words:** "the boat plan is just too expensive and too risky. let's plan a retreat. let's redesign
+  back at the original location. i do want to eat the expense of a concrete slab though. do the placement again,
+  optimizing for minimum cost. how do you feel about a 5" slab instead of the minimum 4"?"
+- **Dropped:** the boat plan (14 ft legs, the 12 × 12 door, the 22.5° turn and the tow paths; Oct 25 – Dec 2) and
+  site A2 (Nov 29). Their tools stay as the record: `tow_plan.py` runs on the boat plan's site
+  (`envelope_plan.SITE_A_BOAT_SQUARE`, `A_TURN_BOAT`), `site_a2.py` on `SITE_A2`. `septic_layout.py` no longer keeps
+  its drip zones off the tow paths.
+- **The building:**
+  - the common 30 × 30 tube-frame kit on 11 ft legs, as on Oct 24 (the ridge ~14.75 ft up at 3:12);
+  - in the south gable end: two 10 × 9 roll-ups, 2–12 and 18–28 ft from the SW corner, and the commercial walk door
+    between them (13.5–16.5). A 9 ft door on 11 ft legs leaves ~2 ft over it for the coil and header, about the
+    largest an 11 ft leg takes (as on Oct 24); 10 ft wide takes a pickup, the mower and a utility trailer;
+  - square to the line, the doors south; burgundy with black trim and wainscot, as drawn.
+- **A 5 in slab, not 4: yes.**
+  - The code's minimum is 3.5 in (IRC R506.1); 4 in is the trade's habit for a garage.
+  - 5 in costs ~2.8 cu yd more concrete over 900 sq ft: ~$0.5–0.7k, under 1% of the job. The model's slab line is
+    now $6.6–10.8 a sq ft (it was $6–10 for 4 in).
+  - It's ~1.5× as strong in bending (strength goes with the thickness squared) and ~2× as stiff (cubed). That's
+    margin for point loads (a jack stand, a trailer's tongue jack, a loaded pickup's tire at the door) and for
+    this subgrade, which is mixed: the NE corner is cut toward the soft rock and the SW is on soil, so a thicker
+    slab bridges the soft spots better.
+  - What matters more than the extra inch, and goes in the spec: a compacted crushed-limestone base, proof-rolled;
+    #3 rebar at 18 in each way **on chairs**, not walked down to the bottom; 4,000 psi, no water added at the truck;
+    thickened edges at the kit's anchors; saw cuts within ~12 hours on a 10 ft grid (joints at 24–36× the thickness:
+    10–15 ft for 5 in), so 3 × 3 panels; 7 days of wet cure or a curing compound.
+  - 6 in only for heavy trucks or a two-post lift, and an 11 ft leg doesn't take a lift.
+- **The placement search** (`shed_cost.py --place`; it takes a few minutes):
+  - Square to the line; the NW corner's station along the strip, site x 80–118 ft; 10–18 ft off the surveyed line;
+    the slab's top 0.2–2.0 ft over the SW corner's ground. Then a fine pass round the best: 0.5 ft steps, the level
+    in 0.05.
+  - Each priced turnkey with the same model: the dig, base, fill, graded slope, block wall, stem walls, aprons, the
+    trees taken out (the lidar canopy ≥ 2.5 m within 3 ft of the cut, slab and aprons, now priced at $2–5 a sq ft
+    of crown) and the feeder's length.
+  - Under the keep-outs: 10 ft from the septic pipe and the well; each roll-up's sill ≥ 0.15 ft over the ground at
+    the wall; the aprons falling away from the doors.
+  - **The cost is flat:** placements from ~2 ft west to ~7 ft south of the old spot all price within ~$1k. Moving
+    south, off the high ground by the line, the cut and the block wall shrink, while the trees taken out and the
+    feeder grow; they about cancel.
+    - The old spot (the boat plan's square site, 10 ft off the line), with this building: $83.9k.
+    - The cheapest: $83.0k (site x 98, 15 ft off the line, the slab 0.9 ft over SW), but the well is ~10.2 ft off,
+      right on its keep-out.
+    - **Chosen:** of those within $250 of the cheapest, the one with the most room to the well and the pipe:
+      `A_X0 = 100`, `A_INSET = 12` (17 ft off the surveyed line), the slab's top 0.8 ft over the SW corner, $83.2k.
+- **Where it stands** (from the surveyed line and the 2017 lidar at 1 m, ±0.5 ft in level; to be staked from pins):
+  - 17 ft off the surveyed line (12 ft inside the 5 ft setback); ~7 ft south and ~0.5 ft west of the old square
+    site;
+  - 16.5 ft from the septic access pipe, so **no block wall**; 12.8 ft from the well; 41 ft from the meter pole (a
+    55 ft feeder);
+  - the ground over the SW corner's: NW +0.9, NE +2.2, SE +0.6 ft. The slab's top 0.8 ft over SW; the NE corner cut
+    1.4 ft (2.1 to the base's bottom; was 2.1 and 2.7 at the old spot); door sills 0.7 ft (west) and 0.4 ft (east)
+    over the ground at the wall;
+  - dig 33 cu yd of soil, little or no rock (with 1.5 ft of soil); no fill; ~70 ft of graded slope; no wall, no stem
+    walls;
+  - the aprons: 8 ft at the west roll-up, falling ~10%, and 10 ft across the walk door and the east roll-up, ~7%;
+    266 sq ft;
+  - trees taken out: ~474 sq ft of crown (~409 at the old spot).
+  - The strip behind the north wall is 17 ft wide now, not 10. A slope gentler than 2:1 may fit there; check it on
+    the 1 m ground before choosing rock or grass (Oct 28, "The strip behind the building").
+- **The cost** (`shed_cost.py`; planning ranges, not quotes): **$83k turnkey ($78–89k), $92 a sq ft.**
+  - The building on its slab $49k ($45–54k); the house's line rerouted $5k ($4–6k); power $13k ($11–16k);
+    closed-cell foam and its barrier $15k ($13–17k).
+  - Against the boat plan's $85k: the 11 ft legs and smaller doors save ~$2.5k on the kit and ~$2k of foam; the
+    5 in slab adds ~$0.6k and the trees, priced now, ~$1.7k.
+  - At this spot, dug in is still the cheapest way: a balanced slab is $87k (13 ft of stem wall, 15–20 ft ramps),
+    built up level with the high corner $110k.
+  - The levers: fiberglass blanket instead of the foam, ~$11k less; gravel aprons, ~$1.5k; the kit's walk door,
+    ~$2k (but sticky doors are the owner's pet peeve); the reroute's $5k goes only if the add-on moves onto an
+    upgraded front service, which costs more (Nov 29, "Two electric services"); owner work (clearing, the conduit,
+    the rock base, seeding: `site/building-a-groundwork.md`).
+- **Impervious cover:** today's plus the building and its aprons, 6,776 sq ft, 20.1%; with the new drive 18.9%
+  (gravel not counted) or 30.1% (counted). Whether the 15% applies at all is still open ("Does the 15% even
+  apply?").
+- **The groundwork** (`a_groundwork.py`, `site/building-a-groundwork.md`, updated): the house's new power run
+  (`ROUTE`) stays as drawn Nov 2, now 5.6 ft clear of the dig, the slab and the aprons. The old line, straight,
+  would run 26 ft under the building. The corners, sprinklers and the rock base's quantities are redone for the new
+  spot and the 5 in slab.
+- **Tools changed:** `shed_cost.py` (11 ft legs, two 10 × 9 doors, the 5 in slab's price, trees from the lidar
+  canopy, `--place`); `envelope_plan.py` (`A_X0`, `A_INSET`; the boat plan's site kept as `SITE_A_BOAT_SQUARE`,
+  `A_TURN_BOAT`, `A_SHIFT_BOAT`); `drive_layout.py` (`SLAB_SECTION` 0.75; the aprons for the new doors);
+  `a_groundwork.py` (the 5 in slab); `plan3d.py` and its viewer (the 11 ft eave, the doors, no boat, no wall);
+  `septic_layout.py` (no tow paths); `tow_plan.py` (the boat plan's site).
+- The 3D pages are republished: the whole site, https://claude.ai/artifact/DnfinmkvF9EfmcC7nLYGRz; the close-up,
+  https://claude.ai/artifact/8JBtwHwc9gbG8wbeGaT5kJ.
+- **Still before the first dig, unchanged:** an attorney's read of the deed restrictions; the buried line's route
+  and depth; the septic tank and field (the OSSF file); the line staked.
 
 ### Building B removed from the 3D pages (owner, Nov 29 2026)
 

@@ -4480,6 +4480,50 @@ the boat's trailer. Site A stays the plan of record; A2 is a study beside it (`t
   is 11 ft from the old access pipe, and its field may run under A2); the add-on's line located and
   rerouted; the attorney's read.
 
+### What building A adds at resale, at site A2 (owner's question, Dec 2 2026)
+
+A rough estimate, not an appraisal: no paired sales of homes with shops were pulled. ±50%.
+
+- **The likely answer:** ~$45–65k of the ~$100k all in (A2's $94k turnkey, the lane, the trench
+  drain), so it returns roughly half its cost. Low ~$30k, high ~$80k. Zero or less if a neighbor
+  enforces the deed restrictions against a detached building.
+- **Three ways to look at it:**
+  - **A lender's appraiser:** the deed restrictions (sec. 2) have kept shops out of Granada Hills,
+    so there are few paired sales. Expect a cost-based line with heavy obsolescence, or a nominal
+    adjustment: ~$20–40k. With 20% down, a financed buyer's price is capped by the appraisal
+    unless they pay the gap.
+  - **The house's garage, restored:** once the garage is the kitchen, the house has none. Redfin's
+    regression (2018 sales) put Austin's garage premium at 3.2%, the lowest of the metros it ranked
+    bar one (the national average 12%). At this house's price, 3–5% of its value. A2 earns this
+    piece most surely if a covered link makes it the attached garage the restrictions require.
+  - **A boat owner's view:** indoor boat storage round Austin runs ~$180–600 a month (RecNation
+    from $400; Neighbor's average $178); for a 22 ft boat, ~$300–450. Capitalized at ~7%,
+    ~$50–80k to that buyer, plus the shop and the mower. It counts only when such a buyer is
+    bidding.
+- **A2 against site A:** a short lane straight from the street, the boat backed in and driven out,
+    nothing crossing the back lawn, the doors facing the drive. Worth maybe $10–20k more at resale,
+    about the extra cost of A2's building (~$9k) and its lane and drain. If the septic system is
+    replaced anyway (it's past its life), A2 roughly pays its own way. A septic move made only for
+    A2 doesn't.
+- **"RV-friendly" it isn't, as drawn.**
+  - The 12 × 12 door on 14 ft legs and 30 ft depth take the boat and a travel trailer up to
+    ~11 ft tall and ~28 ft long.
+  - Fifth-wheels and Class A motorhomes stand 12.5–13.5 ft and run 30–45 ft: they need a 14 ft
+    door (~16 ft legs) and 40 ft or more of depth. That's roughly $25–35k more (A2 would grow
+    west, downhill, into more fill), plus the oak limbs over the lane raised to ~14 ft.
+  - It's worth it only for the owner's own RV, not for resale.
+- **Carrying it:** TCAD adds the building at its value outside the homestead cap; at a ~1.6–1.8%
+  rate (no city rate), plus insurance and upkeep, ~$1.5k a year.
+  - Over a 10-year hold, with the money otherwise earning ~2.5% over inflation, the building
+    costs ~$500–850 a month net of what it gives back at sale.
+  - Renting indoor storage for the boat alone would be ~$300–450.
+- **What raises it:** the covered link (attached, and the house's garage); the house's look
+  carried onto it where it shows from Candelaria; the kit's engineered drawings, the slab's and
+  the electrician's paperwork kept for a buyer; and listing it as a boat garage and shop with
+  drive-in access, not as an RV barn.
+- Sources: Redfin, "Does a garage add value to a home?" (2019); RecNation and Neighbor.com
+  Austin boat storage pages (2026); appraisers' forum threads on shop contributory value.
+
 ### Building B removed from the 3D pages (owner, Nov 29 2026)
 
 Site B was dropped Oct 18; the owner asked to get rid of it. It's gone from the 3D pages (its

@@ -4694,6 +4694,59 @@ assumed. Rough planning prices for Austin, 2026, not quotes.
 - **Still before the first dig, unchanged:** an attorney's read of the deed restrictions; the buried line's route
   and depth; the septic tank and field (the OSSF file); the line staked.
 
+### Turnkey: everything hired out, now (owner, Dec 2 2026)
+
+- **The owner's words:** "price for turnkey. if this project waits on me to do things, it could take a very very long
+  time. we need it now."
+- **What changed in the budget** (`shed_cost.py`; planning ranges, not quotes):
+  - The $83k (Dec 2, "The retreat") was trade by trade: every trade priced as hired, but the owner finding,
+    scheduling and checking each one, and doing the small jobs.
+  - Now a **general contractor** runs the whole job: one contract; the trades hired, scheduled and supervised;
+    permits pulled; inspections met; cleanup and a dumpster. 10–20% of the work it runs (~$84k): **~$14k
+    ($10–17k)**. Small jobs carry the high end; a metal-building outfit that does its own site work and slab may
+    take less.
+  - **The small jobs, hired out, ~$11k ($9–12k):**
+    - the attorney's read of the deed restrictions, $0.5–1.5k (the owner hires them; legal advice can't come
+      through the contractor);
+    - a surveyor's pins on the US-290 line and a plot plan for the permit, $0.8–2k;
+    - a septic company to find and probe the tank and field, $0.3–0.8k;
+    - the arborist's visit for the twin oak's root protection, $0.15–0.4k;
+    - an irrigation tech to cap and reroute the pipes in the dig and trench and move zone 7's rotor, $0.3–0.8k;
+    - gutters and downspouts on both eaves (most kits leave them out), $0.8–1.8k;
+    - rock over fabric in the strip behind the north wall, not seed, $1–2k;
+    - the lawn put back where the crews, mats and trench went, $1–3k;
+    - the kit's sales tax and delivery, if the dealer's price leaves them out, $0.5–1.8k.
+- **Turnkey: ~$108k ($101–115k), ~$120 a sq ft** (all lows to all highs $73–143k). Trade by trade it stays
+  ~$83k ($78–89k).
+  - Dug in is still the cheapest way to set the slab: balanced ~$112k, built up ~$138k, turnkey.
+  - **Wanting it fast costs a little more:** the first good contractor free, not the cheapest of three bids. Expect
+    the upper half of the band, ~$108–115k.
+  - **A middle way:** a metal-building company that does the site work, the slab and the kit as one contract (many
+    do, with their own concrete crews), with the electrician (the line's reroute and the building's power) and the
+    foam crew hired directly. Three contracts instead of one saves part of the fee, maybe $5–8k, but the owner
+    schedules between them.
+  - The biggest lever is unchanged: fiberglass blanket instead of the foam, ~$11k less (~$12–13k with the fee).
+- **What still waits on the owner** (it can't be handed off):
+  - hiring the attorney, and the go-ahead on their answer;
+  - choosing the contractor and signing;
+  - the roof's color for the kit's order;
+  - a few hours with the add-on's power off at the cutover.
+- **Defaults, so nothing else waits:** closed-cell foam and its barrier; concrete aprons; the roll-ups uninsulated;
+  no mini-split now (one of the three 240 V circuits is there for it); rock behind the north wall; the work
+  apron's roof later, if at all.
+- **How long, if it starts this week** (rough; the kit's lead time and the permits are the long poles):
+  - weeks 1–3: the attorney's read; contractors met and one signed; the county's OSSF file; the line's pins, the
+    locates and the septic probe; the kit ordered once the attorney says go;
+  - weeks 3–6: the dealer's stamped drawings and the slab's design; the permits; the kit in production (dealers
+    quote ~4–10 weeks; put the date in the contract);
+  - weeks 5–8: the line rerouted and cut over; the site cleared and dug; the base; the slab formed, inspected and
+    poured, then ~a week's cure;
+  - weeks 8–12: the kit set (1–3 days); the aprons; the electrical rough-in, the foam and its barrier, the finish
+    and the inspection; gutters, rock and lawn.
+  - So ~10–14 weeks: done around March 2027 if the attorney's answer is clean and the kit comes on time.
+- `site/building-a-groundwork.md` stays as the scope to hand the contractor; its owner-work split is now only a way
+  to save money if time ever allows.
+
 ### Building B removed from the 3D pages (owner, Nov 29 2026)
 
 Site B was dropped Oct 18; the owner asked to get rid of it. It's gone from the 3D pages (its

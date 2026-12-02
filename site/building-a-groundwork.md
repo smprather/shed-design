@@ -3,7 +3,11 @@
 Nov 2 2026; updated Dec 2 2026 for the building without the boat: a 30 × 30 × 11 kit, square to the
 line and 17 ft inside it, on a 5 in slab. Two jobs, in this order, before the slab is poured:
 1. Move the house's buried power line out from under the building.
-2. Build the crushed-rock base the slab sits on. The owner may do this themselves.
+2. Build the crushed-rock base the slab sits on.
+
+**It's all hired out now** (owner, Dec 2 2026: the building is wanted now, and nothing should wait on the owner's
+time). A general contractor runs both jobs; the parts lists and the owner-work split below stay as the scope to hand
+it, and as the way to save money if time ever allows.
 
 The numbers come from `uv run tools/a_groundwork.py`, which also draws the map
 `site/a-groundwork.png`. They're from the 2017 lidar (±0.5 ft) and the survey and field shots

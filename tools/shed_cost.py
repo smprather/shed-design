@@ -33,6 +33,13 @@ Power and insulation are in the total (owner, Oct 24 2026):
 - insulation, the high-grade kind for a steel shop: closed-cell spray foam on the walls and under the roof, with a
   thermal barrier over it. Dealer-installed fiberglass blanket is the cheaper way, printed for comparison.
 
+Turnkey means hired out, all of it (owner, Dec 2 2026: "if this project waits on me to do things, it could take a very
+very long time. we need it now"): a general contractor over the whole job at 10-20% of the work, and the small jobs the
+plan had left to the owner priced as hired (TURNKEY: the attorney, the surveyor, the septic locate, the arborist, the
+sprinklers, gutters, rock behind the north wall, the lawn put back, the kit's tax and delivery). The trade-by-trade
+figure, with the owner hiring and scheduling each trade and doing the small jobs, is printed too; `--place` ranks on it
+(the turnkey lines are the same everywhere).
+
 The building comes first and the drive much later (owner, Oct 24 2026), so nothing here is the drive's: the aprons
 come down to the lawn, and with no shop lane to drive on, the concrete is pumped in from the old drive and the lawn
 and the twin oak's root zone are matted for the crews.
@@ -105,6 +112,19 @@ PRICES = {
     "feeder": ((20, 40), "ft", "100 A feeder in PVC, and a spare conduit for data, in the trench shared with the house's line"),
     "panel": ((1200, 2500), "lot", "100 A main-breaker panel in the building, two ground rods"),
     "wiring": ((5000, 9000), "lot", "Wiring in EMT on the frame: LED shop lights, GFCI outlets every ~6 ft, three 240 V circuits, outside lights"),
+    # turnkey (owner, Dec 2 2026: "if this project waits on me to do things, it could take a very very long time. we need
+    # it now"): the jobs the plan left to the owner, hired out, and a general contractor over all of it
+    "attorney": ((500, 1500), "lot", "Attorney's read of the 1971 deed restrictions against a detached building (first; the owner hires them)"),
+    "survey": ((800, 2000), "lot", "Surveyor: pins on the US-290 line, and a plot plan for the permit"),
+    "septic_locate": ((300, 800), "lot", "Septic company: find and probe the tank and the field (from the county's OSSF file)"),
+    "arborist": ((150, 400), "lot", "Arborist: the twin oak's root protection along the crews' route"),
+    "sprinklers": ((300, 800), "lot", "Irrigation tech: cap and reroute the pipes in the dig and the trench, move zone 7's rotor"),
+    "gutters": ((800, 1800), "lot", "Gutters and downspouts on both eaves (most kits leave them out)"),
+    "strip_rock": ((1000, 2000), "lot", "Rock over fabric in the strip behind the north wall, not seed"),
+    "restore": ((1000, 3000), "lot", "Lawn put back where the crews, the mats and the trench went: topsoil, seed or sod"),
+    "tax": ((500, 1800), "lot", "Sales tax and delivery on the kit, if the dealer's price leaves them out"),
+    "gc": ((0.10, 0.20), "of the work", "General contractor: one contract; the trades hired, scheduled and supervised; permits pulled, "
+                                       "inspections met, cleanup and a dumpster"),
     # options, and the cheaper insulation
     "doors_insulated": ((3000, 6000), "lot", "Option: insulated sectional doors, two 10 x 9, in place of the roll-ups"),
     "minisplit": ((4000, 7500), "lot", "Option: a ductless mini-split, 1.5-2 tons, on one of the 240 V circuits"),
@@ -117,6 +137,7 @@ INSULATION = ("foam_walls", "foam_roof", "barrier")
 POWER = ("pole", "feeder", "panel", "wiring")
 REROUTE = ("reroute",)
 OPTIONS = ("doors_insulated", "minisplit")
+TURNKEY = ("attorney", "survey", "septic_locate", "arborist", "sprinklers", "gutters", "strip_rock", "restore", "tax")
 CONTINGENCY = 0.10
 Z80 = 1.2816  # half-width of an 80% band, in standard deviations
 
@@ -238,13 +259,17 @@ def estimate(q: dict) -> tuple[list[dict], dict]:
     roof = area / math.cos(math.atan(PITCH))
     qty = {**{k: q[k] for k in FOUNDATION}, "prep": 1, "trees": q.get("trees", 0.0), "locate": 1, "permits": 1, "access": 1, "tube": area, "walk_door": 1,
            "foam_walls": walls, "foam_roof": roof, "barrier": walls + roof, "reroute": 1, "pole": 1, "feeder": q["feeder"],
-           "panel": 1, "wiring": 1, "doors_insulated": 1, "minisplit": 1, "fiberglass": walls + roof}
+           "panel": 1, "wiring": 1, "doors_insulated": 1, "minisplit": 1, "fiberglass": walls + roof, **{k: 1 for k in TURNKEY}}
+    # the contractor's fee is on the work it runs: everything but the attorney, at its midpoints
+    base = (*SITE, *FOUNDATION, *BUILDING, *REROUTE, *POWER, *INSULATION)
+    qty["gc"] = sum((PRICES[k][0][0] + PRICES[k][0][1]) / 2 * qty[k] for k in (*base, *TURNKEY) if k != "attorney")
     rows, sums = [], {}
-    for key in (*SITE, *FOUNDATION, *BUILDING, *REROUTE, *POWER, *INSULATION, *OPTIONS, "fiberglass"):
+    for key in (*SITE, *FOUNDATION, *BUILDING, *REROUTE, *POWER, *INSULATION, *TURNKEY, "gc", *OPTIONS, "fiberglass"):
         (lo, hi), unit, label = PRICES[key]
         if round(hi * qty[key], -2) == 0:
             continue
-        rows.append({"item": label, "qty": f"{qty[key]:,.0f} {unit}", "low": int(round(lo * qty[key], -2)), "high": int(round(hi * qty[key], -2))})
+        shown = f"${qty[key] / 1000:,.0f}k of work" if key == "gc" else f"{qty[key]:,.0f} {unit}"
+        rows.append({"item": label, "qty": shown, "low": int(round(lo * qty[key], -2)), "high": int(round(hi * qty[key], -2))})
         sums[key] = (lo * qty[key], hi * qty[key])
 
     def likely(keys):
@@ -253,8 +278,9 @@ def estimate(q: dict) -> tuple[list[dict], dict]:
         sd = math.sqrt(sum((b - a) ** 2 / 12 for a, b in its)) * (1 + CONTINGENCY)
         return mid, mid - Z80 * sd, mid + Z80 * sd
 
-    base = (*SITE, *FOUNDATION, *BUILDING, *REROUTE, *POWER, *INSULATION)
-    totals = {"range": tuple(sum(sums[k][i] for k in base if k in sums) * (1 + CONTINGENCY) for i in (0, 1)),
+    totals = {"turnkey": likely((*base, *TURNKEY, "gc")), "extras": likely(TURNKEY), "gc": likely(("gc",)),
+              "turnkey_range": tuple(sum(sums[k][i] for k in (*base, *TURNKEY, "gc") if k in sums) * (1 + CONTINGENCY) for i in (0, 1)),
+              "range": tuple(sum(sums[k][i] for k in base if k in sums) * (1 + CONTINGENCY) for i in (0, 1)),
               "likely": likely(base), "shell": likely((*SITE, *FOUNDATION, *BUILDING)), "foundation": likely(FOUNDATION),
               "insulation": likely(INSULATION), "power": likely(POWER), "reroute": likely(REROUTE), "options": likely(OPTIONS),
               "fiberglass": likely(("fiberglass",))}
@@ -371,7 +397,14 @@ def main(level: float, soil: float, detail: bool, place: bool) -> None:
         click.echo(f"\nOn a slab dug into the high side, {level:g} ft over the SW corner (the plan)")
         with pl.Config(**cfg):
             click.echo(pl.DataFrame(rows))
-    click.echo(f"\nTurnkey, with {CONTINGENCY:.0%} contingency: {fmt(totals['likely'])}, ${totals['likely'][0] / (LENGTH * DEPTH):,.0f}/sq ft; "
+    click.echo(f"\nTurnkey, with a general contractor and {CONTINGENCY:.0%} contingency: {fmt(totals['turnkey'])}, "
+               f"${totals['turnkey'][0] / (LENGTH * DEPTH):,.0f}/sq ft; all lows to all highs "
+               f"{k(totals['turnkey_range'][0])}-{k(totals['turnkey_range'][1])}.")
+    click.echo(f"  the jobs once left to the owner, hired out (attorney, survey, septic locate, arborist, sprinklers, gutters, "
+               f"rock behind the north wall, lawn, tax): {fmt(totals['extras'])}")
+    click.echo(f"  the contractor's fee, 10-20% of the work: {fmt(totals['gc'])}")
+    click.echo(f"\nTrade by trade, the owner hiring and scheduling each and doing those jobs (no contractor, none of the above): "
+               f"{fmt(totals['likely'])}, ${totals['likely'][0] / (LENGTH * DEPTH):,.0f}/sq ft; "
                f"all lows to all highs {k(totals['range'][0])}-{k(totals['range'][1])}. Of it:")
     for label, key in (("the building on its slab: site work and access, the slab, cut, aprons, the kit, the walk door", "shell"),
                        ("the house's buried line rerouted round it, if it runs under it", "reroute"),
@@ -392,7 +425,7 @@ def main(level: float, soil: float, detail: bool, place: bool) -> None:
         out.append({"slab": name, "top over SW (ft)": lev, "dig (cu yd)": f"{qq['soil'] + qq['rock']:.0f}", "fill (cu yd)": f"{qq['fill']:.0f}",
                     "wall / stem (ft)": f"{qq['wall_len']:.0f} / {qq['stem']:.0f}",
                     "door aprons or ramps (ft out)": ", ".join(f"{r:g}" for r in qq["runs"]),
-                    "site work and slab": fmt(t["foundation"]), "turnkey, likely": fmt(t["likely"])})
+                    "site work and slab": fmt(t["foundation"]), "turnkey, likely": fmt(t["turnkey"])})
     click.echo("\nDig in, or build up? The same building, its slab at three levels:")
     with pl.Config(**{**cfg, "fmt_str_lengths": 50}):
         click.echo(pl.DataFrame(out))

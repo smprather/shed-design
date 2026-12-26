@@ -6,9 +6,10 @@
 
 Tube frame only: the owner ruled out red-iron (Oct 18 2026; see site/notes.md, "Tube frame or red-iron").
 
-The building is a common 30 x 30 kit (owner, Oct 24 2026) on 11 ft legs, with two 10 x 9 roll-ups and the walk door
-between them, all in one gable end (owner, Oct 28 2026). The boat plan (14 ft legs, a 12 x 12 door, Oct 25 - Dec 2
-2026) is dropped: too expensive and too risky (owner, Dec 2 2026). Since Dec 2 2026 (owner) it stands parallel to the
+The building is a common 30 x 30 kit (owner, Oct 24 2026) on 14 ft legs, with a 12 x 12 roll-up for a boat, a 10 x 9 and
+the walk door between them, all in one gable end: boat storage again (owner, Dec 26 2026), now that the doors face
+Candelaria and a boat backs straight in (boat_tow.py). From Dec 2 to Dec 26 it was on 11 ft legs with two 10 x 9s; the
+kit's, the porch roof's and the foam's lines carry the difference. Since Dec 2 2026 (owner) it stands parallel to the
 house's north wall, its doors in the east gable end facing the house (envelope_plan.A_DOORS; owner, Dec 2 2026: west
 was a slip), and the roof and the slab run on PORCH (10) ft past them as an open porch on its own legs. `--place`
 prices every middle (envelope_plan.A_CENTER holds the answer) and slab level, keeping the slab and porch 10 ft from the
@@ -79,12 +80,12 @@ from envelope_plan import A_APPROACH, A_AS_BUILT, A_CENTER, A_DOORS, FN, PARCEL,
 from plan3d import CANOPY, FT, KEEP_OUT, TERRAIN, Canopy, Frame, Terrain, field_features
 
 LENGTH = DEPTH = 30.0   # ft: the 30 x 30 kit
-EAVE = 11.0
+EAVE = 14.0
 SOIL = 1.5              # ft of soil over soft rock (Brackett: 10-20 in)
 APPROACH = 0.10         # the steepest fall from a door down to the lawn, for the mower
 STEM_FROM = 1.0         # ft of fill at a slab edge past which it takes a stem wall, not a thickened edge
 PITCH = 3 / 12          # the kit's roof
-DOORS = 2 * 10 * 9 + 3 * 7   # sq ft of wall the two roll-ups and the walk door take
+DOORS = 12 * 12 + 10 * 9 + 3 * 7   # sq ft of wall the two roll-ups and the walk door take
 SILL_MIN = 0.15         # ft: each roll-up's sill at least this far over the ground at the wall, so rain runs away
 CROWN_MIN = 2.5         # m: canopy at least this tall counts as a tree to take out
 CLEAR_PAD = 3.0         # ft round the slab and the aprons that's cleared for the forms, the swale and the crews
@@ -120,13 +121,13 @@ PRICES = {
     "approach": ((2.5, 4.5), "sq ft", "The approach dug down to the porch's edge where the ground rises past it: graded, fabric, 4 in of crushed rock"),
     "trench": ((60, 120), "ft", "Trench drain across the porch's edge, where the approach runs down to it, piped round to daylight"),
     "dip": ((400, 900), "lot", "A shallow dip graded across the approach just past the porch's edge, falling round the building to the swale"),
-    "tube": ((15, 26), "sq ft", f"Building, installed: tube frame, 11 ft legs, two 10 x 9 roll-ups in the {A_DOORS} gable end, the kit's walk door"),
+    "tube": ((17, 29), "sq ft", f"Building, installed: tube frame, 14 ft legs, a 12 x 12 and a 10 x 9 roll-up in the {A_DOORS} gable end, the kit's walk door"),
     # The porch's roof (Dec 2 2026): an open bay of the same kit, its roof carried on two more frame lines on their own
     # legs; the gutters are in "gutters" and its lights in "wiring". Open tube-frame carports, vertical roof, installed:
     # ~$6-8 a sq ft at standard leg heights (a 30 x 20 at ~$3.4-5k, dealer price lists); open-sided metal buildings
-    # ~$8-12.50; a Texas steel-building dealer's blog puts a gable extension at $10-15. The 11 ft legs and the wind
-    # rating push it up from the carport figure. Ask for it as its own line in the kit's quote.
-    "porch_roof": ((7, 12), "sq ft", "Open porch: the kit's roof carried 10 ft past the door wall on its own legs, with its trim"),
+    # ~$8-12.50; a Texas steel-building dealer's blog puts a gable extension at $10-15. The 14 ft legs (Dec 26
+    # 2026, the boat; $7-12 on 11 ft) and the wind rating push it up from the carport figure. Ask for it as its own line in the kit's quote.
+    "porch_roof": ((8, 14), "sq ft", "Open porch: the kit's roof carried 10 ft past the door wall on its own legs, with its trim"),
     "walk_door": ((1500, 3000), "lot", "Walk door upgrade, net of the kit door: 3070 hollow metal, welded frame, continuous hinge, "
                                       "Grade 1 lever and deadbolt, closer, stop, seals"),
     # insulation, the high-grade kind
@@ -153,7 +154,7 @@ PRICES = {
     "gc": ((0.10, 0.20), "of the work", "General contractor: one contract; the trades hired, scheduled and supervised; permits pulled, "
                                        "inspections met, cleanup and a dumpster"),
     # options, and the cheaper insulation
-    "doors_insulated": ((3000, 6000), "lot", "Option: insulated sectional doors, two 10 x 9, in place of the roll-ups"),
+    "doors_insulated": ((3500, 6500), "lot", "Option: insulated sectional doors, 12 x 12 and 10 x 9, in place of the roll-ups"),
     "minisplit": ((4000, 7500), "lot", "Option: a ductless mini-split, 1.5-2 tons, on one of the 240 V circuits"),
     "fiberglass": ((1.25, 2.5), "sq ft of wall and roof", "Instead of the foam and its barrier: dealer-installed fiberglass blanket, R-13 walls, R-19 roof"),
 }

@@ -80,7 +80,7 @@ COURT_SIDE = 2.0   # ft past the porch's width each way
 PORCH = 10.0
 PORCH_FALL = 0.015
 RAMP_FROM = 0.25
-RAMPS = ((1.0, 13.0), (17.0, 29.0))   # the roll-ups are at 2-12 and 18-28 ft
+RAMPS = ((1.0, 14.0), (17.75, 29.75))   # the roll-ups are at 1.5-13.5 (the boat's) and 18.75-28.75 ft
 APPROACH = 0.10
 
 
@@ -145,13 +145,20 @@ SERVICE_DRIVE = [(9, 93.0), (20, 97.0), (31, 101.5), (39, 105.5), (47, 108.0), (
 # north wall (the old garage door, which becomes a glass slider), leaving a planted strip under the glass.
 NORTH_COURT = [(58.5, 94.5), (80.0, 94.5), (80.0, 106.0), (76.0, 110.0), (58.5, 110.0)]
 # The shop lane: the north court to building A's court, past the house's north wall (4-7 ft off it) and the twin
-# oak (12 ft off its trunks), then along the strip between the septic pipe's ring and the back-lawn oaks, straight into
-# the court in front of the porch (Dec 2 2026: the doors face east, toward it). SHOP_LANE_SOUTH_DOORS is the old one,
+# oak (~12 ft off its trunks), then dead straight along the boat's line to the court in front of the porch (Dec 26 2026:
+# the boat backs in along it; Dec 2 - 26 it bowed ~12 ft north on the way). SHOP_LANE_SOUTH_DOORS is the old one,
 # to the square layout's south doors and the boat plan's (tow_plan.py draws it).
-SHOP_LANE = [(78, 98.5), (91, 99.0), (101, 100.0), (113, 102.0), (126, 104.5), (140, 108.0), (153, 111.0), (166, 112.0),
-             (178, 110.0), (190, 108.0)]   # ends in the shop court, in front of the porch
+SHOP_LANE = [(78, 100.0), (92, 99.0), (106, 99.9), (125, 100.2), (150, 100.2), (170, 100.2), (190, 100.2)]   # ends in the
+             # shop court, in front of the boat door
 SHOP_LANE_SOUTH_DOORS = [(78, 98.5), (91, 99.0), (101, 100.0), (113, 102.0), (126, 104.5), (140, 107.0), (153, 109.0),
                          (163, 108.0), (171, 104.0), (178, 98.0), (185, 93.0)]
+
+
+# The boat's line (owner, Dec 26 2026: building A back to boat storage, its doors toward Candelaria): from the boat door
+# (the south bay, its middle at t 100.2) dead straight past the house's north wall, then the old drive's curl round the
+# bulge oak to the old curb cut. A trailer backs in along it from the street and drives out forward (boat_tow.py).
+BOAT_LINE = [(190, 100.2), (150, 100.2), (125, 100.2), (106, 100.0), (92, 99.7), (78, 101.6), (64, 104.4), (50, 105.0),
+             (36, 102.4), (22, 98.6), (8, 95.8), (-6, 94.8), (-17, 94.8)]
 
 
 def a_frame(sw, se, nw):

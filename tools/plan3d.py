@@ -66,13 +66,14 @@ B_EAVE = 14.0  # ft; undecided, the noise model's case
 B_PITCH = 3 / 12  # building B's gable roof, ridge along the long side; undecided
 B_DOORS = (12.0, 12.0)  # ft, width x height: two roll-up doors on the south wall at the quarter points (owner, Oct 18 2026); size undecided
 MOWER_IN = 8.0  # ft in from the door wall to the rear axle: the owner's John Deere S130, parked in building A, for scale
-# Building A: a common 30 x 30 kit on 11 ft legs (owner, Oct 24 2026; the boat plan's 14 ft legs and 12 x 12 door,
-# Oct 25 - Dec 2, are dropped). Its doors are all in its south wall, a gable end (owner, Oct 28: the front face in the
-# dealer's configurator), so the ridge runs north-south, square to the line: two 10 x 9 roll-ups at 2-12 and 18-28 ft,
-# and the walk door between them at 13.5-16.5. Feet east of the SW corner (the wall is 30 ft wide).
-A_EAVE = 11.0           # ft: the kit's leg height
-A_DOORS = ((7.0, 10.0, 9.0), (23.0, 10.0, 9.0))   # roll-ups: center, width, height; 2 ft of wall at the corners
-WALK_AT = 15.0          # the walk door's center
+# Building A: a common 30 x 30 kit (owner, Oct 24 2026), back on 14 ft legs for boat storage (owner, Dec 26 2026; it was on
+# 11 ft legs with two 10 x 9 roll-ups from Dec 2). Its doors are all in one gable end, facing the house and Candelaria:
+# the boat's 12 x 12 roll-up in the south bay, whose middle lines up with the gap past the house (drive_layout.BOAT_LINE),
+# the walk door, and a 10 x 9 in the north bay. Feet along the door wall from its south corner (the wall is 30 ft wide);
+# the spacing is the owner's configurator's (Oct 28).
+A_EAVE = 14.0           # ft: the kit's leg height
+A_DOORS = ((7.5, 12.0, 12.0), (23.75, 10.0, 9.0))   # roll-ups: center, width, height; 1'6" and 1'3" of wall at the corners
+WALK_AT = 16.125        # the walk door's center
 # Its paint, from the owner's configurator (Oct 28 2026): burgundy walls, black trim and a black wainscot ~2.5 ft high,
 # light doors. The roof's color isn't shown there: charcoal, assumed.
 A_COLORS = {"wall": "#5b2226", "roof": "#3a3c40", "trim": "#1d1d1f", "wainscot": "#1d1d1f", "wainscot_ft": 2.5, "door": "#d9d6c1"}
@@ -927,7 +928,10 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                   # The open porch (Dec 2 2026): the roof carried a_por ft past the door wall, over its slab, which the viewer
                   # draws falling 1.5% from the doors (drive_layout.PORCH_FALL).
                   **({"porch_ft": a_por, "apron_ft": [-0.35, round(a_len + 0.35, 2), a_por]} if a_por else {}),
-                  "mower": {"x_ft": a_wid - MOWER_IN, "y_ft": A_DOORS[1][0]}}   # the north bay, nose to the door
+                  "mower": {"x_ft": a_wid - MOWER_IN, "y_ft": A_DOORS[1][0]},   # the north bay, nose to the door
+                  # For scale: a 22 ft wake boat on its trailer, backed into the south bay (owner, Dec 26 2026: boat storage).
+                  "boat": {"x_ft": A_DOORS[0][0], "transom_y_ft": 27.5, "hull_ft": 20.5, "platform_ft": 1.5, "beam_ft": 8.5,
+                           "tongue_ft": 5.0}}
     # Existing drive and front walk, traced from the 1991 plat (front_layout.py, +/-3 ft).
     obj.obj("existing_driveway_1991_plat")
     obj.pad([to_m(p) for p in site(st(*q) for q in EXISTING_DRIVE)], lift=0.05)
@@ -1239,6 +1243,10 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
     se_eye = a_pt(-35, -75) if a_por else a_pt(a_len + 70, -80)
     view["shed"] = {"eye": [round(se_eye[0], 2), round(se_eye[1], 2), round(ground(*se_eye) + 75 * FT, 2)],
                     "at": [round(c, 2) for c in (*a_pt(a_len / 2, a_wid / 2), a_top + A_EAVE / 2 * FT)]}
+    # Down the boat's line from beside the house, as its driver sees it in the mirrors (Dec 26 2026).
+    be, bd = to_m(site([st(112.0, 100.0)])[0]), a_pt(A_DOORS[0][0], 0)
+    view["boat"] = {"eye": [round(be[0], 2), round(be[1], 2), round(ground(*be) + 6.0 * FT, 2)],
+                    "at": [round(bd[0], 2), round(bd[1], 2), round(a_top + 5.0 * FT, 2)]}
     # The garage end, as in the owner's photo (Nov 12 2026): standing on the apron, facing the garage door.
     ge, gd = to_m(site([st(74.7, 119.0)])[0]), to_m(site([st(74.7, 90.1)])[0])
     view["garage"] = {"eye": [round(ge[0], 2), round(ge[1], 2), round(ground(*ge) + 5.2 * FT, 2)],
@@ -1295,6 +1303,7 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                 ] + ([   # building A's own frame: x runs north along the east (door) wall, y west into the building
                     {"id": "oblique", "label": "From the NE", "eye": at(a_len + 45, -45, 55), "at": center, "mode": "orbit"},
                     {"id": "doors", "label": "At the doors", "eye": at(a_len + 3, -a_por - 14.5, 5.0), "at": at(a_len / 2 - 3, 0, 7.0), "exag": 1, "mode": "look"},
+                    {"id": "boat", "label": "Down the boat's line", "eye": at(A_DOORS[0][0], -a_por - 45, 6.0), "at": at(A_DOORS[0][0], 0, 6.0), "exag": 1, "mode": "look"},
                     {"id": "porch", "label": "Under the porch", "eye": at(a_len - 3, -a_por + 1.5, 5.5), "at": at(4, -2, 6), "exag": 1, "mode": "look"},
                     {"id": "cut", "label": "The cut, from the NW", "eye": at(a_len + 14, a_wid + 36, 24), "at": center, "mode": "orbit"},
                     {"id": "north", "label": "Along the north cut", "eye": at(a_len + 8, a_wid + 9, 9), "at": at(a_len + 3, -a_por - 4, 0), "exag": 1, "mode": "look"},

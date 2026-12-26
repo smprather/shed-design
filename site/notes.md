@@ -2819,7 +2819,8 @@ the tables below.
 
 ### Boat storage: 12 ft doors on 14 ft legs (owner, Oct 25 2026)
 
-*Superseded Dec 2 2026: the boat plan is dropped ("The retreat", below).*
+*Dropped Dec 2 2026 ("The retreat", below); back Dec 26 with the doors east ("Back to boat storage", below). The sizes
+and the spec sheet stand; the way in and the door spacing are the later section's.*
 
 - **The owner's call:** "The ability to store a boat is a big add-on to a house in 78737.
   What's the recommended door height, and can you find a shed kit matching those specs?"
@@ -3331,6 +3332,7 @@ the tables below.
     slab set higher on fill.
   - Moving it into the open lawn to the SW doesn't help: the doors would face the oaks,
     which then stand between them and the lane. (Reasoned, not simulated.)
+  - *Dec 26 2026: a rig that backs in from the street needs none of this ("Back to boat storage").*
   - **So no.** The yard's way in is from the east and its turning room is to the west, with
     the oaks between. Turned 22.5°, the boat backs in from the lawn side and loops out
     through it.
@@ -4851,6 +4853,9 @@ stand.*
 
 ### Doors east, facing the house (owner, Dec 2 2026)
 
+*The legs, the doors, the costs, the shade hours and the shop lane's shape are superseded Dec 26 2026 ("Back to boat
+storage", below); the placement, levels and groundwork stand.*
+
 - **The owner's words:** "oops!! you should have challenged me :). i meant put the doors on the East side. i just
   got my east/west confused."
 - **The miss:** "west" put the doors toward the back line, where no drive lane could reach them, the porch's edge had
@@ -4956,6 +4961,72 @@ stand.*
   approach cut, the feeder, the views, the planting by the building, the text); `drive_plan.py`, `tow_plan.py`.
 - The 3D pages are republished: the whole site, https://claude.ai/artifact/DnfinmkvF9EfmcC7nLYGRz; the close-up,
   https://claude.ai/artifact/8JBtwHwc9gbG8wbeGaT5kJ.
+
+### Back to boat storage, the boat backed in from the street (owner, Dec 26 2026; `tools/boat_tow.py`)
+
+- **The owner's words:** "now that the shed is rotated with the doors facing candelaria, let's put it back into boat
+  storage mode."
+- **What had sunk the boat plan** was turning the rig round in the back yard: doors to the south, a sweep through the
+  back-lawn oaks, the building turned 22.5° to make room. The 90° case (Oct 31) was judged only for a rig that comes in
+  nose first. With the doors facing Candelaria **a boat backs in from the street and drives out forward**, with no turn in the yard.
+- **The building stays where it is** (`A_CENTER`, parallel to the house). Its south bay's middle is at t 100.2, which
+  runs dead straight through the gap between the house's north wall (t 90.1) and the twin oak (t 116.2).
+- **Changed on the building:**
+  - 14 ft legs (from 11), the ridge ~17.75 ft up;
+  - from the SE corner: a **12 × 12 roll-up** at 1'6"–13'6" (the boat), the commercial walk door, and a **10 × 9** at
+    18'9"–28'9" (it was 10 × 8 in the owner's configurator of Oct 28; the 9 ft of Dec 2 is kept);
+  - the 10 ft porch, its roof on 14 ft legs too, none across the front, so the boat goes in under it.
+  - Unchanged: the 30 × 30 kit, the 5 in slab, the levels, the groundwork, the power.
+- **The boat's line** (`drive_layout.BOAT_LINE`), 206 ft from the bay to the front line:
+  - ~100 ft straight from the door past the house;
+  - then a gentle S round the bulge oak on the old drive's curl (57 ft radius, 13° at the hitch) to the old curb cut;
+  - then the turn onto Candelaria (22 ft radius, ~50° at the hitch; the bow meets the tailgate at ~74°).
+- **How it was checked:** the rig (the F-150 and 22 ft wake boat of `tow_plan.py`, 47 ft long) is driven out to the
+  street; a trailer can retrace the same track in reverse, so the back-in sweeps the same ground. It fits with a 3/4-ton
+  long bed too, and leaving either way on Candelaria. It's a computer's driver: it shows there's room, not that a
+  given driver can hold the line.
+
+  | From the rig itself (ft) | Bay to the house's NE end | Round the bulge oak | Curb cut and street |
+  |---|---|---|---|
+  | Door jambs | 1.7 each side | | |
+  | Porch legs | 3.2 | | |
+  | House's eaves | 4.0 | 3.8 | 8.6 |
+  | Twin oak's trunk | 13.1 | 11.3 | |
+  | Nearest treetop (lidar; the trunk may stand off it) | 3.5, at s 160, t 92 | 4.6, at s 16, t 106 | 2.9, at s −1, t 103 (2.1 leaving south) |
+  | Steepest ground | 9%, falling to the doors | 4% | 8% |
+
+- **What's still a catch:**
+  - **~200 ft of backing.** The last 100 ft is straight and easy to correct; the S and the turn off the street take a
+    practiced driver or a spotter. For a boat that moves a few times a season that's fine.
+  - **The start blocks Candelaria** for a minute or two. Coming from the south (the lot on the driver's side) the turn
+    is the easier way.
+  - **Tape the trunk by s 160, t 92**, the oak nearest the line. The model has 3.5 ft to its treetop.
+  - **Limbs:** the boat stands ~9.5 ft with its tower folded; raise limbs over the line to 11 ft, July–January only.
+  - **The cross fence and its gate** (between the house and the US-290 fence) stand across the line: it needs an
+    opening of 12 ft or more there.
+  - **Cars on the old drive** or, later, in the north court have to move first.
+  - **The drainfield isn't located.** The line passes 29 ft from the septic pipe, but the trenches could run under it. No
+    loaded rig until they're found. The old service line, if straight, crosses under it too.
+- **Until the drive is built** the rig uses the old concrete drive to about the garage's west end, then lawn to the
+  porch (~1,400 sq ft of the rig's track is off today's concrete): dry weather only.
+- **The drive, later:** the shop lane is redrawn dead straight on the boat's line (it bowed ~12 ft north), 10 ft wide:
+  12.2 ft from the twin oak's trunk, 3.9 from the house's wall, 2.7 from the treetop at s 160. The rig runs ~150 sq ft
+  off the curves as drawn: widen the service drive's curl and the north entrance ~1–2 ft when it's built.
+- **The cost** (`shed_cost.py`, planning ranges): **turnkey ~$117k ($110–124k)**, $130 a sq ft; trade by trade ~$91k
+  ($85–97k). Against $111k and $86k without the boat, **~$6k more**:
+  - the kit on 14 ft legs with the 12 × 12 door: ~$2–3k;
+  - ~320 sq ft more wall to foam and coat: ~$2k;
+  - the porch's roof on taller legs: ~$0.5k ($8–14 a sq ft, $2.4–4.2k; ~$4k all in);
+  - the contingency and the contractor's fee on it.
+  - Not in it: limbs raised, a wider gate, any gravel. Those are a boat owner's costs (notes, "Boat and RV storage is for
+    resale").
+  - Insulated doors and a mini-split are ~$12k; fiberglass instead of the foam saves ~$12k before the fee.
+- **The shade:** the porch's roof is 3 ft higher, so the morning sun reaches the doors ~half an hour later into the
+  day; in the afternoon the taller building shades the porch and the court a little sooner (reasoned, not computed).
+- **What it stores:** boats to ~22 ft on a fixed tongue, ~24 ft on a swing-away one, up to ~11.5 ft tall. It isn't an RV
+  barn: a Class A or a fifth wheel wants a 14 ft door and 40 ft of depth.
+- The 3D pages have a "The boat's line" view: https://claude.ai/artifact/DnfinmkvF9EfmcC7nLYGRz and
+  https://claude.ai/artifact/8JBtwHwc9gbG8wbeGaT5kJ. The map is `site/boat-tow.png`.
 
 ### Building B removed from the 3D pages (owner, Nov 29 2026)
 

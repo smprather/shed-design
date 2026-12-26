@@ -5,13 +5,13 @@ sources, corrections and dates. This file says what we're doing, in what order, 
 still undecided. Update it when a decision changes; record the facts behind the change in
 `notes.md`.
 
-Last updated: Dec 2 2026 (building A's doors in the east gable end, facing the house, not the west: west was a slip (owner). Parallel to the house's north wall, under a 10 ft open porch on the same slab, with 15 ft of open lawn past the porch, placed where it costs least: ~$111k turnkey ($104–118k), ~$86k trade by trade, on flatter ground than the west layout ($115k); in the afternoon the building shades its own porch; the shop lane reaches it again, with the drive. The porch's roof is ~$3.5k all in ($2.5–4.8k). Earlier the same day: the doors west, ~$115k, no lane to them; turnkey, everything hired out under a general contractor, so nothing waits on the owner: ~$108k ($101–115k), ~10–14 weeks if started now; trade by trade it's ~$83k. The retreat: the boat plan and site A2 dropped; building A back at site A, square to the line and 17 ft inside it where it costs least, on 11 ft legs with two 10 × 9 roll-ups, on a 5 in slab: ~$83k all in, $49k of it the building on its slab). Nov 29 2026 (site A2 studied: doors to Candelaria, behind the house's NW corner, if the septic moves; building B removed from the 3D pages; two electric services: the add-on on the NW pole's meter through the buried line, the original house on a meter on its south wall; the house's roof and south face from the SE yard walk). Nov 15 2026 (the north-line wall dropped: ~$30k for ~2 dB; the window upgrades are the noise plan. Nov 13–14: the rebuilt US-290 in the 3D page, and the fence and window study, `fence_noise.py`). Nov 12 2026 (the 1971 deed restrictions found: no fence past the 45 ft line, and a detached building A isn't allowed on its face; an attorney's read comes before the kit. Nov 2: building A's groundwork: the house's power line moved to a new 207 ft run in conduit round the building, and the slab's crushed-rock base, for the owner to do themselves; `site/building-a-groundwork.md`. $85k all in. Oct 31: building A drawn turned 22.5° counter-clockwise and 4.75 ft off the fence, so a boat can drive out in one move; $82k all in; not settled. Oct 30: towing a boat in and out. Oct 28: the doors in the south gable end, a 12 × 12 for a boat and a 10 × 8, burgundy with black trim; on 14 ft legs and a slab dug into its high side, with power and closed-cell foam insulation: ~$83k all in, $51k of it the building on its slab; it comes first, and the drive much later).
+Last updated: Dec 26 2026 (building A back to boat storage, now that its doors face Candelaria: 14 ft legs, a 12 × 12 door in the south bay, a boat backed straight in from the street and driven out forward: ~$117k turnkey ($110–124k), ~$91k trade by trade, ~$6k more than without the boat; `tools/boat_tow.py`). Dec 2 2026 (building A's doors in the east gable end, facing the house, not the west: west was a slip (owner). Parallel to the house's north wall, under a 10 ft open porch on the same slab, with 15 ft of open lawn past the porch, placed where it costs least: ~$111k turnkey ($104–118k), ~$86k trade by trade, on flatter ground than the west layout ($115k); in the afternoon the building shades its own porch; the shop lane reaches it again, with the drive. The porch's roof is ~$3.5k all in ($2.5–4.8k). Earlier the same day: the doors west, ~$115k, no lane to them; turnkey, everything hired out under a general contractor, so nothing waits on the owner: ~$108k ($101–115k), ~10–14 weeks if started now; trade by trade it's ~$83k. The retreat: the boat plan and site A2 dropped; building A back at site A, square to the line and 17 ft inside it where it costs least, on 11 ft legs with two 10 × 9 roll-ups, on a 5 in slab: ~$83k all in, $49k of it the building on its slab). Nov 29 2026 (site A2 studied: doors to Candelaria, behind the house's NW corner, if the septic moves; building B removed from the 3D pages; two electric services: the add-on on the NW pole's meter through the buried line, the original house on a meter on its south wall; the house's roof and south face from the SE yard walk). Nov 15 2026 (the north-line wall dropped: ~$30k for ~2 dB; the window upgrades are the noise plan. Nov 13–14: the rebuilt US-290 in the 3D page, and the fence and window study, `fence_noise.py`). Nov 12 2026 (the 1971 deed restrictions found: no fence past the 45 ft line, and a detached building A isn't allowed on its face; an attorney's read comes before the kit. Nov 2: building A's groundwork: the house's power line moved to a new 207 ft run in conduit round the building, and the slab's crushed-rock base, for the owner to do themselves; `site/building-a-groundwork.md`. $85k all in. Oct 31: building A drawn turned 22.5° counter-clockwise and 4.75 ft off the fence, so a boat can drive out in one move; $82k all in; not settled. Oct 30: towing a boat in and out. Oct 28: the doors in the south gable end, a 12 × 12 for a boat and a 10 × 8, burgundy with black trim; on 14 ft legs and a slab dug into its high side, with power and closed-cell foam insulation: ~$83k all in, $51k of it the building on its slab; it comes first, and the drive much later).
 
 ## The four projects
 
 | Project | What it is now | Status | Blocked on |
 |---|---|---|---|
-| **1. The building, at site A** (first: owner, Oct 24 2026) | A common 30 × 30 tube-frame kit on 11 ft legs, on a 5 in concrete slab dug into its high side (owner, Oct 24 and Dec 2 2026), on the north strip between the well and the septic pipe: parallel to the house's north wall, two 10 × 9 roll-ups and a walk door in its east gable end, facing the house, under a 10 ft open porch on the same slab (a gable-end extension), with 15 ft of open lawn past the porch, where it costs least (owner, Dec 2; "west" earlier that day was a slip). The boat plan (14 ft legs, a 12 × 12 door, turned 22.5°) is dropped: too expensive and too risky (owner, Dec 2). Site B is dropped (owner, Oct 18 2026): it had no slack between the septic pipe and the twin oak, cut into the oak's roots, wasn't a standard kit size, crowded the house and the septic truck's lane, and blocked little noise (notes, "Site B dropped"). A 30 × 30 there with east doors (Nov 1) can't be dug in, since its doors would be on the high side, and a towed boat couldn't get past the oak: too close to the oaks, in too narrow a gap, on too sloped a part of the yard, with no cheap or easy way out of the slope (owner; `tools/site_b_east.py`) | Modeled, placed and priced turnkey, everything hired out under a general contractor (owner, Dec 2 2026: "we need it now"): ~$111k likely all in ($104–118k), with power and closed-cell foam insulation; trade by trade, the owner running it, ~$86k; the doors at grade, the porch's edge meeting the lawn (no ramps; the approach dug ~0.5 ft at the north door). The drive's shop lane reaches the porch, later; until then the way in is across the lawn. The groundwork, step by step: `site/building-a-groundwork.md` (Nov 2, updated Dec 2) | **The deed restrictions** (sec. 2 allows no detached building on its face; an attorney's read first); the buried service line; the septic layout (the drainfield may be under it); the US-290 and back lines pinned |
+| **1. The building, at site A** (first: owner, Oct 24 2026) | A common 30 × 30 tube-frame kit on 14 ft legs, for boat storage again (owner, Dec 26 2026), on a 5 in concrete slab dug into its high side (owner, Oct 24 and Dec 2 2026), on the north strip between the well and the septic pipe: parallel to the house's north wall, a 12 × 12 roll-up for a boat, a 10 × 9 and a walk door in its east gable end, facing the house and Candelaria, under a 10 ft open porch on the same slab (a gable-end extension), with 15 ft of open lawn past the porch, where it costs least (owner, Dec 2; "west" earlier that day was a slip). The old boat plan (doors south, turned 22.5°) is dropped: too expensive and too risky (owner, Dec 2); a boat now backs straight in from the street. Site B is dropped (owner, Oct 18 2026): it had no slack between the septic pipe and the twin oak, cut into the oak's roots, wasn't a standard kit size, crowded the house and the septic truck's lane, and blocked little noise (notes, "Site B dropped"). A 30 × 30 there with east doors (Nov 1) can't be dug in, since its doors would be on the high side, and a towed boat couldn't get past the oak: too close to the oaks, in too narrow a gap, on too sloped a part of the yard, with no cheap or easy way out of the slope (owner; `tools/site_b_east.py`) | Modeled, placed and priced turnkey, everything hired out under a general contractor (owner, Dec 2 2026: "we need it now"): ~$117k likely all in ($110–124k), with power and closed-cell foam insulation; trade by trade, the owner running it, ~$91k; the doors at grade, the porch's edge meeting the lawn (no ramps; the approach dug ~0.5 ft at the north door). The drive's shop lane reaches the porch, later; until then the way in is across the lawn. The groundwork, step by step: `site/building-a-groundwork.md` (Nov 2, updated Dec 2) | **The deed restrictions** (sec. 2 allows no detached building on its face; an attorney's read first); the buried service line; the septic layout (the drainfield may be under it); the US-290 and back lines pinned |
 | **1b. Site A2** (a study, Nov 29 2026; dropped Dec 2) | The same kit behind the house's NW corner, doors to Candelaria, with a boat lane from the old curb cut, if the septic moved to the front yard. Dropped with the boat plan (owner, Dec 2 2026): ~$94k plus the septic move. `tools/site_a2.py` and its 3D page stay as the record | Dropped | |
 | **2. Screening** (noise and views) | US-290 side: window upgrades (today thin-gap double-pane: ~8–11.5 dB indoors with laminated units or acoustic inserts); the 8 ft fence stays as it is; no new wall (dropped Nov 15 2026: ~$30k for ~2 dB). Back line: 21 new trees in the gaps | Back-line planting ready to buy; US-290 side modeled (`fence_noise.py`) | Septic layout |
 | **3. Garage → kitchen** | Join the 21 × 21 ft attached garage, the hall beside it and the old kitchen into one ~680 sq ft kitchen. Its own repo: `smprather/kitchen-garage-renovation` | Idea stage (~90% likely); layout mocked up | Parking must move first; septic capacity question; structure (see its repo) |
@@ -168,13 +168,25 @@ stops being a garage.
 ## Project 1: The building (site A; site B dropped Oct 18 2026)
 
 **At site A, on a concrete slab dug into its high side** (owner, Oct 24 2026): a common
-30 × 30 ft tube-frame kit on 11 ft legs, the ridge ~14.75 ft up. Its ridge runs back from the
+30 × 30 ft tube-frame kit on 14 ft legs (since Dec 26; 11 ft from Dec 2), the ridge ~17.75 ft up. Its ridge runs back from the
 doors, which are all in one gable end (owner, Oct 28 2026; the east one, facing the house, since
 Dec 2). That morning (Oct 24) it
 was on pier and beam, at ~$85k; the owner sent it back to concrete to cut the cost.
 
+**Boat storage again** (owner, Dec 26 2026: "now that the shed is rotated with the doors facing
+candelaria, let's put it back into boat storage mode"; notes, "Back to boat storage"; `boat-tow.png`):
+- **A boat backs straight in from Candelaria and drives out forward,** with no turn in the yard. The boat
+  door looks down the gap between the house's north wall and the twin oak: ~100 ft dead straight from the
+  door, then a gentle S on the old drive to the old curb cut, 206 ft from the bay to the front line.
+- **It clears** the house's eaves by ~4 ft, the twin oak's trunks by 11 ft, the door jambs by 1.7 ft and the
+  nearest back-lawn treetop by 3.5 ft (tape that trunk). `tools/boat_tow.py`, a 22 ft wake boat.
+- **The catches:** ~200 ft of backing, starting from the street (a practiced driver or a spotter); the cross
+  fence needs a 12 ft opening on the line; limbs raised to 11 ft over it; no loaded rig until the
+  drainfield is found; until the drive is built, lawn past the garage, in dry weather.
+- **It costs ~$6k more turnkey** than without the boat.
+
 **The retreat** (owner, Dec 2 2026: "the boat plan is just too expensive and too risky"). The
-boat plan is dropped: the 14 ft legs, the 12 × 12 door, the 22.5° turn and the tow paths
+old boat plan was dropped: the 14 ft legs and the 12 × 12 door (back since Dec 26), the 22.5° turn and the tow paths
 (Oct 25 – Dec 2), and site A2 with it (Nov 29). The boat study stays as the record (notes, "Boat
 storage", "Towing the boat in and out", "Building A turned 22.5°, drawn"; `tools/tow_plan.py`).
 
@@ -187,10 +199,10 @@ south, before that (notes, "The retreat").
 - **Parallel to the house's north wall,** which is square to the back line: ~9° off square to
   the US-290 line.
 - **All the doors in the east gable end,** facing the house:
-  - two 10 × 9 ft roll-ups, 2 ft in from each corner (2–12 and 18–28 ft from the SE corner).
-    That's about the largest an 11 ft leg takes, with ~2 ft over the door for its coil. They take
-    a pickup, the mower or a utility trailer;
-  - a commercial walk door between them, ~1.5 ft from each roll-up, hinged on its north edge:
+  - a 12 × 12 ft roll-up for the boat in the south bay, 1'6"–13'6" from the SE corner, with ~2 ft over
+    it for its coil on the 14 ft legs. It takes most boats to ~22 ft with the tower folded;
+  - a 10 × 9 ft roll-up in the north bay, 18'9"–28'9": the mower, a pickup or a utility trailer;
+  - a commercial walk door between them, ~1 ft from each roll-up, hinged on its north edge:
     hollow metal in a welded frame, a continuous hinge, Grade 1 hardware and a closer, so it
     won't sag or stick (notes, "The walk door"). Ask the dealer for a framed opening or their
     commercial door.
@@ -198,12 +210,12 @@ south, before that (notes, "The retreat").
   would be a lean-to): the slab and the roof carried 10 ft past the doors, the roof on its own
   legs on the two eave lines and none across the front, so it's open in front of the doors.
   Gutters and two lights. Its slab falls 1.5% to its edge.
-  - **The roof: ~$2.1–3.6k from the dealer** ($7–12 a sq ft; open tube-frame carports run ~$6–8,
-    open-sided metal buildings ~$8–12.50, a dealer's gable extension $10–15). **~$3.5k all in**
-    ($2.5–4.8k) with the contingency and the contractor's fee. ~$12 a shaded sq ft, against
-    ~$124 for the enclosed building: the cheapest cover on the job.
+  - **The roof: ~$2.4–4.2k from the dealer** ($8–14 a sq ft on 14 ft legs; open tube-frame carports run ~$6–8,
+    open-sided metal buildings ~$8–12.50, a dealer's gable extension $10–15). **~$4k all in**
+    ($3–5.5k) with the contingency and the contractor's fee. ~$14 a shaded sq ft, against
+    ~$130 for the enclosed building: the cheapest cover on the job.
   - **Its shade** (the porch faces ESE): in summer the morning sun comes in under it to the
-    doors until ~10–10:30 am, less each hour after, and **from ~2–2:30 pm to sunset the porch
+    doors until ~10:30–11 am (the roof is 3 ft higher since Dec 26), less each hour after, and **from ~2–2:30 pm to sunset the porch
     and the court are in the building's own shadow**, the hottest hours. The work under it (a
     chop saw dragged out, say) is in shade all afternoon.
   - Ordered with the kit as its own line, the dealer's crew sets it the same day. Added later it's
@@ -219,7 +231,7 @@ south, before that (notes, "The retreat").
   the well and the back line (deed sec. 3's rear setback); 15 ft from the back-lawn oaks' trunks.
 - **The open ground past the porch:** clear of the oaks' trunks by 12 ft, the septic pipe by
   10 ft, the line and the house, across the porch's width plus 2 ft a side. The most any
-  placement gets is 22 ft. The cheapest, trade by trade: 10 or 15 ft, $85.5k; 20 ft, $86.0k.
+  placement gets is 22 ft. The cheapest, trade by trade: 10 or 15 ft, $85.5k; 20 ft, $86.0k (priced on 11 ft legs; the taller kit adds the same everywhere).
 - **Chosen: 15 ft of open lawn,** room to pull a pickup or a trailer up to a door; the drive's
   shop court goes there later. 20 ft would add ~$0.5k and bring the porch within ~12 ft of the
   well.
@@ -244,9 +256,9 @@ The same building at three slab levels, turnkey (with power, insulation and the 
 
 | Slab | Dig | Fill | Stem walls | Ramps at the roll-ups | Likely (80% band) |
 |---|---|---|---|---|---|
-| **Dug into the high side** (the plan) | 11 cu yd | 5 cu yd | none | none | **$111k** ($104–118k) |
-| Balanced cut and fill | 7 cu yd | 8 cu yd | none | 3 ft (south) | $112k ($105–119k) |
-| Built up, level with the high corner | 3 cu yd | 14 cu yd | 6 ft | 5 ft (south) | $114k ($107–121k) |
+| **Dug into the high side** (the plan) | 11 cu yd | 5 cu yd | none | none | **$117k** ($110–124k) |
+| Balanced cut and fill | 7 cu yd | 8 cu yd | none | 3 ft (south) | $118k ($110–125k) |
+| Built up, level with the high corner | 3 cu yd | 14 cu yd | 6 ft | 4.5 ft (south) | $119k ($112–126k) |
 
 - **The slab: 5 in** (owner, Dec 2 2026; the code's minimum is 3.5 in, the trade's habit 4):
   4,000 psi, #3 rebar at 18 in each way on chairs, thickened edges at the kit's anchors and the
@@ -310,38 +322,39 @@ Tube frame, dealer-installed (owner, Oct 18 2026: red-iron is out).
   - It seals the air and stops condensation on the steel, and nothing nests in it.
 - **A thermal barrier over the foam:** an intumescent coating.
   - The code wants foam covered (IRC R316.4), and a woodshop has sparks and finishes.
-- **The cheaper way:** the dealer's fiberglass blanket (R-13 walls, R-19 roof), ~$11k less.
+- **The cheaper way:** the dealer's fiberglass blanket (R-13 walls, R-19 roof), ~$12k less.
   It's less airtight, and a tear lets condensation in.
 - **The roll-up doors stay uninsulated.** Insulated sectional doors are an option (~$3–6k).
 
-**Where the $111k goes** (turnkey, likely, with the 10% contingency; Dec 2 2026):
+**Where the $117k goes** (turnkey, likely, with the 10% contingency; Dec 26 2026):
 
 | Part | Likely (80% band) |
 |---|---|
-| The building on its slab: the kit on 11 ft legs, the porch's roof, the walk door, the 5 in slab and the porch's, the dig, the approach, the trees, prep, permits, access | $53k ($48–58k) |
+| The building on its slab: the kit on 14 ft legs, the porch's roof, the walk door, the 5 in slab and the porch's, the dig, the approach, the trees, prep, permits, access | $56k ($51–61k) |
 | Power: the breaker at the pole, the feeder, the panel, the wiring | $13k ($11–15k) |
-| Insulation: closed-cell foam and its thermal barrier | $15k ($13–17k) |
+| Insulation: closed-cell foam and its thermal barrier | $17k ($15–19k) |
 | The house's line in a new run round the building (unless the locate finds it clear) | $5k ($4–6k) |
 | The small jobs, hired out: the attorney, the surveyor's pins and plot plan, the septic probe, the arborist, the sprinklers, gutters, rock behind the north wall, the lawn put back, the kit's tax and delivery | $11k ($9–12k) |
-| The general contractor, 10–20% of the work | $14k ($11–18k) |
-| **All of it, turnkey** | **$111k** ($104–118k), $124 a sq ft of the enclosed 900 |
+| The general contractor, 10–20% of the work | $15k ($11–19k) |
+| **All of it, turnkey** | **$117k** ($110–124k), $130 a sq ft of the enclosed 900 |
 
-- **Trade by trade,** with the owner hiring and scheduling each trade and doing the small jobs: $86k ($80–92k).
+- **Trade by trade,** with the owner hiring and scheduling each trade and doing the small jobs: $91k ($85–97k).
 - **Wanting it fast** means the first good contractor free, not the cheapest of three: expect the upper half of
-  the band, ~$111–118k.
+  the band, ~$117–124k.
 - **A middle way:** a metal-building company that does the site work, the slab and the kit as one contract, with
   the electrician and the foam crew hired directly. It saves part of the fee, maybe $5–8k, but the owner
   schedules between three contracts.
 
+- On 11 ft legs with two 10 × 9 doors (Dec 2 – 26) it was $111k turnkey, $86k trade by trade.
 - Square to the line with south doors and aprons (earlier on Dec 2) it was $108k turnkey,
-  $83k trade by trade. The porch's roof and its slab add ~$3k net here, with the flatter ground
+  $83k trade by trade. The porch's roof and its slab added ~$3k net, with the flatter ground
   taking back some of it. With the doors west it was $115k.
 - Options, not in it: insulated sectional doors (~$3–6k) and a ductless mini-split
-  (~$4–7.5k), ~$11k together.
+  (~$4–7.5k), ~$12k together.
 
 - **Cheaper still:**
-  - fiberglass blanket instead of the foam and its barrier, ~$12–13k less with the fee;
-  - the porch's slab without its roof, ~$3.5k less with the fee ($2.5–4.8k; the roof can come
+  - fiberglass blanket instead of the foam and its barrier, ~$13–14k less with the fee;
+  - the porch's slab without its roof, ~$4k less with the fee ($3–5.5k; the roof can come
     later, at a second trip's cost; pour its legs' thickened edges and anchors now);
   - owner work (clearing, the conduit, the rock base: `site/building-a-groundwork.md`) is off the
     table while it's wanted now;
@@ -366,15 +379,15 @@ Tube frame, dealer-installed (owner, Oct 18 2026: red-iron is out).
   the septic access pipe and the cut stays outside its 10 ft ring: nothing gets dug, poured or
   driven over the tank.
 - **Decisions for you** (defaults in brackets, so nothing waits: notes, "Turnkey"):
-  - the general contractor, or a metal-building company that does it all; the kit's dealer, from quotes against the spec sheet (notes, "Boat storage", now with 11 ft
-    legs and two 10 × 9 roll-ups); Wolf Steel Buildings is the one the front face was drawn in;
+  - the general contractor, or a metal-building company that does it all; the kit's dealer, from quotes against the spec sheet (notes, "Boat storage", with a 12 × 12 and a
+    10 × 9 roll-up and the porch); Wolf Steel Buildings is the one the front face was drawn in;
   - the roof's color;
-  - foam and its barrier, or fiberglass blanket (~$12–13k) [foam];
+  - foam and its barrier, or fiberglass blanket (~$13–14k) [foam];
   - the dug approach at the north door: rock over fabric, or concrete [rock];
   - the strip behind the north wall: rock, a gentler slope in grass if it fits, or a low limestone
     boulder terrace (~$3–5k more) [rock, in the price];
   - insulated doors and a mini-split, now or later [later; a 240 V circuit is there for it];
-  - the porch's roof now or later [now, with the kit; leaving it off saves ~$3.5k, $2.5–4.8k].
+  - the porch's roof now or later [now, with the kit; leaving it off saves ~$4k, $3–5.5k].
 
 The rest of this section is building B's study at site B, kept for the record.
 
@@ -555,9 +568,10 @@ drive, redesigned from scratch", has the detail, the clearances and the sources.
     - It stops 12 ft from the twin oak, and 4 ft off the kitchen's new north glass.
   - **The shop lane** runs west past the house's north wall and the twin oak (12.2 ft from its
     trunk) to a gravel court in front of building A's porch, 15 ft out and 2 ft wider than it
-    each side (since Dec 2 2026, the doors facing the house). It passes 3.4 ft from the house's
+    each side (since Dec 2 2026, the doors facing the house). It runs dead straight on the boat's line (Dec 26).
+    For a boat, widen the service drive's curl and the north entrance 1–2 ft. It passes 3.9 ft from the house's
     north wall (the AC unit, the eave's drip) and along the old service line if that's
-    straight. The boat plan's lane to the south doors stays as `SHOP_LANE_SOUTH_DOORS`.
+    straight. The old boat plan's lane to the south doors stays as `SHOP_LANE_SOUTH_DOORS`.
 - **The surfaces:**
   - 3/8 in angular gravel locked in a stabilizer grid, on compacted base;
   - concrete ribbon curbs along every gravel edge;
@@ -569,7 +583,7 @@ drive, redesigned from scratch", has the detail, the clearances and the sources.
   stop.
 - **Cost:** out of every budget until the drive comes back into the planning. The last
   figures, and the unit prices, are in notes ("The drive, redesigned from scratch").
-- **Impervious cover with building A and its porch:** 19.0% if gravel doesn't count, 29.9% if it does (Dec 2 2026). That
+- **Impervious cover with building A and its porch:** 19.0% if gravel doesn't count, 29.8% if it does (Dec 26 2026). That
   waits on the county's answer, as for the building.
 - **Before staking:**
   - **Tape the trunks** near the lanes: the bulge oak and its leaning crown over the north
@@ -594,12 +608,12 @@ The kitchen's measurements are listed in its own repo.
 | What | Why | How |
 |---|---|---|
 | Cross fence: both ends, from the house's NW corner (A) | Building B's east end | Tape |
-| Chain-link gate's clear opening | Truck access to B and the septic | Tape |
+| Chain-link gate's clear opening, and where the cross fence meets the boat's line | The boat (12 ft or more), truck access to the septic | Tape |
 | The rusty casing by the burn barrel: is it the well? Its distance to both fences | Keep-outs for the trees and any wall | Look and tape |
 | Lone front-lawn oak: trunk position and girth. Two tapes from house corners pin it: from the south rooms' front corners (south and north ends) | Loop D's north leg | Tape |
 | Bulge oak, between the drive and the porch's north end (and the stump beside it): trunk position and girth, the same way from the porch's front corners; the height of its lowest limbs over the north leg (~s 32, t 86) | Loop D's north leg, the forecourt, the service drive | Tape; laser or pole |
-| The back-lawn oaks near s 160, t 92 and s 173, t 83 (lidar treetops): trunks from the house's NW corner (A), and their lowest limbs | Building A's 15 ft keep-out (26 ft now) and the open lawn in front of its porch | Tape; laser or pole |
-| The twin oak's limbs over the shop lane, along the house's north wall | Clearance for a pickup, trailer or septic truck | Laser or pole |
+| The back-lawn oaks near s 160, t 92 and s 173, t 83 (lidar treetops): trunks from the house's NW corner (A), and their lowest limbs | The boat's line passes 3.5 ft from the first one's treetop (Dec 26 2026); building A's 15 ft keep-out (26 ft now) | Tape; laser or pole |
+| The twin oak's limbs over the shop lane, along the house's north wall | Clearance for a boat (11 ft), a trailer or a septic truck | Laser or pole |
 | The AC unit on the house's north wall: its ends and how far it stands out | The shop lane passes 3.4–7 ft off that wall | Tape |
 | The crape myrtle in the south lawn: from the south rooms' front corners | The south leg | Tape |
 | The street's edge at both entrances: a ditch? its depth | Culverts, driveway permits | Look and tape |
@@ -616,7 +630,7 @@ The kitchen's measurements are listed in its own repo.
 ## Sources
 
 - `notes.md`: the running record behind every number here.
-- Maps: `drives.png`, `front-yard.png`, `site-b.png`, `envelope.png`, `lot.png`, `north-yard.png`.
+- Maps: `drives.png`, `boat-tow.png`, `front-yard.png`, `site-b.png`, `envelope.png`, `lot.png`, `north-yard.png`.
 - 3D: `plan3d.html` (the viewer); the back-yard renders `backyard-bare.jpg` and
   `backyard-8yr.jpg`.
 - **The private repo** (`smprather/shed-design-private`) holds:

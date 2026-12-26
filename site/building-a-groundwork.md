@@ -1,6 +1,6 @@
 # Building A: the groundwork
 
-Nov 2 2026; updated Dec 2 2026 for the building without the boat: a 30 × 30 × 11 kit on a 5 in slab, parallel
+Nov 2 2026; updated Dec 2 2026 for the building parallel to the house (Dec 26: on 14 ft legs, for a boat again; the groundwork is the same): a 30 × 30 kit on a 5 in slab, parallel
 to the house's north wall (and so square to the back line), its doors in the east gable end, facing the house,
 under a 10 ft open porch on the same slab. Two jobs, in this order, before the slab is poured:
 1. Move the house's buried power line out of the way of the work, if the locate finds it there.
@@ -19,7 +19,7 @@ Prices are rough Central Texas figures, not local quotes.
 
 ## Before any of it
 
-- **The building is settled** (owner, Dec 2 2026): 30 × 30 on 11 ft legs, parallel to the house,
+- **The building is settled** (owner, Dec 2 2026): 30 × 30 on 14 ft legs (Dec 26: boat storage again), parallel to the house,
   its doors east under a 10 ft porch, 23.6 ft from the US-290 line at the porch's NE corner and
   12.7 ft from the back line at its back wall, where it costs least with 15 ft of open lawn past
   the porch (`shed_cost.py --place`; `envelope_plan.A_CENTER`, `A_DOORS`). Don't stake it before the attorney's read on
@@ -216,8 +216,8 @@ The shared leg is three conduits side by side, 12 in wide. Dig it with the loade
 excavator's bucket when they're on site for the dig.
 
 Your part comes to ~$1.8–2.2k, with the sprinkler repairs. The electrician's work and the new wire are another ~$2–4k,
-depending on the wire size. The budget carries $3.5–6k for the whole new run, in the ~$111k
-turnkey total (~$86k trade by trade; Dec 2 2026).
+depending on the wire size. The budget carries $3.5–6k for the whole new run, in the ~$117k
+turnkey total (~$91k trade by trade; Dec 26 2026).
 
 ### Steps
 

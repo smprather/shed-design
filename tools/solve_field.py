@@ -17,7 +17,7 @@ import json
 import math
 import re
 
-from site_plan import HOUSE, REPO
+from site_plan import HOUSE, PARCEL, REPO, WELL, en_to_site
 
 DATA = REPO / "site" / "field-data.json"
 OUT = REPO / "site" / "field-points.json"
@@ -30,7 +30,7 @@ FIELD_REF = {"a": "A", "b": "B", "c": "C", "f": "F1"}
 TARGETS = {
     "big_oak": {"shot": "s09", "girth": ("s11", "g"), "side": "north"},
     # Owner confirmed the septic access pipe is at the plotted spot: the west one, in the open strip.
-    "white_pipe": {"shot": "s13p", "side": "west"},
+    "white_pipe": {"shot": "s13p", "diam_in": ("s13p", "diam_in"), "side": "west"},
 }
 # Tape baseline: from A west along the north wall's line. Station s (ft west of A) and
 # offset o (ft toward the fence) map straight to the local frame as (-s, o).
@@ -120,6 +120,15 @@ def to_site(p: Pt) -> Pt:
     return (a[0] + p[0] * e[0] + p[1] * n[0], a[1] + p[0] * e[1] + p[1] * n[1])
 
 
+def from_site(q: Pt) -> Pt:
+    a, b = HOUSE[4], HOUSE[5]
+    L = math.dist(a, b)
+    e = ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
+    n = (e[1], -e[0])
+    d = (q[0] - a[0], q[1] - a[1])
+    return (d[0] * e[0] + d[1] * e[1], d[0] * n[0] + d[1] * n[1])
+
+
 def main() -> None:
     data = json.loads(DATA.read_text())
     refs: dict[str, Pt] = {"A": (0.0, 0.0)}
@@ -142,6 +151,9 @@ def main() -> None:
         if "girth" in spec:
             g = reading(data, *spec["girth"])
             add = g / (2 * math.pi) if g else 0.0
+        elif "diam_in" in spec:
+            d_in = reading(data, *spec["diam_in"])
+            add = (d_in / 24.0) if d_in else 0.0
         obs = [(refs[FIELD_REF[k]], parse_ft(v) + add) for k, v in fields.items()
                if k in FIELD_REF and FIELD_REF[k] in refs and parse_ft(v)]
         if len(obs) < 2:
@@ -162,6 +174,52 @@ def main() -> None:
         out["big_oak_2"] = {"solutions": [{"local": p, "site": to_site(p), "residuals": {}}],
                             "trunk_radius": g2 / (2 * math.pi) if g2 else None, "ambiguous": False,
                             "note": "second trunk, offset from the owner's sketch (+/-2 ft)"}
+
+    # Deck tree (SW corner of deck): from C and house SW corner D (survey HOUSE[1]).
+    if "C" in refs and (dt_c := reading(data, "s_deck_tree", "c")) and (dt_d := reading(data, "s_deck_tree", "d")):
+        d_in = reading(data, "s_deck_tree", "diam_in") or 0.0
+        r_dt = d_in / 24.0
+        c_pt = refs["C"]
+        d_pt = from_site(HOUSE[1])
+        obs_dt = [(c_pt, dt_c + r_dt), (d_pt, dt_d + r_dt)]
+        p_dt = pick(two_circle(c_pt, obs_dt[0][1], d_pt, obs_dt[1][1]), "west")[0]
+        resid_dt = {"C": round(math.dist(p_dt, c_pt) - obs_dt[0][1], 2),
+                    "D": round(math.dist(p_dt, d_pt) - obs_dt[1][1], 2)}
+        out["deck_tree"] = {"solutions": [{"local": p_dt, "site": to_site(p_dt), "residuals": resid_dt}],
+                            "trunk_radius": r_dt or None, "ambiguous": False}
+
+    # North-center backyard double oak: primary trunk (4-shot LSQ) + second trunk toward NW corner.
+    if "A" in refs and "C" in refs and "white_pipe" in out and data.get("s_by_oak1"):
+        o1_f = data["s_by_oak1"]["fields"]
+        r_o1 = (parse_ft(o1_f.get("diam_in", "")) or 0.0) / 24.0
+        r_pipe = out["white_pipe"]["trunk_radius"] or 0.0
+        r_well = (reading(data, "s19", "diam_in") or 0.0) / 24.0
+        well_local = from_site(en_to_site(WELL))
+        pipe_local = tuple(out["white_pipe"]["solutions"][0]["local"])
+        obs_map = [
+            ("A", refs["A"], parse_ft(o1_f.get("a", "")), r_o1),
+            ("C", refs["C"], parse_ft(o1_f.get("c", "")), r_o1),
+            ("white_pipe", pipe_local, parse_ft(o1_f.get("septic_pipe", "")), r_o1 + r_pipe),
+            ("well", well_local, parse_ft(o1_f.get("well", "")), r_o1 + r_well),
+        ]
+        obs_o1 = [(pt, dist + add) for _, pt, dist, add in obs_map if dist is not None]
+        if len(obs_o1) >= 2:
+            cands = pick(two_circle(obs_o1[0][0], obs_o1[0][1], obs_o1[1][0], obs_o1[1][1]), "west")
+            p_o1 = refine(cands[0], obs_o1) if len(obs_o1) > 2 else cands[0]
+            resid_o1 = {k: round(math.dist(p_o1, pt) - (dist + add), 2)
+                        for k, pt, dist, add in obs_map if dist is not None}
+            out["backyard_oak_1"] = {"solutions": [{"local": p_o1, "site": to_site(p_o1), "residuals": resid_o1}],
+                                     "trunk_radius": r_o1 or None, "ambiguous": False}
+            if data.get("s_by_oak2") and (gap := reading(data, "s_by_oak2", "gap_from_oak1")) is not None:
+                r_o2 = (reading(data, "s_by_oak2", "diam_in") or 0.0) / 24.0
+                nw_local = from_site(PARCEL[2])
+                d_nw = math.dist(p_o1, nw_local)
+                cc = r_o1 + gap + r_o2
+                p_o2 = (p_o1[0] + cc * (nw_local[0] - p_o1[0]) / d_nw,
+                        p_o1[1] + cc * (nw_local[1] - p_o1[1]) / d_nw)
+                out["backyard_oak_2"] = {"solutions": [{"local": p_o2, "site": to_site(p_o2), "residuals": {}}],
+                                         "trunk_radius": r_o2 or None, "ambiguous": False,
+                                         "note": "in line from backyard_oak_1 toward NW fence corner"}
 
     tape_fence = []
     for st_ft in FENCE_STATIONS:

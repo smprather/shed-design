@@ -66,12 +66,14 @@
   },
   "s13p": {
     "fields": {
-      "a": "59.5",
+      "a": "59 ft 6.75 in",
       "b": "",
-      "f": "41.1"
+      "c": "76 ft 9 in",
+      "f": "41.1",
+      "diam_in": "18"
     },
-    "note": "Owner confirmed the location (taken as the west spot, in the open strip); septic access pipe",
-    "updatedAt": "2026-10-10T23:52:18.947Z"
+    "note": "Owner confirmed the location (west spot, in the open strip); 18 in diameter septic access tube/riser. Re-shot A (59 ft 6.75 in, Dec 29) and added C (76 ft 9 in, Dec 29).",
+    "updatedAt": "2026-12-29T23:32:40Z"
   },
   "s13t": {
     "fields": {
@@ -84,9 +86,61 @@
     "fields": {
       "found": "Yes",
       "a": "",
-      "f": ""
+      "f": "",
+      "diam_in": "18",
+      "from_septic_pipe": "54 ft 4.5 in",
+      "to_nw_fence_corner": "30 ft 2 in",
+      "to_north_fence": "13 ft 3 in",
+      "to_west_fence": "25 ft 6.5 in"
     },
-    "note": "Owner confirmed: the well is where the 1991 plat shows it",
-    "updatedAt": "2026-10-11T00:30:00Z"
+    "note": "18 in diameter well tube; laser shots are face-to-face / face-to-fence. Pipe->well = 55.88 ft center-to-center (plat model 54.89 ft, +0.99 ft). Fence setbacks: 14.00 ft north (plat 12.0 ft), 26.29 ft west (plat 28.0 ft), 30.92 ft NW corner (plat 32.6 ft).",
+    "updatedAt": "2026-12-29T23:37:09Z"
+  },
+  "s_dc": {
+    "fields": {
+      "d": "52 ft 4 in"
+    },
+    "note": "Check shot: SW corner of house (D) to C. Survey = 52.46 ft (diff -1.5 in).",
+    "updatedAt": "2026-12-29T23:14:38Z"
+  },
+  "s_deck_tree": {
+    "fields": {
+      "c": "17 ft 8 in",
+      "d": "34 ft 3 in",
+      "diam_in": "50.5"
+    },
+    "note": "Tree off the back/SW corner of the deck; diameter measured ~3 ft up (radius 2.10 ft). Solves to s=126.3, t=49.0 (survey frame, ~0.1 ft east of C's west wall line).",
+    "updatedAt": "2026-12-29T23:14:01Z"
+  },
+  "s_by_oak1": {
+    "fields": {
+      "a": "55 ft 2 in",
+      "c": "54 ft 10 in",
+      "septic_pipe": "56 ft 4.75 in",
+      "well": "68 ft 11.75 in",
+      "west_fence": "64 ft 7 in",
+      "north_fence": "64 ft 8 in",
+      "diam_in": "48"
+    },
+    "note": "North-center backyard double oak (primary trunk); diameter measured ~3 ft up (radius 2.00 ft). 4-shot LSQ: local (-56.33, -12.44), residuals A +0.52, C +0.22, pipe -0.87, well +0.92 ft. Earlier C was 54 ft 11.5 in, well 68 ft 8.5 in, north fence 65 ft 4 in / 65 ft 3 in before re-shots.",
+    "updatedAt": "2026-12-29T23:33:37Z"
+  },
+  "s_by_oak2": {
+    "fields": {
+      "gap_from_oak1": "2 ft 1 in",
+      "diam_in": "41"
+    },
+    "note": "Second trunk of north-center backyard double oak, directly in line from Oak 1 toward the NW fence corner. Diameter ~3 ft up (radius 1.71 ft); center-to-center 5.79 ft from Oak 1.",
+    "updatedAt": "2026-12-29T23:35:34Z"
+  },
+  "s_cross_fence": {
+    "fields": {
+      "east_of_a": "1 ft",
+      "length": "48 ft 10.25 in",
+      "gate_from_house": "11 ft 4.5 in",
+      "gate_far_from_north_fence": "25 ft 7.5 in"
+    },
+    "note": "NW cross-fence running north from house wall (1 ft east of A) to US-290 fence (F1-F2 line gives 49.38 ft, diff -0.52 ft). Septic-truck double gate opening = 11 ft 10.25 in (two center-meeting leaves ~5 ft 11 in each).",
+    "updatedAt": "2026-12-29T23:40:47Z"
   }
 }

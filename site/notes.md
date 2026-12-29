@@ -5157,3 +5157,37 @@ massing, its detailed model and its checks). Its study tools stay as the record
   - the **title commitment** (deed restrictions)
   - the **site plans next door**, SP-2019-0411D (retail) and SP-2018-0138D (apartments), from
     City of Austin Development Services
+
+## Dec 29, 2026 — Backyard laser corroboration shots
+
+Laser shots taken to outer faces of round objects (diameters measured ~3 ft up for trees). Logged in
+`site/field-data.json`; `solve_field.py` updated to include `white_pipe`'s `C` shot, re-shot `A`,
+and 18 in diameter (`r = 0.75 ft`).
+
+- **House check (`C → D`, SW corner):** **`52 ft 4 in`** vs survey **`52.46 ft`** (**−1.5 in**).
+- **Septic access pipe (`white_pipe`, 18 in diam, `r = 0.75 ft`):**
+  - `A`: **`59 ft 6 3/4 in`** (Oct: `59.5 ft`, **+0.75 in**); `C`: **`76 ft 9 in`**; `F1`: `41.1 ft` (Oct).
+  - Solves to **`local (-41.46, 43.90)`**, **`site (140.92, 124.79)`** (shifted **0.93 ft** from old
+    centerless solution `(-40.65, 43.45)`), with sub-inch residuals across all three anchors.
+- **Well (18 in diam, `r = 0.75 ft`):**
+  - Face-to-face from septic pipe: **`54 ft 4 1/2 in`** → **`55.88 ft`** center-to-center (1991 plat
+    model vs new `white_pipe`: `54.89 ft`, **+0.99 ft**).
+  - From well face to fences/corner: north **`13 ft 3 in`** (`14.00 ft` center, plat `12.0 ft`),
+    west **`25 ft 6 1/2 in`** (`26.29 ft` center, plat `28.0 ft`), NW fence corner **`30 ft 2 in`**
+    (`30.92 ft` center, plat `32.6 ft`).
+- **Deck tree (SW corner of deck, 50.5 in diam, `r = 2.10 ft`):**
+  - `C`: **`17 ft 8 in`** (`19.77 ft` center); `D`: **`34 ft 3 in`** (`36.35 ft` center).
+  - Solves to survey **`(s = 126.3, t = 49.0)`** — virtually dead on `C`'s west wall line.
+- **North-center backyard double oak:**
+  - **Oak 1** (48 in diam, `r = 2.00 ft`): `A` **`55 ft 2 in`**, `C` **`54 ft 10 in`**, septic pipe
+    **`56 ft 4 3/4 in`**, well **`68 ft 11 3/4 in`**, west fence **`64 ft 7 in`**, north fence
+    **`64 ft 8 in`**. 4-shot LSQ: **`local (-56.33, -12.44)`** (residuals: `A +0.52`, `C +0.22`,
+    pipe `−0.87`, well `+0.92 ft`).
+  - **Oak 2** (41 in diam, `r = 1.71 ft`): **`2 ft 1 in`** face-to-face gap from Oak 1 (`5.79 ft`
+    center-to-center) directly in line toward the NW fence corner.
+- **NW cross-fence & septic-truck double gate:**
+  - Meets house north wall **`1 ft` east of `A`**, length **`48 ft 10 1/4 in`** (`48.85 ft` vs
+    `49.38 ft` on the `F1–F2` line, **−0.52 ft**).
+  - Double gate (two center-meeting leaves) from **`11 ft 4 1/2 in`** off the house to
+    **`25 ft 7 1/2 in`** off the north fence → **`11 ft 10 1/4 in`** clear opening.
+

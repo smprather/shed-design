@@ -1265,10 +1265,12 @@ def main(spec: Path, out: Path | None, focus: bool) -> None:
                  "rows_ft": TREE_ROWS, "spacing_ft": TREE_SPACING,
                  "trees": [{"xy": [round(c, 2) for c in to_m(tr["site"])], "plant": tr["plant"]} for tr in trees
                            if not focus or inside(to_m(tr["site"]), crop)]}
-    # The twin oak's trunks (field data): the near one is 24 in across (6.3 ft around); the second isn't measured yet.
+    # Surveyed trunks (field data): measured diameter (m) from trunk_radius when present, else 0.61 m (24 in).
     fp = json.loads((REPO / "site" / "field-points.json").read_text())
-    oak_trunks = [(*to_m(tuple(fp[key]["solutions"][0]["site"])), 0.61)
-                  for key in ("big_oak", "big_oak_2") if fp.get(key, {}).get("solutions")]
+    oak_trunks = [(*to_m(tuple(fp[key]["solutions"][0]["site"])),
+                   round((fp[key].get("trunk_radius") or 0.0) * 2 * FT, 2) or 0.61)
+                  for key in ("big_oak", "big_oak_2", "deck_tree", "backyard_oak_1", "backyard_oak_2")
+                  if fp.get(key, {}).get("solutions")]
     if focus and canopy:
         cx, cy = [p[0] for p in crop], [p[1] for p in crop]
         canopy = canopy.crop(min(cx) - 3, min(cy) - 3, max(cx) + 3, max(cy) + 3)
